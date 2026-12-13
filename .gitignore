@@ -1,0 +1,13 @@
+# Lokale omgeving, niet delen
+.idea/
+.openscad-mcp/
+.claude/settings.local.json
+__pycache__/
+
+# Voorbeeldbestand van PyCharm
+main.py
+
+# Tijdelijke bestanden
+*.scad~
+*.bak
+Thumbs.db
