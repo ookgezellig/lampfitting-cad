@@ -1,7 +1,8 @@
 // ============================================================
 // Complete lamp: houder + hoge ring + trekontlasting
 // voor de bestaande lampenkap en een moderne E27-fitting
-// Versie 6
+// Versie 7: het kabelgat zit achter de kogel; een slap snoer loopt achter de kogel langs,
+//           ronde schouder van de kap, hoge ring daarop afgeschuind
 //
 // Standaard: fitting met doorlopend draad, zoals Bailey 141122
 //  1. Steek het draad van de HOUDER van buiten door het gat in de kap.
@@ -22,6 +23,9 @@
 
 /* [Wat wil je zien?] */
 onderdeel = "doorsnede"; // [doorsnede:Doorsnede van de hele lamp, gemonteerd:Hele lamp van buiten, los:Onderdelen uit elkaar, klem_detail:Trekontlasting van dichtbij, houder:PRINT - houder, hogering:PRINT - hoge ring, trekontlasting:PRINT - trekontlasting, proefset:PRINT - proefstukjes, sluitring:PRINT - sluitring (alleen fitting met rand), mof:PRINT - mof (alleen fitting met rand)]
+// Kies hier welke namen en maten je in de doorsnede ziet. Kijk recht van voren: menu View, Front
+labels = "onderdelen"; // [geen:Geen labels, onderdelen:Namen van de onderdelen, kap:Maten - lampenkap, hogering:Maten - hoge ring, draad:Maten - E27-fitting en schroefdraad, houder:Maten - houder, veerklem:Maten - veerklem, kabel:Maten - trekontlasting en kabel, rand:Maten - sluitring en mof (fitting met gladde rand)]
+label_grootte = 4;   // hoogte van de letters
 type_fitting = "doorlopend"; // [doorlopend:Draad loopt door tot boven (Bailey 141122), rand:Gladde rand naast het draad (witte fitting)]
 
 /* [Lampenkap (dummy, niet printen)] */
@@ -35,10 +39,12 @@ kap_onder_d = 135;   // [F] onderkant, ongeveer
 /* [Hoge ring] */
 hoog_d = 50;         // rechte, gladde buitenkant
 hoog_h = 30;         // hoogte
+hoog_vlak_d = 45;    // tot hier is de kant tegen de kap vlak
+hoog_schuin = 0.8;   // zoveel loopt die kant daarna af, net iets meer dan de kap
 
 /* [E27-fitting] */
 wit_d       = 39.6;  // [T] buitendiameter draad; NAMETEN
-wit_kern    = 37.9;  // [T]
+wit_kern    = 37.9;  // (T)
 wit_rand_d  = 39.6;  // [F] gladde rand naast het draad; NAMETEN
 wit_bol_d   = 34.5;  // [F] bolle kabelkant (Bailey ca. 33, witte ca. 34.5); NAMETEN
 wit_kraag_h = 4.8;   // [F] van onderkant rand tot begin draad
@@ -68,7 +74,7 @@ mof_wit   = 14;      // draadlengte op de witte fitting
 /* [Veerklem (heb je al, niet printen)] */
 toon_klem  = true;
 strip_b    = 5;      // [S] breedte van de strips
-strip_dik  = 1;      // [F]
+strip_dik  = 1;      // (F)
 oor_b      = 34;     // [S] breedte van het deel met het kommetje
 oor_h      = 22;     // [F] hoogte daarvan
 oor_gat_d  = 4.5;    // [F] gaatjes voor de schroefjes
@@ -76,31 +82,31 @@ oor_gat_af = 24;     // [F] afstand tussen de gaatjes
 kom_d      = 16.5;   // [F] kommetje
 kom_diep   = 4.5;    // [F] diepte van het kommetje
 kogel_d    = 20;     // [?] kogel van de armatuur; moet tussen de schroefjes passen
-klem_hoek  = -90;    // stand van de klem om de houder
+klem_hoek  = 0;      // stand van de klem om de houder; 0 = kogel recht voor het kabelgat
 
 /* [Trekontlasting] */
-kabel_d   = 6.5;     // buitendiameter van de kabelmantel; NAMETEN
+kabel_d   = 4;       // dikte van het slappe snoer; NAMETEN, bepaalt de trekontlasting
 klem_kracht = 1.2;   // zoveel wordt de kabel samengeknepen (in diameter)
 
 /* [Houder - zoals de oude] */
-kop_d     = 40.3;  // [F]
-groef1_d  = 38.8;  // [F]
-lijf_d    = 40.8;  // [F]
-groef2_d  = 39.4;  // [F]
-hals_d    = 41.3;  // [F]
-kraag_d   = 46.0;  // [F]
+kop_d     = 40.3;  // (F)
+groef1_d  = 38.8;  // (F)
+lijf_d    = 40.8;  // (F)
+groef2_d  = 39.4;  // (F)
+hals_d    = 41.3;  // (F)
+kraag_d   = 46.0;  // (F)
 groef_b   = 6;     // breedte van beide groeven: strip van 5 mm + speling
 groef1_z  = 8.65;  // [F] midden van groef 1
 groef2_z  = 33.6;  // [F] midden van groef 2
-z_hals    = 41.5;  // [F]
-z_kraag   = 46.2;  // [F]
-koepel_h  = 9.0;   // [F]
-koepel_d  = 34.8;  // [F]
-boring_d  = 35.2;  // [S]
+z_hals    = 41.5;  // (F)
+z_kraag   = 46.2;  // (F)
+koepel_h  = 9.0;   // (F)
+koepel_d  = 34.8;  // (F)
+boring_d  = 35.2;  // (S)
 z_bodem   = -6.6;
 bodem_bol = 10.5;
-gat_d     = 10;    // [F] rond gat
-gat_z     = 21.4;  // [F]
+gat_d     = 10;    // [F] rond kabelgat
+gat_z     = 21.4;  // [F] midden van het kabelgat, achter de kogel
 sleuf     = false; // langwerpig gat van de oude houder; niet nodig in de nieuwe
 sleuf_b   = 8;     // [F] breedte
 sleuf_van = 9;     // [F] begin, gemeten vanaf de koepel
@@ -245,9 +251,10 @@ module sluitring() {
 }
 
 // ---------------- hoge ring: klemt de kap en houdt de fitting vast ----------------
+// z = 0 is de kant tegen de kap: vlak rond het gat, daarna schuin mee met de schouder
 module hogering() {
     difference() {
-        rotate_extrude() polygon([[0, 0], [hoog_d/2 - 0.6, 0], [hoog_d/2, 0.6],
+        rotate_extrude() polygon([[0, 0], [hoog_vlak_d/2, 0], [hoog_d/2, hoog_schuin],
             [hoog_d/2, hoog_h - 0.8], [hoog_d/2 - 0.8, hoog_h], [0, hoog_h]]);
         translate([0, 0, -spoed]) draadstaaf(hoog_moer, hoog_h + 2 * spoed, diepte);
         schuin_begin(hoog_moer, diepte);
@@ -317,12 +324,17 @@ module klem_detail(los = 0) {
     color("firebrick") translate([-12, 0, 0]) rotate([0, 90, 0])
         cylinder(d = kabel_d - klem_kracht, h = 50, $fn = 40);
 }
+// Slap snoer: uit de fitting, door de trekontlasting en het gat, achter de kogel langs.
+// Punten [x, z]; daartussen een vloeiende lijn. Alleen ter illustratie.
+kabel_weg = [[0, 52], [0, 46], [-1.5, 40], [-4.5, 34], [-6, 28], [-4.5, 23], [0, 21.4], [8, 21.4], [17, 21.4],
+    [20.6, 22], [22.7, 25], [22.9, 29], [23.6, 33.5], [26.5, 37.5], [32, 39.5], [40, 39.5], [52, 36], [66, 32], [84, 31]];
+function bocht(a, b, c, d, t) = 0.5 * (2*b + (c - a)*t + (2*a - 5*b + 4*c - d)*t*t + (3*b - a - 3*c + d)*t*t*t);
 module kabel() {                                   // dummy
-    {
-        translate([0, 0, gat_z]) rotate([0, 90, 0]) cylinder(d = kabel_d - klem_kracht, h = 60, $fn = 40);
-        hull() { translate([0, 0, gat_z]) sphere(d = kabel_d - klem_kracht, $fn = 30);
-                 translate([0, 0, z_wit - (doorlopend ? 16 : 18)]) cylinder(d = kabel_d - klem_kracht, h = 5, $fn = 30); }
-    }
+    n = len(kabel_weg);
+    q = [for (i = [0 : n - 2], t = [0 : 0.2 : 0.99])
+            bocht(kabel_weg[max(i - 1, 0)], kabel_weg[i], kabel_weg[i + 1], kabel_weg[min(i + 2, n - 1)], t),
+         kabel_weg[n - 1]];
+    for (i = [0 : len(q) - 2]) hull() for (k = [0, 1]) translate([q[i + k][0], 0, q[i + k][1]]) sphere(d = kabel_d, $fn = 24);
 }
 
 // ---------------- proefstukjes ----------------
@@ -345,16 +357,23 @@ module proefset() {
 
 // ---------------- dummy's, niet printen ----------------
 // Lampenkap: z = 0 is de bovenkant van het opstaande randje
+// Schouder: [afstand tot de as, zakking], nagemeten op foto 160631. Vlak tot ca. diameter 46.
+kap_schouder = [[23, 0], [24.5, 0.4], [26, 0.85], [28, 1.5], [30, 2.15], [32, 2.9], [34, 3.75],
+    [36, 4.8], [38, 6], [40, 7.4], [42, 9], [44, 11.2], [45.5, 13.2], [46.8, 15.6], [47.8, 18.5], [48.5, 21.5]];
+module kap_vorm() {                                // dichte buitenvorm, loopt onderaan door
+    b = concat([[0, 0]], kap_schouder, [[kap_onder_d/2 - 2, kap_hoogte - 5],
+               [kap_onder_d/2, kap_hoogte], [kap_onder_d/2, kap_hoogte + 10], [0, kap_hoogte + 10]]);
+    translate([0, kap_rand_h]) { polygon(b); mirror([1, 0]) polygon(b); }
+}
 module lampenkap() {
-    v = kap_rand_h;
-    function buiten() = [for (a = [0 : 10 : 80]) [30 + 15 * sin(a), v + 18 * (1 - cos(a))]];
-    b = concat([[kap_rand_d/2, 0], [kap_rand_d/2, v]], buiten(),
-               [[kap_onder_d/2 - 2, kap_hoogte - 5], [kap_onder_d/2, kap_hoogte]]);
-    s = kap_staal;
-    i = concat([[kap_onder_d/2 - 1.5, kap_hoogte], [kap_onder_d/2 - 3.2, kap_hoogte - 5]],
-               [for (a = [80 : -10 : 0]) [30 + (15 - s) * sin(a), v + s + (18 - s) * (1 - cos(a))]],
-               [[kap_gat/2, v + s], [kap_gat/2, 0]]);
-    rotate_extrude() polygon(concat(b, i));
+    rotate_extrude() {
+        intersection() {
+            difference() { kap_vorm(); offset(delta = -kap_staal) kap_vorm(); }
+            translate([kap_gat/2, 0]) square([200, kap_hoogte]);
+        }
+        if (kap_rand_h > 0) translate([kap_gat/2, 0])
+            square([(kap_rand_d - kap_gat)/2, kap_rand_h + kap_staal]);
+    }
 }
 
 // z = 0 is het vlak dat op de sluitring rust
@@ -377,7 +396,7 @@ module witte_fitting() {
 // Veerklem met schroefjes en kogel. Oren wijzen in de richting +x.
 kogel_r = kogel_d / 2;
 oor_af  = 2 * sqrt(pow(kogel_r, 2) - pow(kom_d / 2, 2));     // afstand tussen de oren
-oor_van = 19.8;                                             // begin van de oren, vanaf de as
+oor_van = 23;                                               // [F] begin van de oren, vanaf de as
 kom_x   = oor_van + 12;
 oor_z   = (groef1_z + groef2_z) / 2;
 module oor() {                                              // binnenkant op y = 0
@@ -457,12 +476,17 @@ module kogellamp() {
 }
 
 // ---------------- plaatsing ----------------
-z_ring = z_kraag + klem;
+ring_zak = doorlopend ? 0 : 1.3;                   // de brede vlakke sluitring raakt de ronde schouder eerder
+z_ring = z_kraag + klem + ring_zak;
 z_wit  = doorlopend ? z_kraag + houder_h : z_ring + ring_h;
 z_mof  = z_wit + wit_kraag_h - mof_onder;
 // draaihoeken, zodat de draden netjes in elkaar grijpen
 h_ring = 360 * (z_ring - spoed - z_kraag) / spoed;
 h_mof  = h_ring + 360 * (z_mof - spoed - (z_ring + ring_voet)) / spoed;
+
+assert(gat_d >= kabel_d + 1, "Kabelgat is te klein voor het snoer");
+assert(kom_x - kogel_r - lijf_d/2 >= kabel_d + 0.2, "Snoer past niet tussen de houder en de kogel");
+assert(gat_z + klem_dik + 0.4 + 0.5 <= z_wit - (doorlopend ? 16 : 18), "Trekontlasting raakt de fitting");
 
 module p_ring() translate([0, 0, z_ring]) rotate(h_ring) sluitring();
 module p_mof()  translate([0, 0, z_mof])  rotate(h_mof)  mof();
@@ -482,7 +506,7 @@ module deel(kleur, snede) color(kleur) render(convexity = 10) difference() {
 
 module alles(snede = false) {
     deel("dimgray", snede) houder();
-    // klem, boutjes en kabel blijven heel in de doorsnede
+    // trekontlasting, boutjes en kabel blijven heel in de doorsnede
     deel("limegreen", false) p_klem();
     deel("silver", false) translate([0, 0, gat_z])
         for (y = [-1, 1]) translate([8, y * 7.8, 0]) boutje();
@@ -497,17 +521,139 @@ module alles(snede = false) {
     }
     deel("lemonchiffon", snede) translate([0, 0, z_wit + 10]) kogellamp();
     deel("steelblue", snede) p_kap();
-    if (toon_klem) rotate(klem_hoek) {
-        deel("lightsteelblue", false) veerklem();
-        deel("silver", false) klem_schroefjes();
-        deel("darkgoldenrod", false) kogel();
+    if (toon_klem && !(snede && labels == "houder")) rotate(klem_hoek) {
+        deel("lightsteelblue", snede) veerklem();
+        deel("silver", snede) klem_schroefjes();
+        deel("darkgoldenrod", snede) kogel();
+    }
+}
+
+// ---------------- labels in de doorsnede ----------------
+// Punten zijn [x, z] in de maten van het model; z loopt van de koepel naar de lamp.
+function lp(q) = [q[0], -q[1]];
+module lijn(a, b, d = 0.5) hull() { translate(lp(a)) circle(d = d, $fn = 8); translate(lp(b)) circle(d = d, $fn = 8); }
+module pijlpunt(a, b) {                            // punt in a, komt uit de richting van b
+    v = lp(a) - lp(b); m = min(2.2, norm(v) / 2.2);
+    translate(lp(a)) rotate(atan2(v[1], v[0])) polygon([[0, 0], [-m, m * 0.35], [-m, -m * 0.35]]);
+}
+module label_vlak(kleur, y) color(kleur) translate([0, y, 0]) rotate([90, 0, 0]) linear_extrude(0.2) children();
+module tekst(t, w, links) translate(lp(t) + [links ? -1 : 1, 0])
+    text(w, size = label_grootte, halign = links ? "right" : "left", valign = "center", font = "Liberation Sans:style=Bold");
+// maat van a naar b, met een lijntje naar de naam op plek t
+module maat(naam, waarde, a, b, t, y = -0.8) {
+    c = (a + b) / 2;
+    label_vlak("crimson", y) { lijn(a, b, 0.6); pijlpunt(a, b); pijlpunt(b, a); }
+    label_vlak("black", y) { lijn(c, t); tekst(t, str(naam, " = ", waarde), t[0] < c[0]); }
+}
+module wijs(naam, a, t, y = -0.8) label_vlak("black", y) {       // alleen een pijl naar plek a
+    lijn(a, t); pijlpunt(a, t); tekst(t, naam, t[0] < a[0]);
+}
+module melding(w) label_vlak("black", -0.8) translate(lp([0, 182])) text(w, size = label_grootte, halign = "center", font = "Liberation Sans:style=Bold");
+module alle_labels() {
+    L = -78; R = 78;                               // kolommen links en rechts
+    if (labels == "onderdelen") {
+        wijs("Houder (printen)", [-19, 14], [L, 4]);
+        wijs("Trekontlasting (printen)", [4, 16], [L, 18], -12);
+        wijs("Veerklem (bestaand)", [38, 8], [R, -4]);
+        wijs("Kogel en arm (bestaand)", [60, 19], [R + 4, 14]);
+        wijs("Kabel", [84, 31], [R + 12, 31]);
+        wijs("Lampenkap (bestaand)", [51, 80], [R, 66]);
+        wijs(doorlopend ? "Hoge ring (printen)" : "Sluitring en mof (printen)", [-23, 70], [L, 62]);
+        wijs("E27-fitting (kopen)", [-18.5, 92], [L, 88]);
+        wijs("Ledlamp", [15, 125], [R, 118]);
+    }
+    if (labels == "kap") {
+        k = z_kraag;
+        maat("kap gat", kap_gat, [-kap_gat/2, k + 1], [kap_gat/2, k + 1], [L, 24]);
+        maat("kap rand d", kap_rand_d, [-kap_rand_d/2, k - 1], [kap_rand_d/2, k - 1], [L, 34]);
+        wijs(str("kap rand h = ", kap_rand_h), [kap_rand_d/2, k], [R, 40]);
+        maat("kap staal", kap_staal, [22.6, k + kap_rand_h], [22.6, k + kap_rand_h + kap_staal], [R, 52]);
+        maat("kap hoogte", kap_hoogte, [-72, k], [-72, k + kap_hoogte], [L, k + 60]);
+        maat("kap onder d", kap_onder_d, [-kap_onder_d/2, k + kap_hoogte + 4], [kap_onder_d/2, k + kap_hoogte + 4], [12, k + kap_hoogte + 14]);
+    }
+    if (labels == "hogering") {
+        maat("hoog d", hoog_d, [-hoog_d/2, z_ring + hoog_h + 2], [hoog_d/2, z_ring + hoog_h + 2], [L, 90]);
+        maat("hoog h", hoog_h, [-hoog_d/2 - 2, z_ring], [-hoog_d/2 - 2, z_ring + hoog_h], [L, 66]);
+        maat("hoog vlak d", hoog_vlak_d, [-hoog_vlak_d/2, z_ring], [hoog_vlak_d/2, z_ring], [L, 34]);
+        maat("hoog schuin", hoog_schuin, [hoog_d/2, z_ring], [hoog_d/2, z_ring + hoog_schuin], [R, 42]);
+    }
+    if (labels == "draad") {
+        maat("houder h", houder_h, [-27, z_kraag], [-27, z_kraag + houder_h], [L, 42]);
+        maat("houder d", houder_d, [-houder_d/2, 58], [houder_d/2, 58], [L, 58]);
+        maat("wit d", wit_d, [-wit_d/2, 90], [wit_d/2, 90], [L, 88]);
+        maat("wit kern", wit_kern, [-wit_kern/2, z_wit + 38.5], [wit_kern/2, z_wit + 38.5], [L, 104]);
+        maat("centreer h", centreer_h, [20.6, z_kraag], [20.6, z_kraag + centreer_h], [R, 24]);
+        wijs(str("centreer speling = ", centreer_speling), [(kap_gat - 0.3)/2, z_kraag + 0.8], [R, 36]);
+        maat("diepte", diepte, [houder_d/2 - diepte, 53.5], [houder_d/2, 53.5], [R, 50]);
+        wijs(str("speling = ", speling), [houder_d/2 + speling/4, 60], [R, 62]);
+        maat("spoed", spoed, [21, 84], [21, 84 + spoed], [R, 82]);
+        if (doorlopend) melding("wit rand d, wit bol d en wit kraag h: zie Maten - sluitring en mof");
+    }
+    if (labels == "houder") {
+        maat("koepel d", koepel_d, [-koepel_d/2, 0], [koepel_d/2, 0], [L, -18]);
+        maat("kop d", kop_d, [-kop_d/2, 3], [kop_d/2, 3], [L, -8]);
+        maat("groef1 d", groef1_d, [-groef1_d/2, groef1_z], [groef1_d/2, groef1_z], [L, 2]);
+        maat("lijf d", lijf_d, [-lijf_d/2, 14], [lijf_d/2, 14], [L, 12]);
+        maat("boring d", boring_d, [-boring_d/2, 27], [boring_d/2, 27], [L, 22], -12);
+        maat("groef2 d", groef2_d, [-groef2_d/2, groef2_z], [groef2_d/2, groef2_z], [L, 32]);
+        maat("hals d", hals_d, [-hals_d/2, 39.5], [hals_d/2, 39.5], [L, 42]);
+        maat("kraag d", kraag_d, [-kraag_d/2, z_kraag - 0.4], [kraag_d/2, z_kraag - 0.4], [L, 52]);
+        maat("z bodem", z_bodem, [4, 0], [4, z_bodem], [R, -28]);
+        maat("koepel h", koepel_h, [12, -koepel_h], [12, 0], [R, -19]);
+        maat("bodem bol", bodem_bol, [-4, z_bodem], [-4, z_bodem + bodem_bol], [R, -10]);
+        maat("groef1 z", groef1_z, [25, 0], [25, groef1_z], [R, -1]);
+        maat("groef b", groef_b, [21.5, z_kop], [21.5, z_groef1], [R, 8]);
+        maat("gat d", gat_d, [19, gat_z - gat_d/2], [19, gat_z + gat_d/2], [R, 17], -2.6);
+        maat("gat z", gat_z, [29, 0], [29, gat_z], [R + 8, 26]);
+        maat("groef2 z", groef2_z, [34, 0], [34, groef2_z], [R + 8, 37]);
+        maat("z hals", z_hals, [39, 0], [39, z_hals], [R, 46]);
+        maat("z kraag", z_kraag, [44, 0], [44, z_kraag], [R, 55]);
+        label_vlak("gray", -0.8) lijn([17, 0], [46, 0], 0.25);      // nulpunt van de hoogtes
+    }
+    if (labels == "veerklem") {
+        g = oor_van + 10;
+        maat("oor h", oor_h, [oor_van, oor_z - oor_b/2 - 3], [oor_van + oor_h, oor_z - oor_b/2 - 3], [R, -18]);
+        maat("oor gat d", oor_gat_d, [g - oor_gat_d/2, oor_z - oor_gat_af/2], [g + oor_gat_d/2, oor_z - oor_gat_af/2], [R, -8]);
+        maat("kom d", kom_d, [kom_x - kom_d/2, oor_z - 4], [kom_x + kom_d/2, oor_z - 4], [R, 3]);
+        maat("kogel d", kogel_d, [kom_x, oor_z - kogel_r], [kom_x, oor_z + kogel_r], [R + 4, 14]);
+        maat("oor b", oor_b, [48, oor_z - oor_b/2], [48, oor_z + oor_b/2], [R, 40]);
+        maat("oor gat af", oor_gat_af, [g - 4, oor_z - oor_gat_af/2], [g - 4, oor_z + oor_gat_af/2], [R, 50]);
+        wijs(str("kom diep = ", kom_diep, " (diepte van het kommetje)"), [kom_x - 5, oor_z + 5], [R, 60]);
+        maat("strip b", strip_b, [-22, groef1_z - strip_b/2], [-22, groef1_z + strip_b/2], [L, 4]);
+        maat("strip dik", strip_dik, [-groef2_d/2 - strip_dik, groef2_z], [-groef2_d/2, groef2_z], [L, 34]);
+        wijs(str("klem hoek = ", klem_hoek, " (draait de klem om de houder)"), [-20, groef1_z - 2], [-60, -16]);
+    }
+    if (labels == "kabel") {
+        maat("kabel d", kabel_d, [40, 39.5 - kabel_d/2], [40, 39.5 + kabel_d/2], [R, 42], -2.6);
+        wijs(str("klem kracht = ", klem_kracht, " (knijpt het snoer samen)"), [8.5, gat_z - 1], [-60, 8], -12);
+    }
+    if (labels == "rand") {
+        if (doorlopend) melding("Kies bij type fitting: Gladde rand naast het draad");
+        else {
+            m = z_mof;
+            maat("ring d", ring_d, [-ring_d/2, z_ring + 2], [ring_d/2, z_ring + 2], [L, 30]);
+            maat("ring voet", ring_voet, [-ring_d/2 - 1, z_ring], [-ring_d/2 - 1, z_ring + ring_voet], [L, 42]);
+            maat("ring draad d", ring_draad_d, [-ring_draad_d/2, 60], [ring_draad_d/2, 60], [L, 58]);
+            maat("wit bol d", wit_bol_d, [-wit_bol_d/2, z_wit - 2], [wit_bol_d/2, z_wit - 2], [L, 70]);
+            maat("wit rand d", wit_rand_d, [-wit_rand_d/2, z_wit + 3], [wit_rand_d/2, z_wit + 3], [L, 82]);
+            maat("mof d", mof_d, [-mof_d/2, m + mof_h + 2], [mof_d/2, m + mof_h + 2], [L, 96]);
+            maat("ring draad h", ring_draad_h, [22, z_ring + ring_voet], [22, z_ring + ring_h], [R, 44]);
+            maat("ring diepte", ring_diepte, [ring_draad_d/2 - ring_diepte, 64], [ring_draad_d/2, 64], [R, 56]);
+            maat("mof onder", mof_onder, [27.5, m], [27.5, m + mof_onder], [R, 68]);
+            maat("wit kraag h", wit_kraag_h, [18, z_wit], [18, z_wit + wit_kraag_h], [R, 80]);
+            maat("mof wit", mof_wit, [27.5, m + mof_onder], [27.5, m + mof_h], [R, 92]);
+        }
     }
 }
 
 if (onderdeel == "gemonteerd") rotate([180, 0, 0]) alles();
-if (onderdeel == "doorsnede") rotate([180, 0, 0]) alles(snede = true);
+if (onderdeel == "doorsnede") { rotate([180, 0, 0]) alles(snede = true); alle_labels(); }
 if (onderdeel == "los") rotate([180, 0, 0]) {
     color("dimgray") houder();
+    if (toon_klem) rotate(klem_hoek) {             // schuift recht voor het kabelgat op de houder
+        color("lightsteelblue") translate([55, 0, 0]) veerklem();
+        color("darkgoldenrod") translate([85, 0, 0]) kogel();
+    }
     color("steelblue") translate([0, 0, 85]) difference() { lampenkap(); translate([-100, 0, -1]) cube([200, 100, 200]); }
     if (doorlopend) {
         color("orange") translate([0, 0, 225]) hogering();
@@ -523,7 +669,7 @@ if (onderdeel == "klem_detail") {                  // links uit elkaar, rechts g
     translate([0, 45, 0]) klem_detail();
 }
 if (onderdeel == "houder") translate([0, 0, z_kraag + houder_h]) rotate([180, 0, 0]) houder();
-if (onderdeel == "hogering") hogering();
+if (onderdeel == "hogering") translate([0, 0, hoog_h]) rotate([180, 0, 0]) hogering();   // schuine kant boven
 if (onderdeel == "sluitring") sluitring();
 if (onderdeel == "mof") translate([0, 0, mof_h]) rotate([180, 0, 0]) mof();
 if (onderdeel == "trekontlasting") {                // buitenkant op het bed

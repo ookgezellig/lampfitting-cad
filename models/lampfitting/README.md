@@ -144,6 +144,8 @@ Hoogtes zijn gemeten vanaf de voet van de koepel (= 0).
 | Buitenkant van de hals / het opstaande randje | Ø 44 | ? (uit `lampenkap-notities.md`) |
 | Totale hoogte | ± 120 | opgegeven, ongeveer |
 | Opening onderaan | ± Ø 135 | F, grof |
+| Vlak deel rond het gat | tot ± Ø 46 | F |
+| Schouder: zakt ten opzichte van het gat | ± 0,6 bij Ø 50, ± 2 bij Ø 60, ± 7,5 bij Ø 80 | F |
 
 > [lampenkap-notities.md](lampenkap-notities.md) noemt andere schattingen: opening 17–19 cm en lengte 15–17 cm, met
 > "nameten" erbij. Hoogte en opening zijn dus **onzeker**. Voor de passing van de houder maken ze niet uit, wel voor de
@@ -161,6 +163,9 @@ Hoogtes zijn gemeten vanaf de voet van de koepel (= 0).
 | Schroefgaatjes | 2 × ± Ø 4,5, hart op hart ± 24 | F |
 | Kommetje | ± Ø 16,5, ± 3 tot 4,5 diep | F |
 | Kogel van de armatuur | ± Ø 20 | ? |
+| Stand op de houder | kogel recht voor het kabelgat | opgegeven |
+| Midden van het kommetje tot de as van de houder | ± 35 | F |
+| Ruimte tussen houder en kogel | ± 4,6 | F, hangt af van de kogel |
 
 ### E27-fittingen
 
@@ -182,8 +187,8 @@ E14, ter vergelijking: draad 28 × 2, lengte ± 53, schroefring ± Ø 35 (levera
 | Onderdeel | Maten (O) |
 |---|---|
 | **Houder** | Buitenkant en groeven als de oude. Draad Ø 39,4 × 2,5, 16 hoog, diepte 0,85. Centreerrandje Ø 41,9 × 1,2. Boring Ø 35,2, 68,8 diep, bolle bodem van 2,4. Totaal 71,2 hoog. Eén kabelgat Ø 10. |
-| **Hoge ring** | Ø 50 buiten, recht en glad, 30 hoog. Doorlopend binnendraad: kleinste gat Ø 38,4, grootste Ø 40,1, spoed 2,5. Speling 0,5 ten opzichte van Ø 39,6. |
-| **Trekontlasting** | 2 helften van 23 × 15,2 × 8, voor kabel van Ø 6,5. 2 × M3 × 14, hart op hart 15,6. |
+| **Hoge ring** | Ø 50 buiten, recht en glad, 30 hoog. De kant tegen de kap is vlak tot Ø 45 en loopt daarna 0,8 af, mee met de schouder van de kap. Doorlopend binnendraad: kleinste gat Ø 38,4, grootste Ø 40,1, spoed 2,5. Speling 0,5 ten opzichte van Ø 39,6. |
+| **Trekontlasting** | 2 helften van 23 × 15,2 × 8, voor een snoer van Ø 4. 2 × M3 × 14, hart op hart 15,6. |
 
 Kleinste wanddiktes van de houder: 1,25 achter het draad, 1,8 in groef 1 en 2,1 in groef 2.
 
@@ -235,6 +240,12 @@ De doorsneden komen rechtstreeks uit het 3D-model. Elke tekening is er ook als S
 |---|---|
 | ![Trekontlasting](afbeeldingen/3d-trekontlasting.png) | ![Veerklem](afbeeldingen/3d-veerklem.png) |
 
+### Welke maat zit waar?
+
+Voorbeeld van de labels in het model, hier de groep *Maten - houder*. De namen zijn dezelfde als in de Customizer.
+
+![Maten van de houder](afbeeldingen/3d-maten-houder.png)
+
 ---
 
 ## Printen en monteren
@@ -245,17 +256,17 @@ De doorsneden komen rechtstreeks uit het 3D-model. Elke tekening is er ook als S
 |---|---|
 | `lamp-proefset.stl` | Als eerste. Het kraagje hoort in het gat van de kap te vallen, het ringetje op de fitting te draaien. |
 | `lamp-houder.stl` | Ondersteuning onder de kraag. Massief (100%, minstens 4 wandlijnen): de hele lamp hangt eraan. |
-| `lamp-hogering.stl` | Geen ondersteuning. |
+| `lamp-hogering.stl` | Geen ondersteuning. De schuine kant ligt boven; die komt straks tegen de kap. |
 | `lamp-trekontlasting.stl` | Geen ondersteuning. Bevat beide helften. |
 
 **In elkaar zetten**
 1. Steek het draad van de houder van buiten door het gat in de kap.
 2. Steek de kabel door het ronde gat van de houder en door de kap naar buiten.
 3. Schroef de trekontlasting om de **buitenmantel** en sluit de fitting aan.
-4. Draai de hoge ring ver op de fitting.
+4. Draai de hoge ring ver op de fitting, met de **schuine kant naar de kap**.
 5. Zet de fitting tegen de houder, houd hem stil en draai **alleen de ring** naar de houder toe, tot de kap klemt. Zo verdraait de kabel niet.
 6. Draai de schroefring van de fitting er als borging tegenaan.
-7. Leg de veerklem in de groeven, met de kogel tussen de kommetjes, en draai de schroefjes niet harder aan dan nodig.
+7. Leg de veerklem in de groeven, met de kogel recht voor het kabelgat en tussen de kommetjes, en draai de schroefjes niet harder aan dan nodig. Het snoer loopt slap achter de kogel langs; zorg dat het niet klem zit als je de lamp beweegt.
 
 **Veiligheid (230 V)**
 - De fitting met CE-markering moet de stroom isoleren, niet de geprinte delen.
@@ -272,8 +283,9 @@ Dit stond nog open toen het project stopte.
 |---|---|---|
 | Bolle kant van de Bailey-fitting | ± 33 | hoogstens 34,7 |
 | Draad van de Bailey-fitting | Ø 39,6 × 2,5 | proefringetje moet soepel draaien |
-| Dikte van de kabel | 6,5 | 6 tot 7, anders `kabel_d` aanpassen |
-| Binnenkant van de kap rond het gat | vlak | minstens 4 mm rondom, voor de hoge ring |
+| Dikte van het snoer | 4 | hoogstens ± 4,4, anders past het niet achter de kogel. Meet na en pas `kabel_d` aan vóór je de trekontlasting print |
+| Schouder van de kap, aan de binnenkant | nagetekend van een foto | loopt hij steiler af, dan komt de ring iets lager uit; maak `hoog_schuin` dan groter |
+| Kogel van de armatuur | ± Ø 20 | nameten; bepaalt de ruimte voor het snoer |
 | Aarding | – | laten beoordelen |
 
 ---
@@ -321,6 +333,11 @@ Een samenvatting van het gesprek, niet de letterlijke tekst.
 20. Veerklem toegevoegd. Groef 2 was in het model 4,2 mm en te smal voor de strips van 5 mm. Beide groeven zijn nu 6 mm, wat klopt met de oude houder.
 21. Laatste controle met de schuifmaat: groeven 6, tussenstuk 19, strips 29,8. Alles paste in het model.
 22. Het probleem is daarna met een andere oplossing verholpen.
+23. Achteraf verbeterd (versie 7):
+    - De veerklem stond in het model een kwartslag verkeerd, zoals hij toevallig op de foto lag. De kogel zit in het echt recht voor het kabelgat, op dezelfde hoogte.
+    - Het snoer is dun en slap en loopt achter de kogel langs. De kogel bleek op de foto's verder van de houder te zitten dan gedacht (35 in plaats van 31,8 vanaf de as).
+    - De kap is alleen rond het gat vlak en heeft daarna ronde schouders. De hoge ring is daarop afgeschuind.
+    - Het model kan nu de namen en maten uit de Customizer in de doorsnede tonen.
 
 ### Versies
 
@@ -329,7 +346,7 @@ Een samenvatting van het gesprek, niet de letterlijke tekst.
 | [oud/lampfitting.scad](oud/lampfitting.scad) | Kopie van de oude houder en ring, later met modern draad | Geen plek voor een complete fitting |
 | [oud/koppelstuk.scad](oud/koppelstuk.scad) | Koppelstuk op de oude houder, voor E14 of E27 | De E27-versie loopt vast op de gladde rand |
 | [oud/schroefmof.scad](oud/schroefmof.scad) | Houder met draad Ø 42 en schroefmof | Draad te dik voor het gat in de kap |
-| [lamp-compleet.scad](lamp-compleet.scad) | **Eindversie (6)** | – |
+| [lamp-compleet.scad](lamp-compleet.scad) | **Eindversie (7)** | – |
 
 De bijbehorende beelden staan in [previews/oud](previews/oud).
 
@@ -404,6 +421,7 @@ De originele foto's staan in [fotos-lampfitting](../../fotos-lampfitting). De be
 
 1. Open [lamp-compleet.scad](lamp-compleet.scad) in OpenSCAD en druk op **F5**.
 2. Zet het paneel **Customizer** aan via het menu *Window* en kies bij `onderdeel` wat je wilt zien.
+   Kies bij `labels` een groep, bijvoorbeeld *Maten - houder*, om met pijlen te zien welke maat waar zit. Dat werkt in de doorsnede; kijk recht van voren met *View > Front*.
 3. Pas bovenaan een maat aan en druk weer op **F5**. Past iets niet meer bij elkaar, dan geeft het bestand een melding.
 4. Kies een van de onderdelen met `PRINT`, druk op **F6** en dan **F7** om een nieuwe STL te maken.
 
@@ -416,7 +434,9 @@ De handigste instellingen:
 | `wit_d` | Draad van de gekochte fitting | 39,6 |
 | `kap_gat`, `kap_staal` | Gat en dikte van de kap | 42,5 en 2 |
 | `hoog_d`, `hoog_h` | Hoge ring | 50 en 30 |
-| `kabel_d` | Dikte van de kabel | 6,5 |
+| `kabel_d` | Dikte van het snoer | 4 |
+| `hoog_vlak_d`, `hoog_schuin` | Vlak deel en afschuining van de ring | 45 en 0,8 |
+| `labels`, `label_grootte` | Namen en maten in de doorsnede | onderdelen en 4 |
 | `groef_b` | Breedte van de groeven | 6 |
 | `sleuf` | Langwerpig gat terugzetten | uit |
 | `type_fitting` | `doorlopend` (Bailey) of `rand` (witte fitting) | `doorlopend` |
