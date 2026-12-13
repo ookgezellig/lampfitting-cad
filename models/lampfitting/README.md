@@ -420,3 +420,7 @@ De handigste instellingen:
 | `groef_b` | Breedte van de groeven | 6 |
 | `sleuf` | Langwerpig gat terugzetten | uit |
 | `type_fitting` | `doorlopend` (Bailey) of `rand` (witte fitting) | `doorlopend` |
+
+---
+
+Licentie: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.nl), © 2026 ookgezellig. Zie de [hoofdpagina](../../README.md#licentie).

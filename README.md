@@ -40,3 +40,18 @@ Laat OpenSCAD de map `libraries` vinden en start het programma daarna opnieuw. P
 ```powershell
 [Environment]::SetEnvironmentVariable('OPENSCADPATH', 'C:\pad\naar\lampfitting-cad\libraries', 'User')
 ```
+
+## Licentie
+
+© 2026 ookgezellig. Ontwerpen, tekeningen, foto's en teksten vallen onder
+[Creative Commons Naamsvermelding 4.0 Internationaal (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.nl).
+Je mag ze gebruiken, aanpassen en delen, ook commercieel, als je de maker noemt, bijvoorbeeld zo:
+
+> "lampfitting-cad" door ookgezellig, https://github.com/ookgezellig/lampfitting-cad, CC BY 4.0
+
+De volledige tekst staat in [LICENSE](LICENSE). Dit geldt **niet** voor werk van anderen in deze repo:
+
+| Onderdeel | Maker en licentie |
+|---|---|
+| `libraries/MCAD/` (submodule) | [openscad/MCAD](https://github.com/openscad/MCAD), zie de licenties daar |
+| `.claude/skills/openscad/` | [andreahaku/openscad_claude_skill](https://github.com/andreahaku/openscad_claude_skill), MIT volgens de README, aangepast voor Windows |
