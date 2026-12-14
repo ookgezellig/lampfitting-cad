@@ -11,14 +11,11 @@ Ontworpen in OpenSCAD op 13 december 2026.
 >
 > Het ontwerp klopt in het 3D-model, maar is **nog niet geprint en niet in het echt getest**.
 >
-> **Nog te doen**
-> - [x] Ontwerp aanpassen: het snoer loopt door de kogel (versie 8)
-> - [x] Dikkere wand bij het schroefdraad, trechtervormig draadgat en tweede trekontlasting (versie 9)
-> - [ ] De open maten nameten, zie [Nog te controleren](#nog-te-controleren)
-> - [ ] Beslissen of de [schakelaar bovenop](#een-schakelaar-bovenop-concept) er komt, en welke
-> - [ ] Een printservice zoeken en de onderdelen laten printen
+> **Verder waar je gebleven was?** Begin bij de [actielijst](#actielijst) en lees daarna [Veilig aansluiten](#veilig-aansluiten-230-v).
 
 **Inhoud**
+[**Actielijst**](#actielijst) ·
+[**Veilig aansluiten**](#veilig-aansluiten-230-v) ·
 [Het probleem](#het-probleem) ·
 [Het eindontwerp](#het-eindontwerp) ·
 [Alle maten](#alle-maten) ·
@@ -34,6 +31,113 @@ Ontworpen in OpenSCAD op 13 december 2026.
 [Websites](#websites) ·
 [Bestanden](#bestanden) ·
 [Verdergaan](#later-verdergaan)
+
+---
+
+## Actielijst
+
+In deze volgorde, want elke stap heeft de vorige nodig. Afgevinkt is al gedaan.
+
+- [x] Ontwerp klaar in het 3D-model, met schakelaar als concept (versie 10)
+
+**1. Kopen**
+- [ ] E27-fitting met doorlopend draad, [Bailey 141122](https://www.elektramat.nl/bailey-lamphouder-e27-buitendraad-met-schroefring-141122/)
+- [ ] Trekontlaster M10×1 met kunststof schroefje, [zwart](https://www.lamplord.nl/nl/trekontlaster-zwart.html)
+- [ ] 2 boutjes M3 × 14 met moer
+- [ ] Ledlamp E27, hoogstens ongeveer 85 mm lang
+- [ ] Klein materiaal: adereindhulsjes en, als er een schakelaar komt, een geïsoleerde lasverbinding en isolatiekous
+
+**2. Schakelaar kiezen, of besluiten dat hij er niet komt**
+- [ ] Zoek een tuimelschakelaar met:
+  - een **geïsoleerde (kunststof) hendel**: vereist, want er is geen randaarde
+  - een **Europese keuring: ENEC of VDE**
+  - geschikt voor **250 V wisselspanning**, met een stand voor alleen aan en uit
+  - een blokje van hoogstens 25,5 × 13 × 12,8 mm
+- [ ] Laat de keuze nakijken door iemand met verstand van elektra
+- [ ] Meet de gekochte schakelaar na: blokje, schroefdraad en het gat dat hij nodig heeft
+
+De grote van Conrad in het model heeft een metalen hendel en alleen UL- en CSA-keuring. Die is dus een voorbeeld voor de maat, en **niet geschikt** voor deze lamp op 230 V.
+
+**3. Nameten** (zie [Nog te controleren](#nog-te-controleren))
+- [ ] Bolle kant van de fitting: **hoogstens 33,7 mm**
+- [ ] Dikte van het snoer: het model rekent met 4 mm
+- [ ] Afwijkende maten aanpassen in [lamp-compleet.scad](lamp-compleet.scad) en nieuwe printbestanden maken
+
+**4. Printservice zoeken**
+- [ ] Vraag naar **nylon PA12, geprint met SLS of MJF**
+- [ ] Vraag na: hoe hittebestendig en vlamvertragend is het, hoe nauwkeurig wordt het, en wat kost het
+- [ ] Laat **eerst alleen de proefstukjes** printen: [lamp-proefset.stl](output/lamp-proefset.stl)
+- [ ] Pas ze: kraagje in het gat van de kap, ringetje op de fitting, bolle kant van de fitting in het kraagje
+
+**5. De echte onderdelen printen**
+- [ ] Houder: [zonder schakelaar](output/lamp-houder.stl) **of** [met gat voor de schakelaar](output/met-schakelaar/lamp-houder-schakelaar-groot.stl). Dat gat hoort bij de grote van Conrad; kies je een andere, pas het dan eerst aan
+- [ ] [Hoge ring](output/lamp-hogering.stl)
+- [ ] [Trekontlasting](output/lamp-trekontlasting.stl)
+
+**6. Monteren en controleren**
+- [ ] Eerst droog passen, zonder snoer
+- [ ] [In elkaar zetten](#printen-en-monteren) en aansluiten volgens [Veilig aansluiten](#veilig-aansluiten-230-v)
+- [ ] Laten nakijken **voordat** de stekker erin gaat
+
+---
+
+## Veilig aansluiten (230 V)
+
+> **Werk nooit aan de lamp met de stekker in het stopcontact.** Alleen uitzetten is niet genoeg: een stekker kan andersom in het
+> stopcontact zitten, en dan staat er ook met de schakelaar uit nog spanning op de fitting. Dat geldt ook bij het wisselen van de lamp.
+>
+> Dit is een geheugensteun en geen keuring. Laat het eindresultaat nakijken door een elektricien.
+
+**Het uitgangspunt: twee lagen isolatie**
+
+Het stopcontact voor deze lamp heeft **geen randaarde**. Een aardedraad in de lamp heeft dan geen zin, want hij is nergens op aangesloten.
+De lamp moet daarom veilig zijn door **dubbele isolatie** (klasse II, het teken met twee vierkantjes in elkaar).
+
+Dat is hier extra belangrijk: de kap, de veerklem en de arm zijn van metaal, en je pakt ze vast. Komt er door een fout spanning op dat
+metaal, dan is er geen aarde die dat opvangt. Overal moet er dus meer dan alleen de isolatie van de ader zelf tussen de stroom en het
+metaal zitten.
+
+| Plek | Wat er moet gebeuren |
+|---|---|
+| Snoer door de arm en de kogel | De **buitenmantel** blijft hier heel. Geen losse aders door het metaal. Controleer of er geen scherpe randen zijn |
+| Snoer bij het draadgat | De geprinte trekontlasting klemt op de **buitenmantel**, niet op losse aders |
+| Fitting | Een gekochte fitting met CE-markering. Die isoleert de stroom; de geprinte delen doen dat **niet** |
+| Gekochte trekontlaster | Schroefje op de buitenmantel, of met een schakelaar op de isolatiekous. Nooit op een losse ader |
+| Schakelaar | **Geen metalen hendel**: zonder aarde is een geïsoleerde hendel hier een vereiste. ENEC- of VDE-keuring. In de **bruine** draad, niet in de blauwe |
+| Lasverbinding | Helemaal geïsoleerd, geen blank koper te zien. Geen losse tape |
+
+**Welke draad waar**
+
+| Draad | Gaat naar | Raakt in de lamp |
+|---|---|---|
+| **Bruin** (L) | klem L, eventueel via de schakelaar | het contactpunt in het midden |
+| **Blauw** (N) | rechtstreeks naar klem N | het metalen schroefdraad aan de zijkant |
+| **Geel/groen** (aarde) | komt niet in deze lamp, want het stopcontact heeft geen randaarde. Zit hij toch in het snoer, sluit hem dan niet aan en isoleer het uiteinde | – |
+
+Heeft het oude snoer andere kleuren, of is de isolatie hard, gebarsten of rafelig? Vervang het dan.
+
+**Nog veiliger: laagspanning.** Met een gekeurde 12 V-adapter bij het stopcontact en een 12 V-ledlamp met E27-voet komt er helemaal geen
+230 V in de lamp. Dan vervalt het gevaar van spanning op het metaal. De adapter, lamp en schakelaar moeten wel bij elkaar passen, en
+zet er "12 V" op: een gewone lamp brandt er niet op, en een 12 V-lamp mag niet in een gewone fitting.
+
+**Vragen voor de elektricien**
+- [ ] Er is geen randaarde. Is de isolatie tussen de stroom en het metaal van kap, klem en arm **overal dubbel genoeg**?
+- [ ] Zit deze groep achter een **aardlekschakelaar** van 30 mA?
+- [ ] Is de gekozen schakelaar geschikt voor deze plek?
+- [ ] Is het gekozen printmateriaal geschikt bij deze warmte?
+
+**Controleren, met de stekker eruit**
+- [ ] Trek stevig aan het snoer: er mag niets schuiven in de fitting
+- [ ] Draai en kantel de lamp helemaal: het snoer mag nergens klem zitten of schuren
+- [ ] Nergens is blank koper te zien, en er steken geen losse draadjes uit de klemmen
+- [ ] Meet met een multimeter: **geen verbinding** tussen een van de pennen van de stekker en het metaal van kap, klem, arm of schakelaar. Doe dat met de schakelaar aan én uit
+- [ ] Laat het resultaat nakijken
+
+**Bij het eerste gebruik**
+- Gebruik alleen een **ledlamp**. Een gloeilamp of halogeenlamp wordt te warm voor geprinte delen.
+- Gebruik een stopcontact achter een **aardlekschakelaar** van 30 mA. Die werkt ook zonder randaarde, maar grijpt dan pas in als er stroom weglekt, bijvoorbeeld door iemand die het metaal aanraakt. Het is dus een vangnet en geen vervanging voor goede isolatie.
+- Blijf er het eerste uur bij en voel daarna, met de stekker eruit, of de houder niet heet is geworden.
+- Ruik je iets, flikkert de lamp of wordt de houder zacht: stekker eruit en niet meer gebruiken.
 
 ---
 
@@ -349,10 +453,7 @@ Voorbeeld van de labels in het model, hier de groep *Maten - houder*. De namen z
 6. Draai de schroefring van de fitting er als borging tegenaan.
 7. Leg de veerklem in de groeven, met de kogel recht voor het kabelgat en tussen de kommetjes, en draai de vleugelmoeren niet harder aan dan nodig. Laat tussen kogel en houder een beetje speling in het snoer, en controleer of het niet klem zit als je de lamp kantelt.
 
-**Veiligheid (230 V)**
-- De fitting met CE-markering moet de stroom isoleren, niet de geprinte delen.
-- Kap en veerklem zijn van metaal. Een kunststof fitting heeft meestal geen aardaansluiting: laat aarding en bedrading beoordelen door iemand met verstand van elektra.
-- Gebruik een ledlamp. In het model past een lamp tot ongeveer 85 mm lang binnen de kap.
+**Veiligheid:** volg bij het aansluiten het hoofdstuk [Veilig aansluiten](#veilig-aansluiten-230-v). In het model past een ledlamp tot ongeveer 85 mm lang binnen de kap.
 
 ---
 
@@ -368,7 +469,7 @@ Meet dit na voordat je iets laat printen.
 | Gat door de kogel | ± Ø 6 | alleen voor de tekening; heeft geen invloed op de printdelen |
 | Schouder van de kap, aan de binnenkant | nagetekend van een foto | loopt hij steiler af, dan komt de ring iets lager uit; maak `hoog_schuin` dan groter |
 | Kogel van de armatuur | ± Ø 20 | nameten; bepaalt de ruimte tussen kogel en houder |
-| Aarding | – | laten beoordelen |
+| Aarding | geen | het stopcontact heeft geen randaarde; laat de dubbele isolatie beoordelen |
 
 ---
 
@@ -416,9 +517,8 @@ De bolle bovenkant wordt vlakker en 2 mm hoger. In het midden komt een gat waar 
 | Past in het model | ja, met ± 4 mm ruimte voor de draden | ja, ruim |
 | Let op | metalen hendel en moer | dit voorbeeld heeft drie standen; zoek dezelfde maat met alleen aan en uit |
 
-**Veiligheid.** De hendel raak je aan en er staat 230 V op de schakelaar. Een metalen hendel in een kunststof houder is niet geaard.
-Kies liever een schakelaar met een **geïsoleerde hendel** en een Europese keuring (ENEC of VDE); bij de grote noemt Conrad alleen UL en CSA.
-Laat de keuze en de aansluiting nakijken door iemand met verstand van elektra.
+**Veiligheid.** De hendel raak je aan en er staat 230 V op de schakelaar. Neem daarom een **geïsoleerde hendel** en een Europese keuring
+(**ENEC of VDE**). De grote van Conrad heeft een metalen hendel en noemt alleen UL en CSA. Zie de [actielijst](#actielijst) en [Veilig aansluiten](#veilig-aansluiten-230-v).
 
 Zelf bekijken: in OpenSCAD staat de grote schakelaar standaard aan. Met `schakelaar` in de Customizer kies je *Groot*, *Klein* of *Geen*.
 Met *Geen* is de houder precies gelijk aan versie 9.
