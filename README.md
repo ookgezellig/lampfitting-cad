@@ -5,9 +5,11 @@ Een oude lamp met een afgebroken bakelieten houder weer bruikbaar maken met een 
 
 ![De lamp in 3D](models/lampfitting/afbeeldingen/3d-doorsnede.png)
 
-**[Lees het volledige projectarchief](models/lampfitting/README.md)**
+**[Lees het volledige projectarchief](models/lampfitting/README.md)** · **[Bekijk de versiegeschiedenis](models/lampfitting/VERSIEGESCHIEDENIS.md)** · **[Bekijk de film](models/lampfitting/film/ontwerp-van-de-lamp.mp4)**
 
-> Het ontwerp klopt in het 3D-model, maar is voor zover bekend niet geprint en niet in het echt getest.
+![De lamp opgebouwd](models/lampfitting/film/opbouw.gif)
+
+> Het ontwerp klopt in het 3D-model, maar is nog niet geprint en niet in het echt getest. Dat is de volgende stap.
 > Werk je met 230 V, laat de aansluiting en aarding dan beoordelen door iemand met verstand van elektra.
 
 ## Ontwerpen
@@ -53,5 +55,6 @@ De volledige tekst staat in [LICENSE](LICENSE). Dit geldt **niet** voor werk van
 
 | Onderdeel | Maker en licentie |
 |---|---|
+| `models/lampfitting/bronnen/` | Schermafbeeldingen van websites, rechten bij de [genoemde sites](models/lampfitting/bronnen/README.md) |
 | `libraries/MCAD/` (submodule) | [openscad/MCAD](https://github.com/openscad/MCAD), zie de licenties daar |
 | `.claude/skills/openscad/` | [andreahaku/openscad_claude_skill](https://github.com/andreahaku/openscad_claude_skill), MIT volgens de README, aangepast voor Windows |
