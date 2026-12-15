@@ -1,6 +1,6 @@
 # Versiegeschiedenis
 
-Hoe het ontwerp in twee dagen van een kopie van de oude houder groeide naar wat het nu is: per versie wat er veranderde,
+Hoe het ontwerp in een paar dagen van een kopie van de oude houder groeide naar wat het nu is: per versie wat er veranderde,
 waarom, wat er misging en wat we ervan leerden. Terug naar het [projectarchief](README.md).
 
 ![Ontwikkeling van het ontwerp](geschiedenis/ontwikkeling.png)
@@ -20,6 +20,7 @@ De [tijdlijn in beeld](#tijdlijn-in-beeld) laat alle stadia zien, en [per onderd
 [Fase 5](#fase-5-klopt-het-met-de-echte-lamp) ·
 [Fase 6](#fase-6-klaarmaken-voor-het-printen) ·
 [Fase 7](#fase-7-een-schakelaar-erbij) ·
+[Fase 8](#fase-8-veiliger-en-steviger) ·
 [Weg van het snoer](#de-weg-van-het-snoer-drie-keer-veranderd) ·
 [Bewust weggelaten](#bewust-weggelaten) ·
 [Fouten](#fouten-en-hoe-ze-aan-het-licht-kwamen) ·
@@ -44,6 +45,7 @@ De [tijdlijn in beeld](#tijdlijn-in-beeld) laat alle stadia zien, en [per onderd
 | [8](#versie-8-het-snoer-door-de-kogel) | 14 dec, 10:28 | Snoer door de kogel, echte kleuren, raster in mm | gelijk aan 7 |
 | [9](#versie-9-sterker-en-de-fitting-van-binnen) | 14 dec, ca. 11:00 | Dikkere wand, trechtergat, tweede trekontlasting, fitting van binnen | nieuwe houder en trekontlasting |
 | [10](#versie-10-tuimelschakelaar-bovenop-concept) | 14 dec, ca. 11:30 | Schakelaar boven in een vlakkere houder (concept) | houder met gat, als de schakelaar gekozen is |
+| [11](#versie-11-gekromde-ring-en-drukschakelaar) | 15 en 16 dec, rond middernacht | Ring volgt de nagemeten kap, keuze uit schakelaars en kleuren (concept) | nieuwe ring, en houder met gat van 10,3 |
 
 Over de nummers: tijdens het werk telde elk bestand zijn eigen versies. Hier is dat één doorlopende reeks geworden.
 Versie 1 tot en met 4 is `lampfitting.scad`, versie 5 is `schroefmof.scad` en vanaf versie 6 is het `lamp-compleet.scad`.
@@ -59,7 +61,7 @@ De tussenstappen met een letter (6a, 7b) zijn niet apart bewaard, behalve als be
 
 ### Tijdlijn in beeld
 
-Een rood label betekent: fout gebleken of verworpen.
+Een rood label betekent: fout gebleken of verworpen. 
 
 ![Tijdlijn van het ontwerp](geschiedenis/tijdlijn.png)
 
@@ -72,6 +74,10 @@ Een rood label betekent: fout gebleken of verworpen.
 **De ring**
 
 ![De ring](geschiedenis/collage-ring.png)
+
+**De schakelaar en de kleur**
+
+![De schakelaar](geschiedenis/collage-schakelaar.png)
 
 **De trekontlasting**
 
@@ -303,13 +309,66 @@ De actuele bouwtekeningen staan in het [projectarchief](README.md#bouwtekeningen
 
 | Van buiten | Doorsnede |
 |---|---|
-| ![Schakelaar](afbeeldingen/3d-schakelaar.png) | ![Schakelaar doorsnede](afbeeldingen/3d-schakelaar-doorsnede.png) |
+| ![Schakelaar](geschiedenis/v10-schakelaar.png) | ![Schakelaar doorsnede](geschiedenis/v10-schakelaar-doorsnede.png) |
 
 - **Idee:** de lamp bovenop aan en uit kunnen zetten.
 - **Veranderd:** de bolle bovenkant van de houder is vlakker en 2 mm hoger, met een gat van 12,2.
 - **Twijfel vooraf:** past het blokje van 25,5 × 13 × 12,8 wel in de houder? In het model wel, met ongeveer 4 mm over voor de draden.
 - **Gevolg voor de draden:** de bruine draad loopt via de schakelaar, met een lasverbinding. De blauwe gaat rechtstreeks naar de fitting.
 - **Open:** het precieze type. Een geïsoleerde hendel en een Europese keuring hebben de voorkeur, want je raakt hem aan en er staat 230 V op.
+- **Afloop:** in versie 11 vervangen door een kunststof drukschakelaar.
+
+---
+
+## Fase 8: veiliger en steviger
+
+### Versie 11: gekromde ring en drukschakelaar
+
+| Drukknop | Draden in de houder |
+|---|---|
+| ![Drukknop](afbeeldingen/3d-drukknop.png) | ![Doorsnede](afbeeldingen/3d-drukknop-doorsnede.png) |
+
+**Zo ging het, stap voor stap**
+
+| Stap | Tijd | Wat | Uitkomst |
+|---|---|---|---|
+| 11 | 15 dec, 23:37 | Ring met brede, gekromde voet | gebleven |
+| 11a | 23:45 | Kunststof drukknop van Lamplord | past, maar steekt te ver uit |
+| meten | 23:52 | Twee nieuwe foto's met een liniaal op de kap | gat klopt, kromming niet |
+| 11 | 16 dec, 00:05 | Kap en ring aangepast aan de foto's | gebleven |
+| 11 | 00:08 | Zwarte drukschakelaar van Conrad, bovenop | **gekozen** |
+| 11b | 00:11 | Schakelaars in de zijkant | te krap voor de draden |
+| 11c | 00:20 | Houder in gebroken wit | favoriete kleur |
+
+**De ring**
+
+![Ring tegen de kap](tekeningen/10-ring-tegen-de-kap.png)
+
+- **Aanleiding:** een ring op Thingiverse met een brede, vlakke flens. De vraag was of zo'n vlakke rand wel aansluit op de ronde kap.
+- **Veranderd:** onze hoge ring kreeg een bredere voet van Ø 58, waarvan de bovenkant de binnenkant van de kap volgt. Eerst was dat een smal, recht schuin randje.
+- **Afweging:** de gevonden ring is niet als basis gebruikt. Hij is te laag, en ons model had het juiste draad en de juiste hoogte al. Het idee van de brede flens is wel overgenomen.
+- **Nagemeten:** met een nieuwe foto, waarop een liniaal op de kap ligt, bleek de kap vlakker te lopen dan in het model: 1,25 mm zakking bij de rand van de ring in plaats van 1,8. De eerste foto was schuin genomen. Na correctie voor het perspectief geven beide foto's dezelfde vorm.
+- **Centreerrandje:** iets kleiner, van 41,9 naar 41,5. Het gat meet op de foto 42 à 42,5, dus zo past het zeker.
+- **Zekerheid:** op ongeveer 0,2 mm na. Ter controle is er een [kartonnen mal op ware grootte](tekeningen/11-mal-kap-ware-grootte.pdf) om hem eerst te controleren.
+
+![Kromming van de kap](afbeeldingen/foto-kromming-kap.jpg)
+
+**De schakelaar**
+
+- **Aanleiding:** de metalen schakelaar van versie 10 was niet veilig genoeg, omdat het stopcontact geen aarde heeft.
+- **Eerst:** een kunststof drukknop van Lamplord, met wit knopje. Die paste, maar stak te ver uit en leek niet retro genoeg.
+- **Daarna vergeleken:** drie schakelaars, bovenop en in de zijkant waar vroeger het langwerpige gat zat.
+- **De zijkant viel af.** Dat was het mooist, zeker met de metalen schakelaar, maar de draden zitten er te krap.
+- **Gekozen:** de zwarte drukschakelaar interBär van Conrad, bovenop. 250 V, 2 A, en genoeg ruimte voor de draden.
+- **Meevaller:** hij heeft schroefklemmen, dus de losse lasverbinding van versie 10 vervalt. De bovenkant kon weer 2 mm lager.
+
+![Schakelaars in de zijkant](afbeeldingen/schakelaars-zijkant.png)
+
+**De kleur**
+
+- Naast bakelietbruin is er nu een gebroken witte houder om te bekijken. Wit met de zwarte Conrad-knop is tot nu toe favoriet.
+
+![Kleuren](afbeeldingen/houder-kleuren.png)
 
 Meer in het [projectarchief](README.md#een-schakelaar-bovenop-concept).
 
@@ -343,6 +402,8 @@ kostte het alleen tekenwerk: de houder zelf bleef van versie 6 tot en met 8 geli
 | Het oude schroefdraad (39,8 × 2,1) | Niet te koop; modern E27-draad wel |
 | Koppelstuk op de oude houder | De oude houder is zelf de zwakke plek |
 | Sluitring plus mof | Alleen nodig bij een fitting met gladde rand. Staat nog in [fitting-met-rand](output/fitting-met-rand) |
+| Schakelaar in de zijkant | Het mooist, maar te krap voor de draden |
+| Metalen tuimelschakelaar | Je raakt metaal aan terwijl de lamp geen aarde heeft |
 | Nokje tegen draaien | De lamp moet juist vrij kunnen draaien, en het snoer heeft genoeg speling |
 
 ---
@@ -361,6 +422,7 @@ kostte het alleen tekenwerk: de houder zelf bleef van versie 6 tot en met 8 geli
 | Kap als vlak getekend | Vergelijken met de echte lamp | Ring drukt op de schouder in plaats van rond het gat |
 | Weg van het snoer verkeerd begrepen | Lamp weer gemonteerd | Alleen verkeerde tekeningen |
 | Metalen schroefhuls in de fitting | Foto's van een aansluitblokje | Alleen een verkeerde tekening |
+| Kap te rond getekend, door een schuin genomen foto | Nieuwe foto met liniaal op de kap | Ring drukt alleen bij het gat |
 | Oude ring op het restje draad leek genoeg | Lamp weer gemonteerd | Kap te los |
 
 Opvallend: bijna elke fout kwam uit door **een echt onderdeel of een nieuwe foto**, niet door langer te rekenen.
@@ -372,6 +434,7 @@ Opvallend: bijna elke fout kwam uit door **een echt onderdeel of een nieuwe foto
 **Meten**
 - Foto's zijn goed voor de vorm, een schuifmaat voor alles wat moet passen.
 - Meet de spoed over meerdere windingen en deel door het aantal.
+- Meet je een vorm van een foto, neem die dan recht van opzij, met een liniaal in beeld. Schuin genomen lijkt een kap ronder.
 - Schrijf bij elke maat waar hij vandaan komt. Dan weet je later welke je nog moet controleren.
 
 **Ontwerpen**
@@ -413,6 +476,7 @@ Opvallend: bijna elke fout kwam uit door **een echt onderdeel of een nieuwe foto
 | [oud/lamp-compleet-v7.scad](oud/lamp-compleet-v7.scad) | 7 |
 | [oud/lamp-compleet-v8.scad](oud/lamp-compleet-v8.scad) | 8 |
 | [oud/lamp-compleet-v9.scad](oud/lamp-compleet-v9.scad) | 9 |
-| [lamp-compleet.scad](lamp-compleet.scad) | **10, de huidige** (met `schakelaar` op *Geen* gelijk aan 9) |
+| [oud/lamp-compleet-v10.scad](oud/lamp-compleet-v10.scad) | 10 |
+| [lamp-compleet.scad](lamp-compleet.scad) | **11, de huidige** |
 
 De printbestanden van versie 4, het koppelstuk voor E14 en versie 5 staan in [output/oud](output/oud). Print die niet meer.

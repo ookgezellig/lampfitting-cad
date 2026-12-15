@@ -1,11 +1,11 @@
 # Lampfitting: projectarchief
 
 Nieuwe houder voor een oude lamp met metalen kap, zodat er een moderne E27-fitting in past.
-Ontworpen in OpenSCAD op 13 december 2026.
+Ontworpen in OpenSCAD, begonnen op 13 december 2026.
 
 ![De hele lamp in 3D](afbeeldingen/3d-hele-lamp.png)
 
-> **Status op 14 december 2026: de onderdelen moeten nog geprint worden.**
+> **Status op 16 december 2026 (versie 11): de onderdelen moeten nog geprint worden.**
 > Eerst leek een eenvoudiger oplossing te werken: er zat nog een klein randje oud schroefdraad op de houder, en daar
 > paste de oude sluitring op. Terug op zijn plek bleek de kap toch te los te zitten. Printen is dus alsnog nodig.
 >
@@ -38,29 +38,26 @@ Ontworpen in OpenSCAD op 13 december 2026.
 
 In deze volgorde, want elke stap heeft de vorige nodig. Afgevinkt is al gedaan.
 
-- [x] Ontwerp klaar in het 3D-model, met schakelaar als concept (versie 10)
+- [x] Ontwerp klaar in het 3D-model, met gekromde ring en drukschakelaar (versie 11)
 
 **1. Kopen**
 - [ ] E27-fitting met doorlopend draad, [Bailey 141122](https://www.elektramat.nl/bailey-lamphouder-e27-buitendraad-met-schroefring-141122/)
 - [ ] Trekontlaster M10×1 met kunststof schroefje, [zwart](https://www.lamplord.nl/nl/trekontlaster-zwart.html)
 - [ ] 2 boutjes M3 × 14 met moer
 - [ ] Ledlamp E27, hoogstens ongeveer 85 mm lang
-- [ ] Klein materiaal: adereindhulsjes en, als er een schakelaar komt, een geïsoleerde lasverbinding en isolatiekous
+- [ ] Klein materiaal: adereindhulsjes en isolatiekous
 
-**2. Schakelaar kiezen, of besluiten dat hij er niet komt**
-- [ ] Zoek een tuimelschakelaar met:
-  - een **geïsoleerde (kunststof) hendel**: vereist, want er is geen randaarde
-  - een **Europese keuring: ENEC of VDE**
-  - geschikt voor **250 V wisselspanning**, met een stand voor alleen aan en uit
-  - een blokje van hoogstens 25,5 × 13 × 12,8 mm
+**2. Drukschakelaar**
+- [ ] Koop de [zwarte drukschakelaar interBär 3030-211.02 bij Conrad](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html) (250 V, 2 A, kunststof)
+- [ ] Kijk of er een keurmerk op staat, liefst **ENEC of VDE**. De winkelpagina noemt dat niet
+- [ ] Meet hem na: blokje 25 × 14, schroefdraad M10
 - [ ] Laat de keuze nakijken door iemand met verstand van elektra
-- [ ] Meet de gekochte schakelaar na: blokje, schroefdraad en het gat dat hij nodig heeft
-
-De grote van Conrad in het model heeft een metalen hendel en alleen UL- en CSA-keuring. Die is dus een voorbeeld voor de maat, en **niet geschikt** voor deze lamp op 230 V.
+- [ ] Kies de kleur van de houder: [bakelietbruin of gebroken wit](#kleur-van-de-houder)
 
 **3. Nameten** (zie [Nog te controleren](#nog-te-controleren))
 - [ ] Bolle kant van de fitting: **hoogstens 33,7 mm**
 - [ ] Dikte van het snoer: het model rekent met 4 mm
+- [ ] Kromming van de kap: print de [kartonnen mal](tekeningen/11-mal-kap-ware-grootte.pdf) op 100%, knip hem uit en pas hem in de kap
 - [ ] Afwijkende maten aanpassen in [lamp-compleet.scad](lamp-compleet.scad) en nieuwe printbestanden maken
 
 **4. Printservice zoeken**
@@ -70,7 +67,7 @@ De grote van Conrad in het model heeft een metalen hendel en alleen UL- en CSA-k
 - [ ] Pas ze: kraagje in het gat van de kap, ringetje op de fitting, bolle kant van de fitting in het kraagje
 
 **5. De echte onderdelen printen**
-- [ ] Houder: [zonder schakelaar](output/lamp-houder.stl) **of** [met gat voor de schakelaar](output/met-schakelaar/lamp-houder-schakelaar-groot.stl). Dat gat hoort bij de grote van Conrad; kies je een andere, pas het dan eerst aan
+- [ ] Houder: [zonder schakelaar](output/lamp-houder.stl) **of** [met gat voor de Conrad-schakelaar bovenop](output/met-schakelaar/lamp-houder-conrad-boven.stl). Print die pas als je de knop hebt nagemeten
 - [ ] [Hoge ring](output/lamp-hogering.stl)
 - [ ] [Trekontlasting](output/lamp-trekontlasting.stl)
 
@@ -103,8 +100,8 @@ metaal zitten.
 | Snoer bij het draadgat | De geprinte trekontlasting klemt op de **buitenmantel**, niet op losse aders |
 | Fitting | Een gekochte fitting met CE-markering. Die isoleert de stroom; de geprinte delen doen dat **niet** |
 | Gekochte trekontlaster | Schroefje op de buitenmantel, of met een schakelaar op de isolatiekous. Nooit op een losse ader |
-| Schakelaar | **Geen metalen hendel**: zonder aarde is een geïsoleerde hendel hier een vereiste. ENEC- of VDE-keuring. In de **bruine** draad, niet in de blauwe |
-| Lasverbinding | Helemaal geïsoleerd, geen blank koper te zien. Geen losse tape |
+| Schakelaar | De **kunststof drukschakelaar** van Conrad, 250 V en 2 A: aan de buitenkant zit geen metaal. Controleer het keurmerk. In de **bruine** draad, niet in de blauwe |
+| Schroefklemmen van de drukknop | Adereindhulsje om elke draad, goed vast, geen losse koperdraadjes. Houd ze vrij van de wand van de houder |
 
 **Welke draad waar**
 
@@ -119,6 +116,21 @@ Heeft het oude snoer andere kleuren, of is de isolatie hard, gebarsten of rafeli
 **Nog veiliger: laagspanning.** Met een gekeurde 12 V-adapter bij het stopcontact en een 12 V-ledlamp met E27-voet komt er helemaal geen
 230 V in de lamp. Dan vervalt het gevaar van spanning op het metaal. De adapter, lamp en schakelaar moeten wel bij elkaar passen, en
 zet er "12 V" op: een gewone lamp brandt er niet op, en een 12 V-lamp mag niet in een gewone fitting.
+
+**Is het met de kunststof drukknop veiliger geworden?**
+
+Ja, vooral tegen een **schok**. Dat is iets anders dan kortsluiting:
+
+| | Metalen tuimelschakelaar (versie 10) | Kunststof drukknop (versie 11) |
+|---|---|---|
+| **Schok**: je raakt iets aan waar spanning op staat | Hendel en moer van metaal, zonder aarde die een fout opvangt | Knop, moer en hals van kunststof: **duidelijk beter** |
+| **Kortsluiting**: bruin en blauw raken elkaar | Extra lasverbinding in de houder | Geen lasverbinding meer, dus een zwakke plek minder: **iets beter** |
+
+Wat hetzelfde blijft:
+- In de houder zitten nog steeds losse aders en metalen klemschroefjes. Netjes aansluiten blijft het belangrijkst.
+- De knop onderbreekt maar één draad. Ook met de lamp uit kan er spanning op de fitting staan, dus altijd eerst de **stekker eruit**.
+- De kap, veerklem en arm blijven van metaal en zonder aarde.
+- Bij een echte kortsluiting grijpt de zekering in, niet de schakelaar.
 
 **Vragen voor de elektricien**
 - [ ] Er is geen randaarde. Is de isolatie tussen de stroom en het metaal van kap, klem en arm **overal dubbel genoeg**?
@@ -198,8 +210,8 @@ Kijk in de gekochte fitting zelf welke klem naar het middelste contact gaat: daa
 
 | Onderdeel | Herkomst | Bestand |
 |---|---|---|
-| Houder | printen | [lamp-houder.stl](output/lamp-houder.stl), of [met gat voor een schakelaar](output/met-schakelaar/lamp-houder-schakelaar-groot.stl) |
-| Tuimelschakelaar (concept, mag ook weg) | kopen | zie [Een schakelaar bovenop](#een-schakelaar-bovenop-concept) |
+| Houder | printen | [lamp-houder.stl](output/lamp-houder.stl), of [met gat voor de schakelaar](output/met-schakelaar/lamp-houder-conrad-boven.stl) |
+| Zwarte drukschakelaar interBär 3030-211.02 (mag ook weg) | kopen | [conrad.nl](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html), zie [Een schakelaar bovenop](#een-schakelaar-bovenop-concept) |
 | Hoge ring | printen | [lamp-hogering.stl](output/lamp-hogering.stl) |
 | Trekontlasting, 2 helften | printen | [lamp-trekontlasting.stl](output/lamp-trekontlasting.stl) |
 | 2 boutjes M3 × 14 met moer (kop max. Ø 6 × 3 mm) | kopen | – |
@@ -283,8 +295,14 @@ Hoogtes zijn gemeten vanaf de voet van de koepel (= 0).
 | Buitenkant van de hals / het opstaande randje | Ø 44 | ? (uit `lampenkap-notities.md`) |
 | Totale hoogte | ± 120 | opgegeven, ongeveer |
 | Opening onderaan | ± Ø 135 | F, grof |
-| Vlak deel rond het gat | tot ± Ø 46 | F |
-| Schouder: zakt ten opzichte van het gat | ± 0,6 bij Ø 50, ± 2 bij Ø 60, ± 7,5 bij Ø 80 | F |
+| Gat bovenin, ter controle | binnenkant 42 à 42,5; buitenkant van de rand ± 43,8 | F (liniaal en schuifmaat) |
+| Schouder: zakt ten opzichte van het gat | 0,45 bij Ø 50, 1,25 bij Ø 58, 2,5 bij Ø 66, 6,3 bij Ø 80 (± 0,2 bij de ring) | F, uit twee foto's berekend |
+
+**De kromming, uit de foto van 15 december.** De liniaal op de foto geeft de schaal. De groene lijn is de nieuwe vorm in het model,
+met correctie voor het perspectief. De rode is de vorm die er eerst in zat. Die kwam van een foto van 13 december die schuin was
+genomen, waardoor de kap ronder leek. Met de correctie geven beide foto's dezelfde vorm.
+
+![Kromming van de kap](afbeeldingen/foto-kromming-kap.jpg)
 
 > [lampenkap-notities.md](lampenkap-notities.md) noemt andere schattingen: opening 17–19 cm en lengte 15–17 cm, met
 > "nameten" erbij. Hoogte en opening zijn dus **onzeker**. Voor de passing van de houder maken ze niet uit, wel voor de
@@ -340,8 +358,8 @@ E14, ter vergelijking: draad 28 × 2, lengte ± 53, schroefring ± Ø 35 (levera
 
 | Onderdeel | Maten (O) |
 |---|---|
-| **Houder** | Buitenkant en groeven als de oude. Draad Ø 39,4 × 2,5, 16 hoog, diepte 0,85. Centreerrandje Ø 41,9 × 1,2. Boring Ø 34,2 (de oude was 35,2), 68,8 diep, bolle bodem van 2,4. Totaal 71,2 hoog. Eén kabelgat Ø 10, dat naar buiten toe als een trechter uitloopt tot Ø 16. |
-| **Hoge ring** | Ø 50 buiten, recht en glad, 30 hoog. De kant tegen de kap is vlak tot Ø 45 en loopt daarna 0,8 af, mee met de schouder van de kap. Doorlopend binnendraad: kleinste gat Ø 38,4, grootste Ø 40,1, spoed 2,5. Speling 0,5 ten opzichte van Ø 39,6. |
+| **Houder** | Buitenkant en groeven als de oude. Draad Ø 39,4 × 2,5, 16 hoog, diepte 0,85. Centreerrandje Ø 41,5 × 1,2. Boring Ø 34,2 (de oude was 35,2), 68,8 diep, bolle bodem van 2,4. Totaal 71,2 hoog. Eén kabelgat Ø 10, dat naar buiten toe als een trechter uitloopt tot Ø 16. |
+| **Hoge ring** | Ø 50 buiten, recht en glad, 30 hoog. Aan de kant van de kap een voet van Ø 58, waarvan de bovenkant de kromming van de kap volgt. De buitenrand van de voet is 2,5 dik en loopt onder 45° terug. Doorlopend binnendraad: kleinste gat Ø 38,4, grootste Ø 40,1, spoed 2,5. Speling 0,5 ten opzichte van Ø 39,6. |
 | **Trekontlasting** | 2 helften van 23 × 14,7 × 8, voor een snoer van Ø 4. 2 × M3 × 14, hart op hart 15,6. |
 
 Kleinste wanddiktes van de houder: 1,75 achter het draad (was 1,25), 2,3 in groef 1 en 2,6 in groef 2.
@@ -365,6 +383,23 @@ Zonder schakelaar. De vlakke bovenkant met gat staat in [tekening 9](#een-schake
 [SVG](tekeningen/2-hoge-ring.svg)
 
 ![Tekening hoge ring](tekeningen/2-hoge-ring.png)
+
+Zo sluit hij aan op de kap, oud naast nieuw ([SVG](tekeningen/10-ring-tegen-de-kap.svg)):
+
+![Ring tegen de kap](tekeningen/10-ring-tegen-de-kap.png)
+
+**Vergeleken met de ringen die je vond**
+
+| | [Thingiverse 3140522](https://www.thingiverse.com/thing:3140522) | [Cults3D Schraubring E27](https://cults3d.com/en/3d-model/home/schraubring-e27) | Onze ring |
+|---|---|---|---|
+| Hoogte | laag | lager dan de onze | **30**, nodig voor houder én fitting |
+| Kant tegen de kap | brede, vlakke flens | smalle, vlakke rand | brede voet, **gekromd** |
+| Schroefdraad | overal | alleen in de onderste helft (te zien op de foto) | overal, dezelfde spoed van 2,5 als de houder |
+| Grip | blokjes | groeven | glad |
+
+Van beide is alleen de foto bekeken; de bestanden zelf zijn niet nagemeten. Van de eerste is het idee van de **brede flens**
+overgenomen. Het bestand zelf is niet gebruikt, want voor het aanpassen van de hoogte en het draad is ons eigen model handiger.
+Die ring is van ProtoX3D, met licentie CC BY.
 
 ### 3. Trekontlasting
 [SVG](tekeningen/3-trekontlasting.svg)
@@ -412,6 +447,10 @@ Zonder schakelaar. De vlakke bovenkant met gat staat in [tekening 9](#een-schake
 |---|---|
 | ![Draadgat](afbeeldingen/3d-draadgat.png) | ![Veerklem](afbeeldingen/3d-veerklem.png) |
 
+| Hoge ring, met de gekromde voet boven | Maten van de hoge ring |
+|---|---|
+| ![Hoge ring](afbeeldingen/3d-hoge-ring.png) | ![Maten hoge ring](afbeeldingen/3d-maten-hoge-ring.png) |
+
 ### De namen van alle onderdelen
 
 ![Namen van de onderdelen](afbeeldingen/3d-namen.png)
@@ -441,14 +480,14 @@ Voorbeeld van de labels in het model, hier de groep *Maten - houder*. De namen z
 |---|---|
 | `lamp-proefset.stl` | Als eerste. Het kraagje hoort in het gat van de kap te vallen, het ringetje op de fitting te draaien. De bolle kant van de fitting hoort in het kraagje te passen. |
 | `lamp-houder.stl` | Ondersteuning onder de kraag. Massief (100%, minstens 4 wandlijnen): de hele lamp hangt eraan. |
-| `lamp-hogering.stl` | Geen ondersteuning. De schuine kant ligt boven; die komt straks tegen de kap. |
+| `lamp-hogering.stl` | Geen ondersteuning. De gekromde voet ligt boven; die komt straks tegen de kap. |
 | `lamp-trekontlasting.stl` | Geen ondersteuning. Bevat beide helften. |
 
 **In elkaar zetten**
 1. Steek het draad van de houder van buiten door het gat in de kap.
 2. Steek het snoer dat uit de kogel komt door het ronde gat van de houder en door de kap naar buiten.
 3. Schroef de geprinte trekontlasting om de **buitenmantel** en schuif de gekochte trekontlaster over het snoer. Sluit de blauwe draad aan op N en de bruine op L, schroef kapje en huls in elkaar, draai de trekontlaster in de fitting en zet het schroefje vast op de buitenmantel.
-4. Draai de hoge ring ver op de fitting, met de **schuine kant naar de kap**.
+4. Draai de hoge ring ver op de fitting, met de **brede, gekromde voet naar de kap**.
 5. Zet de fitting tegen de houder, houd hem stil en draai **alleen de ring** naar de houder toe, tot de kap klemt. Zo verdraait de kabel niet.
 6. Draai de schroefring van de fitting er als borging tegenaan.
 7. Leg de veerklem in de groeven, met de kogel recht voor het kabelgat en tussen de kommetjes, en draai de vleugelmoeren niet harder aan dan nodig. Laat tussen kogel en houder een beetje speling in het snoer, en controleer of het niet klem zit als je de lamp kantelt.
@@ -467,7 +506,7 @@ Meet dit na voordat je iets laat printen.
 | Draad van de Bailey-fitting | Ø 39,6 × 2,5 | proefringetje moet soepel draaien |
 | Dikte van het snoer | 4 | moet door de kogel passen. Met twee trekontlastingen is de bocht krap (straal ± 6): het snoer moet soepel zijn. Meet na en pas `kabel_d` aan vóór je de trekontlasting print |
 | Gat door de kogel | ± Ø 6 | alleen voor de tekening; heeft geen invloed op de printdelen |
-| Schouder van de kap, aan de binnenkant | nagetekend van een foto | loopt hij steiler af, dan komt de ring iets lager uit; maak `hoog_schuin` dan groter |
+| Schouder van de kap, aan de binnenkant | berekend uit twee foto's | past de [mal](tekeningen/11-mal-kap-ware-grootte.pdf) niet, pas dan `kap_schouder` aan; de ring verandert vanzelf mee |
 | Kogel van de armatuur | ± Ø 20 | nameten; bepaalt de ruimte tussen kogel en houder |
 | Aarding | geen | het stopcontact heeft geen randaarde; laat de dubbele isolatie beoordelen |
 
@@ -478,6 +517,7 @@ Meet dit na voordat je iets laat printen.
 | Verbetering | Waarom | Stand |
 |---|---|---|
 | **Dikkere wand achter het schroefdraad**: 1,75 in plaats van 1,25 | Bij het schroefdraad is de oude houder afgebroken. | verwerkt |
+| **Gekromde voet aan de hoge ring** | Steunt de kap tot 29 mm van het midden in plaats van 25, en volgt de kromming. Zo kan de kap minder wiebelen. Rammelt hij toch, leg er dan een dun ringetje rubber of vilt tussen. | verwerkt |
 | **Trechtervormig draadgat** | De lamp moet vrij kunnen draaien en kantelen. Kantel je de arm 45°, dan komt het snoer 7 mm naast het midden uit de kogel. De ronde trechter voorkomt dat het over een scherpe rand schuurt. | verwerkt |
 | **Tweede trekontlasting** in de fitting | De geprinte vangt trekkracht op bij het draadgat, de gekochte bij de fitting. | verwerkt |
 | Nokje tegen draaien | Zou voorkomen dat de houder in de klem draait, maar het is een leeslamp die juist veel gedraaid wordt. Het snoer heeft genoeg speling. | bewust niet gedaan |
@@ -490,37 +530,66 @@ en de bocht wordt dan ruimer (straal ± 9 in plaats van ± 6). Zet daarvoor `too
 
 ## Een schakelaar bovenop (concept)
 
-> **Versie 10 is een concept.** De schakelaar staat in alle beelden, maar het precieze type is nog niet gekozen. Er zijn daarom
-> twee printbestanden voor de houder: [zonder schakelaar](output/lamp-houder.stl) (versie 9) en
-> [met gat voor de grote schakelaar](output/met-schakelaar/lamp-houder-schakelaar-groot.stl). Print die laatste pas als je de
-> schakelaar in handen hebt en hebt nagemeten.
+> **Nog een concept.** De gekozen schakelaar past in het model, maar is nog niet gekocht of nagemeten. Printbestanden voor de houder:
+> [zonder schakelaar](output/lamp-houder.stl) en [met gat voor de gekozen schakelaar](output/met-schakelaar/lamp-houder-conrad-boven.stl).
+
+**Gekozen: de zwarte drukschakelaar [interBär 3030-211.02 van Conrad](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html), bovenop.**
+Hij steekt het minst uit, past bij de oude lamp, is van kunststof en er is boven in de houder genoeg ruimte voor de draden.
 
 | Van buiten | Doorsnede met de draden |
 |---|---|
-| ![Schakelaar](afbeeldingen/3d-schakelaar.png) | ![Doorsnede](afbeeldingen/3d-schakelaar-doorsnede.png) |
-
-De bolle bovenkant wordt vlakker en 2 mm hoger. In het midden komt een gat waar de schakelaar in schroeft.
+| ![Schakelaar](afbeeldingen/3d-drukknop.png) | ![Doorsnede](afbeeldingen/3d-drukknop-doorsnede.png) |
 
 ![Tekening schakelaar](tekeningen/9-schakelaar.png)
 
+**Zo zit hij vast.** Het blokje gaat van binnenuit tegen de bovenkant en ligt in een nis, zodat het niet meedraait. De hals steekt
+door het gat. Van buiten draai je de zwarte moer erop, en die klemt de houder ertussen.
+
+| Maat | In het model | Bron |
+|---|---|---|
+| Blokje | 25 × 14 × 7,7 | maattekening Conrad, hoogte eruit afgeleid |
+| Kraag tussen blokje en schroefdraad | Ø 13 × 1,5 | maattekening Conrad |
+| Schroefdraad | M10×1, 7,5 lang | maattekening Conrad |
+| Hoogte met knop | 25,6 | maattekening Conrad |
+| Gat in de houder | 10,3 | schroefdraad plus speling |
+| Bovenkant van de houder | 3 dik, en net zo hoog als de oude houder | ontwerp |
+| Kegelvormige moer | onder Ø 15, 6,5 hoog | geschat van de foto |
+
 **Hoe de draden lopen**
 1. Het snoer zit vast in de geprinte trekontlasting. Daarachter houdt de buitenmantel op.
-2. De **bruine** draad gaat met een geïsoleerde lasverbinding naar de ene draad van de schakelaar.
-3. De **andere** draad van de schakelaar gaat naar klem L in de fitting.
+2. De **bruine** draad gaat naar de ene schroefklem van de schakelaar.
+3. Een nieuwe **zwarte** draad gaat van de andere schroefklem naar klem L in de fitting.
 4. De **blauwe** draad gaat rechtstreeks naar klem N.
 5. Om de twee losse aders zit een isolatiekous. Het schroefje van de gekochte trekontlaster mag niet op losse aders drukken.
 
-| | Groot: [Conrad 1587680](https://www.conrad.nl/nl/p/tru-components-1587680-tc-r13-36a1-11-tuimelschakelaar-250-v-ac-3-a-1x-uit-aan-continu-1-stuk-s-1587680.html) | Klein, zoals [Conrad 2338496](https://www.conrad.com/en/p/tru-components-tc-9353984-toggle-switch-250-v-ac-3-a-1-x-on-off-on-latch-1-pc-s-2338496.html) |
+**Veiligheid.** Zie [Veilig aansluiten](#veilig-aansluiten-230-v).
+
+### De andere mogelijkheden
+
+Drie schakelaars zijn vergeleken, op twee plekken.
+
+![Schakelaars bovenop](afbeeldingen/schakelaars-boven.png)
+
+![Schakelaars in de zijkant](afbeeldingen/schakelaars-zijkant.png)
+
+![Hele lamp met alle schakelaars](afbeeldingen/schakelaars-hele-lamp.png)
+
+| Schakelaar | Bovenop | In de zijkant, tegenover het snoer |
 |---|---|---|
-| Blokje | 25,5 × ± 13 × 12,8 | 13 × 7,9 × ± 10 |
-| Gat in de houder | Ø 12,2 | ± Ø 6,2 |
-| Past in het model | ja, met ± 4 mm ruimte voor de draden | ja, ruim |
-| Let op | metalen hendel en moer | dit voorbeeld heeft drie standen; zoek dezelfde maat met alleen aan en uit |
+| [Conrad interBär 3030-211.02](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html) | **gekozen** | past, maar de draden zitten erg krap |
+| [Lamplord 3-0250](https://www.lamplord.nl/en/black-and-white-plastic-built-in-switch-for.html) | past; het witte knopje steekt ver uit | past, maar de draden zitten erg krap |
+| [Conrad 1587680](https://www.conrad.nl/nl/p/tru-components-1587680-tc-r13-36a1-11-tuimelschakelaar-250-v-ac-3-a-1x-uit-aan-continu-1-stuk-s-1587680.html), metaal | past, maar je raakt metaal aan terwijl de lamp geen aarde heeft | mooi, maar te diep: er is geen ruimte voor de draden |
 
-**Veiligheid.** De hendel raak je aan en er staat 230 V op de schakelaar. Neem daarom een **geïsoleerde hendel** en een Europese keuring
-(**ENEC of VDE**). De grote van Conrad heeft een metalen hendel en noemt alleen UL en CSA. Zie de [actielijst](#actielijst) en [Veilig aansluiten](#veilig-aansluiten-230-v).
+### Kleur van de houder
 
-Zelf bekijken: in OpenSCAD staat de grote schakelaar standaard aan. Met `schakelaar` in de Customizer kies je *Groot*, *Klein* of *Geen*.
+De houder kan ook gebroken wit worden. De vorm en het printbestand blijven gelijk; je kiest de kleur bij het printen.
+**Favoriet tot nu toe: wit met de zwarte, lage knop van Conrad.** Het witte knopje van Lamplord steekt te hoog uit.
+
+![Kleuren van de houder](afbeeldingen/houder-kleuren.png)
+
+Vraag bij een witte houder of het materiaal niet vergeelt door licht en warmte.
+
+Zelf bekijken: kies in de Customizer bij `schakelaar` welke je wilt zien, bij `schakelaar_waar` de plek, en bij `houder_kleur` de kleur.
 Met *Geen* is de houder precies gelijk aan versie 9.
 
 ---
@@ -536,6 +605,8 @@ belangrijkste afwegingen.
 |---|---|---|
 | ![Opbouw](film/opbouw.gif) | ![Weg van het snoer](film/weg-van-het-snoer.gif) | ![Rondom](film/rondom.gif) |
 
+De opbouw is in bakelietbruin, het ronddraaiende beeld in gebroken wit.
+
 De opbouw kun je ook zelf afspelen: kies in OpenSCAD `onderdeel` = *Opbouw stap voor stap*, zet *View > Animate* aan en vul bij
 FPS 10 en bij Steps 100 in.
 
@@ -543,7 +614,7 @@ FPS 10 en bij Steps 100 in.
 
 ## Versiegeschiedenis in het kort
 
-Het ontwerp is in tien versies ontstaan. Het volledige verhaal, met beelden en tekeningen per versie, de afwegingen en de
+Het ontwerp is in elf versies ontstaan. Het volledige verhaal, met beelden en tekeningen per versie, de afwegingen en de
 fouten, staat in de **[versiegeschiedenis](VERSIEGESCHIEDENIS.md)**.
 
 ![Ontwikkeling van het ontwerp](geschiedenis/ontwikkeling.png)
@@ -557,7 +628,8 @@ fouten, staat in de **[versiegeschiedenis](VERSIEGESCHIEDENIS.md)**.
 | 7 | Klem een kwartslag gedraaid, ronde schouders, maatlabels | Vergeleken met de echte lamp |
 | 8 | Snoer door de kogel, echte kleuren, raster in mm | De kap zat toch te los, dus printen is alsnog nodig |
 | 9 | Dikkere wand, trechtergat, tweede trekontlasting, fitting van binnen | Klaarmaken voor het printen |
-| **10** (concept) | Tuimelschakelaar boven in een vlakkere houder | De lamp bovenop aan en uit kunnen zetten |
+| 10 (concept) | Tuimelschakelaar boven in een vlakkere houder | De lamp bovenop aan en uit kunnen zetten |
+| **11** (concept) | Ring met gekromde voet, kap nagemeten, keuze uit schakelaars en kleuren | De kap mag niet rammelen; geen metaal om aan te raken |
 
 ### Tijdlijn in beeld
 
@@ -574,6 +646,10 @@ Alle stadia op volgorde, met tijdstip en versienummer. Een rood label betekent: 
 **De ring**
 
 ![De ring](geschiedenis/collage-ring.png)
+
+**De schakelaar en de kleur**
+
+![De schakelaar](geschiedenis/collage-schakelaar.png)
 
 **De trekontlasting**
 
@@ -604,6 +680,8 @@ Zie [de weg van het snoer](VERSIEGESCHIEDENIS.md#de-weg-van-het-snoer-drie-keer-
 
 ## Wat we geleerd hebben
 
+- **Fotografeer een vorm recht van opzij, met een liniaal erbij.** Van een schuine foto leek de kap ronder dan hij is.
+- **Zet keuzes naast elkaar in beeld.** Zes plaatjes van de schakelaar gaven sneller antwoord dan een beschrijving.
 - **Meet met de schuifmaat wat moet passen.** Foto's zijn goed voor de vorm, maar zitten er al snel 0,5 mm naast.
 - **Schroefdraad is meer dan een diameter.** 39,8 en 39,6 lijken gelijk, maar met spoed 2,1 tegen 2,5 past het niet.
 - **Meet de spoed over meerdere windingen** en deel door het aantal. Dat is veel nauwkeuriger dan één winding.
@@ -632,6 +710,10 @@ Schermafbeeldingen van een aantal van deze sites staan in de map [bronnen](bronn
 | [bol.com: fitting E14 zwart met schroefdraad](https://www.bol.com/nl/nl/p/fitting-e14-zwart-met-schroefdraad/9200000065988144/) | Aanleiding voor het koppelstuk |
 | [bol.com: fitting schroefdraad E27 zwart](https://www.bol.com/nl/nl/p/fitting-schroefdraad-e27-zwart/9200000065988154/) | E27-versie van het koppelstuk |
 | [amazon.nl: hoge schroefring E27 zwart](https://www.amazon.nl/Hoge-schroefring-E27-kunststof-zwart/dp/B093HCF5DD) | Inspiratie voor de hoge ring (kon Claude niet openen) |
+| [thingiverse.com: Lamp Shade Ring E27 40mm](https://www.thingiverse.com/thing:3140522), door ProtoX3D, CC BY | Lage ring met brede flens; idee voor de voet van onze ring |
+| [cults3d.com: Schraubring E27](https://cults3d.com/en/3d-model/home/schraubring-e27) | Ring met gripgroeven, als idee bewaard (pagina kon Claude niet openen) |
+| [conrad.nl: interBär 3030-211.02](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html) | **De gekozen schakelaar in dit ontwerp** |
+| [lamplord.nl: kunststof drukknop 3-0250](https://www.lamplord.nl/en/black-and-white-plastic-built-in-switch-for.html) | Tweede keus, met wit knopje |
 | [elektramat.nl: Bailey lamphouder E27 141122](https://www.elektramat.nl/bailey-lamphouder-e27-buitendraad-met-schroefring-141122/) | **De gekozen fitting in dit ontwerp**, met doorlopend draad |
 | [lamplord.nl: trekontlaster zwart M10×1](https://www.lamplord.nl/nl/trekontlaster-zwart.html) en [uitleg met foto's bij de witte](https://www.lamplord.nl/nl/trekontlaster-wit.html) | Gekochte trekontlaster in de fitting |
 | [ledkia.com: gids E27-fitting](https://www.ledkia.com/blog/nl/e27-fitting-complete-gids-functies-en-gebruik/) | Maten van de lampvoet E27 |
@@ -704,10 +786,13 @@ De handigste instellingen:
 | `kogel_gat` | Gat door de kogel en de arm | 6 |
 | `boring_dik` | Binnenmaat van de houder; kleiner = dikkere wand | 34,2 |
 | `gat_trechter` | Wijdte van het draadgat aan de buitenkant | 16 |
-| `schakelaar` | Schakelaar boven in de houder: geen, groot of klein | groot |
+| `schakelaar` | Conrad interBär, Lamplord, metalen tuimelschakelaar of geen | Conrad interBär |
+| `schakelaar_waar` | Bovenop of in de zijkant | bovenop |
+| `houder_kleur` | Bakelietbruin of gebroken wit (alleen voor het beeld) | bakeliet |
 | `houder_h` | Hoogte van het draad op de houder | 16 |
 | `toon_print_klem` | Geprinte trekontlasting laten zien | aan |
-| `hoog_vlak_d`, `hoog_schuin` | Vlak deel en afschuining van de ring | 45 en 0,8 |
+| `hoog_voet_d`, `hoog_voet_dik` | Breedte en dikte van de voet van de ring | 58 en 2,5 |
+| `kap_schouder` | Kromming van de kap, onderaan in het bestand; de ring volgt die | van foto |
 | `labels`, `label_grootte` | Namen en maten in de doorsnede | onderdelen en 4 |
 | `raster` | Ruitjes van 10 mm met getallen in millimeters | aan |
 | `groef_b` | Breedte van de groeven | 6 |

@@ -1,8 +1,9 @@
 // ============================================================
 // Complete lamp: houder + hoge ring + trekontlasting (printen), fitting + trekontlaster (kopen)
 // voor de bestaande lampenkap en een moderne E27-fitting
-// Versie 10 (concept): tuimelschakelaar boven in de houder; de bovenkant is daarvoor vlakker.
-//           Zonder schakelaar? Zet "schakelaar" op "geen": dan is dit gelijk aan versie 9.
+// Versie 11 (concept): de hoge ring heeft een bredere voet, die de kromming van de kap volgt.
+//           Boven in de houder kies je een schakelaar: zie "schakelaar" hieronder.
+//           Zonder schakelaar? Zet "schakelaar" op "geen": dan is de houder gelijk aan versie 9.
 //           Alle versies: VERSIEGESCHIEDENIS.md
 //
 // Standaard: fitting met doorlopend draad, zoals Bailey 141122
@@ -29,6 +30,7 @@ onderdeel = "doorsnede"; // [doorsnede:Doorsnede van de hele lamp, gemonteerd:He
 labels = "onderdelen"; // [geen:Geen labels, onderdelen:Namen van de onderdelen, kap:Maten - lampenkap, hogering:Maten - hoge ring, draad:Maten - E27-fitting en schroefdraad, houder:Maten - houder, veerklem:Maten - veerklem, kabel:Maten - trekontlaster en snoer, rand:Maten - sluitring en mof (fitting met gladde rand)]
 label_grootte = 4;   // hoogte van de letters
 raster = true;       // ruitjes van 10 x 10 mm met getallen in millimeters; alleen bij F5, nooit in de STL
+houder_kleur = "bakeliet"; // [bakeliet:Donkerbruin zoals het oude bakeliet, wit:Gebroken wit]
 type_fitting = "doorlopend"; // [doorlopend:Draad loopt door tot boven (Bailey 141122), rand:Gladde rand naast het draad (witte fitting)]
 
 /* [Lampenkap (dummy, niet printen)] */
@@ -42,8 +44,8 @@ kap_onder_d = 135;   // [F] onderkant, ongeveer
 /* [Hoge ring] */
 hoog_d = 50;         // rechte, gladde buitenkant
 hoog_h = 30;         // hoogte
-hoog_vlak_d = 45;    // tot hier is de kant tegen de kap vlak
-hoog_schuin = 0.8;   // zoveel loopt die kant daarna af, net iets meer dan de kap
+hoog_voet_d = 58;    // breedte van de voet tegen de kap; de bovenkant daarvan volgt de kromming van de kap
+hoog_voet_dik = 2.5; // dikte van de voet aan de buitenrand
 
 /* [E27-fitting] */
 wit_d       = 39.6;  // [T] buitendiameter draad; NAMETEN
@@ -67,7 +69,7 @@ diepte    = 0.85;    // diepte E27-draad (tekening)
 speling   = 0.5;     // speling in diameter; te strak? maak groter
 
 centreer_h = 1.2;    // randje op de houder dat de kap in het midden houdt
-centreer_speling = 0.6;
+centreer_speling = 1.0;  // het gat is volgens de foto's 42 tot 42.5
 
 /* [Sluitring] */
 ring_d    = 54;      // [F] zo breed als de oude sluitring
@@ -95,11 +97,12 @@ kogel_d    = 20;     // [?] kogel van de armatuur; moet tussen de schroefjes pas
 kogel_gat  = 6;      // [?] gat door de kogel en de arm, waar het snoer doorheen loopt; NAMETEN
 klem_hoek  = 0;      // stand van de klem om de houder; 0 = kogel recht voor het kabelgat
 
-/* [Schakelaar boven in de houder (concept)] */
-// Met een schakelaar wordt de bolle bovenkant van de houder vlakker en iets hoger
-schakelaar = "groot"; // [geen:Geen schakelaar, groot:Groot - Conrad 1587680 met gat van 12.2 mm, klein:Klein - 13 x 8 mm met gat van 6.2 mm]
-top_hoog = 11;       // hoogte van de bovenkant met schakelaar (zonder schakelaar 9)
-top_dik  = 3;        // dikte waar de schakelaar in zit; hoogstens 4.3 volgens de tekening
+/* [Schakelaar (concept)] */
+// Met een schakelaar wordt de bolle bovenkant van de houder vlakker
+schakelaar = "conrad"; // [conrad:Zwarte drukschakelaar - Conrad interBar 3030-211.02, druk:Drukknop met wit knopje - Lamplord 3-0250, groot:Ouderwetse metalen tuimelschakelaar - Conrad 1587680 (alleen om te bekijken), geen:Geen schakelaar]
+schakelaar_waar = "boven"; // [boven:Bovenop de houder, zijkant:In de zijkant - tegenover het snoer (de tuimelschakelaar past daar niet en is alleen om te bekijken)]
+top_hoog = 9;        // hoogte van de vlakke bovenkant; met een tuimelschakelaar altijd minstens 11
+top_dik  = 3;        // dikte waar de schakelaar in zit
 
 /* [Snoer en geprinte trekontlasting] */
 kabel_d   = 4;       // dikte van het snoer; NAMETEN, bepaalt de geprinte trekontlasting
@@ -149,17 +152,34 @@ doorlopend = type_fitting == "doorlopend";
 boring_d = doorlopend ? boring_dik : boring_rand;
 met_schakelaar = schakelaar != "geen";
 sw_groot = schakelaar == "groot";
+sw_conrad = schakelaar == "conrad";
+sw_druk  = schakelaar == "druk" || sw_conrad;         // kunststof drukknoppen met schroefklemmen
+top_h = sw_druk ? top_hoog : max(top_hoog, 11);
+sw_naam = sw_conrad ? "Drukschakelaar interBar (kopen)" : sw_druk ? "Drukknop van kunststof (kopen)" : "Tuimelschakelaar (kopen)";
 // [lengte, breedte, hoogte van het blokje, schroefdraad, gat, lengte van de hals, moer]
-sw = sw_groot ? [25.5, 13, 12.8, 12, 12.2, 8.8, 15] : [13, 7.9, 10, 6, 6.2, 8.5, 8];   // (W); breedte groot en hoogte klein geschat
-sw_moer = 2;                                       // binnenste moer, tussen blokje en houder
-sw_z = -top_hoog + top_dik + sw_moer + 0.2;        // bovenkant van het blokje
-top_z = met_schakelaar ? top_hoog : koepel_h;      // hoogte boven de voet van de koepel
-assert(!met_schakelaar || top_dik <= 4.3, "Bovenkant is te dik voor de schakelaar");
-assert(!met_schakelaar || norm([sw[0], sw[1]]) / 2 + 1 <= boring_d / 2, "Blokje van de schakelaar past niet in de houder");
+sw = sw_conrad ? [25, 14, 7.7, 10, 10.3, 17.9, 15] : sw_druk ? [21, 12, 9, 10, 10.3, 24, 14.6] : sw_groot ? [25.5, 13, 12.8, 12, 12.2, 8.8, 15] : [13, 7.9, 10, 6, 6.2, 8.5, 8];   // (W); drukknoppen: 6e maat = van blokje tot bovenkant knop, moer geschat van foto
+sw_zij = met_schakelaar && schakelaar_waar == "zijkant";
+zij_vol = sw_zij && !sw_druk;                      // tuimelschakelaar: te diep, er blijft geen ruimte over voor de draden
+sw_moer = sw_druk || sw_zij ? 0 : 2;                         // binnenste moer, tussen blokje en houder; de drukknop heeft die niet
+sw_kraag = sw_conrad ? 1.5 : 0;                    // (W) ronde kraag van 13 mm tussen blokje en schroefdraad
+sw_nis = 1;                                        // zo diep ligt het blokje van de drukknop in een nis, dan draait het niet mee
+sw_z = -top_h + top_dik + sw_moer + sw_kraag + (sw_druk ? 0.1 : 0.2);        // bovenkant van het blokje
+sw_top = met_schakelaar && !sw_zij;
+top_z = sw_top ? top_h : koepel_h;      // hoogte boven de voet van de koepel
+assert(!sw_top || top_dik <= 4.3, "Bovenkant is te dik voor de schakelaar");
+assert(!sw_top || top_h >= top_dik + 5, "Bovenkant is te laag");
+assert(!sw_top || norm([sw[0], sw[1]]) / 2 + 1 <= boring_d / 2, "Blokje van de schakelaar past niet in de houder");
 z_kop    = groef1_z - groef_b / 2;
 z_groef1 = groef1_z + groef_b / 2;
 z_lijf   = groef2_z - groef_b / 2;
 z_groef2 = groef2_z + groef_b / 2;
+// Schakelaar in de zijkant: blokje rechtop tegen de ronde binnenwand, knop naar buiten
+zij_z   = (z_groef1 + z_lijf) / 2;                 // midden tussen de twee strips van de veerklem
+zij_x   = sqrt(pow(boring_d/2, 2) - pow(sw[1]/2 + 0.3, 2)) - 0.1;   // voorkant van het blokje, gemeten vanaf de as
+zij_vlak = lijf_d/2 + 0.1;                         // plat rondje waar de moer tegen komt
+sw_paneel = sw_zij ? zij_vlak - zij_x - sw_kraag : top_dik;          // dikte tussen kraag en moer
+assert(!sw_zij || (sw[6] + 2 <= z_lijf - z_groef1 && (zij_vol || zij_x - sw[2] >= 6)), "Schakelaar past niet in de zijkant");
+if (zij_vol) echo("LET OP: de tuimelschakelaar is te diep voor de zijkant. Er is geen ruimte voor de draden: alleen om te bekijken, niet printen.");
 assert(groef_b >= strip_b + 0.4, "Strips van de veerklem passen niet in de groeven");
 assert((groef1_d - boring_d) / 2 >= 1.5, "Wand in de groef te dun");
 klem     = kap_rand_h + kap_staal;                 // zoveel zit er tussen kraag en sluitring
@@ -176,6 +196,7 @@ wit_moer = wit_d + speling;
 hoog_moer = wit_d + speling;                       // 1 doorlopend draad voor houder en fitting
 hoog_in_ring = hoog_h - (houder_h - klem);         // deel van de ring voor de fitting
 assert(hoog_in_ring >= 13, "Hoge ring is te laag voor de fitting");
+assert(hoog_voet_d >= hoog_d && hoog_voet_d <= 70, "Voet van de hoge ring: tussen hoog_d en 70");
 
 assert(houder_d <= kap_gat - 0.3, "Draad van de houder past niet door het gat van de kap");
 assert(klem >= centreer_h + 0.5, "Centreerrandje is hoger dan de kap dik is");
@@ -233,7 +254,7 @@ module houder() {
     bol_r    = (pow(boring_d / 2, 2) + pow(bodem_bol, 2)) / (2 * bodem_bol);
     difference() {
         union() {
-            if (met_schakelaar) top_vorm(kop_d / 2, top_hoog);
+            if (sw_top) top_vorm(kop_d / 2, top_h);
             else intersection() {
                 translate([0, 0, koepel_r - koepel_h]) sphere(r = koepel_r);
                 translate([0, 0, -koepel_h - 1]) cylinder(d = kop_d, h = koepel_h + 2);
@@ -247,13 +268,23 @@ module houder() {
                 for (t = [0.1 : 0.1 : 1]) [hals_d/2 + (kraag_d - hals_d)/2 * sin(90 * t),
                                            z_hals + (z_kraag - z_hals) * t],
                 [0, z_kraag]]);
+            if (sw_zij) translate([0, 0, zij_z]) rotate([0, -90, 0]) {     // plat rondje voor de moer
+                cylinder(d = sw[6] + 2, h = zij_vlak - 0.5);
+                translate([0, 0, zij_vlak - 0.5 - eps]) cylinder(d1 = sw[6] + 2, d2 = sw[6] + 1, h = 0.5 + eps);
+            }
             translate([0, 0, z_kraag - eps]) buitendraad(houder_d, houder_h + eps, diepte, 2);
             translate([0, 0, z_kraag - eps]) centreerrand();
         }
         translate([0, 0, z_bodem + bodem_bol]) cylinder(d = boring_d, h = 100);
-        if (met_schakelaar) {
-            top_vorm(boring_d / 2, top_hoog - top_dik, 10);
-            translate([0, 0, -top_hoog - 1]) cylinder(d = sw[4], h = top_dik + 2, $fn = 72);
+        if (sw_zij) translate([0, 0, zij_z]) rotate([0, -90, 0]) {
+            cylinder(d = sw[4], h = zij_vlak + 5, $fn = 72);
+            if (sw_kraag > 0) cylinder(d = 13.6, h = zij_x + sw_kraag, $fn = 72);
+        }
+        if (sw_top) {
+            top_vorm(boring_d / 2, top_h - top_dik - (sw_druk ? sw_kraag + sw_nis : 0), 10);
+            if (sw_druk) translate([-sw[0]/2 - 0.3, -sw[1]/2 - 0.3, -top_h + top_dik + sw_kraag]) cube([sw[0] + 0.6, sw[1] + 0.6, 6]);
+            if (sw_kraag > 0) translate([0, 0, -top_h + top_dik]) cylinder(d = 13.6, h = 5, $fn = 72);
+            translate([0, 0, -top_h - 1]) cylinder(d = sw[4], h = top_dik + 2, $fn = 72);
         }
         else intersection() {
             translate([0, 0, z_bodem + bol_r]) sphere(r = bol_r);
@@ -300,11 +331,20 @@ module sluitring() {
 }
 
 // ---------------- hoge ring: klemt de kap en houdt de fitting vast ----------------
-// z = 0 is de kant tegen de kap: vlak rond het gat, daarna schuin mee met de schouder
+// z = 0 is de kant tegen de kap: vlak rond het gat, daarna gekromd net als de binnenkant van de kap.
+// Andere kap? Pas kap_schouder aan; de voet van de ring verandert vanzelf mee.
+module hogering_profiel() {
+    zak  = lookup(hoog_voet_d/2, kap_schouder) + hoog_voet_dik;      // onderkant van de buitenrand
+    terug = (hoog_voet_d - hoog_d) / 2;                             // 45 graden: print zonder ondersteuning
+    intersection() {
+        translate([0, -klem]) offset(delta = -kap_staal) kap_vorm();   // binnenkant van de kap
+        polygon([[0, -1], [hoog_voet_d/2, -1], [hoog_voet_d/2, zak], [hoog_d/2, zak + terug],
+            [hoog_d/2, hoog_h - 0.8], [hoog_d/2 - 0.8, hoog_h], [0, hoog_h]]);
+    }
+}
 module hogering() {
     difference() {
-        rotate_extrude() polygon([[0, 0], [hoog_vlak_d/2, 0], [hoog_d/2, hoog_schuin],
-            [hoog_d/2, hoog_h - 0.8], [hoog_d/2 - 0.8, hoog_h], [0, hoog_h]]);
+        rotate_extrude() hogering_profiel();
         translate([0, 0, -spoed]) draadstaaf(hoog_moer, hoog_h + 2 * spoed, diepte);
         schuin_begin(hoog_moer, diepte);
         translate([0, 0, hoog_h]) mirror([0, 0, 1]) schuin_begin(hoog_moer, diepte);
@@ -373,21 +413,50 @@ module klem_detail(los = 0) {
     color("firebrick") translate([-12, 0, 0]) rotate([0, 90, 0])
         cylinder(d = kabel_d - klem_kracht, h = 50, $fn = 40);
 }
-// ---------------- tuimelschakelaar (kopen) ----------------
+// ---------------- schakelaar (kopen) ----------------
 // z = 0 is de bovenkant van het blokje; de hendel wijst naar -z. Draden (groot) of lipjes (klein) zitten links.
-module schakelaar_plek() translate([0, 0, sw_z]) children();
-module schakelaar_blok() {
+module schakelaar_plek() if (sw_zij) translate([-zij_x, 0, zij_z]) rotate([0, 90, 0]) children();
+    else translate([0, 0, sw_z]) children();
+// Drukknop: zwart blokje met twee schroefklemmen, hals M10 en kartelmoer; alleen de klemschroefjes zijn van metaal.
+druk_x = sw_conrad ? 8.1 : 5.5;  druk_kz = sw[2] - (sw_conrad ? 3.7 : 3.6);   // plaats van de klemmen (W / F)
+druk_hals = sw_conrad ? sw_kraag + 7.5 : 11.5;                                // bovenkant van het schroefdraad
+kleur_sw   = sw_conrad ? "#ece6d8" : "#26262a";  kleur_knop = sw_conrad ? "#1b1b1e" : "white";
+module druk_blok() {
+    difference() {
+        translate([-sw[0]/2, -sw[1]/2, 0]) cube([sw[0], sw[1], sw[2]]);
+        for (k = [-1, 1]) {
+            translate([k * druk_x, sw[1]/2 + 1, druk_kz]) rotate([90, 0, 0]) cylinder(d = 3, h = 6, $fn = 30);      // draad erin
+            translate([k * (sw[0]/2 + 1), 0, druk_kz]) rotate([0, -k * 90, 0]) cylinder(d = 3.8, h = 2.5, $fn = 30);  // schroefje
+        }
+    }
+    mirror([0, 0, 1]) draadstaaf(sw[3] - 0.2, druk_hals, 0.6, 1, 1, 72);
+    if (sw_kraag > 0) translate([0, 0, -sw_kraag]) cylinder(d = 13, h = sw_kraag + eps, $fn = 60);
+}
+moer_h = sw_conrad ? 6.5 : 10.3;
+module schakelaar_moer() if (sw_druk) translate([0, 0, -sw_paneel - sw_kraag - (sw_zij ? 0.05 : 0.3)]) mirror([0, 0, 1]) difference() {    // kartelmoer, van buiten erop
+        cylinder(d1 = sw[6], d2 = 11.5, h = moer_h, $fn = 60);
+        if (!sw_conrad) for (a = [0 : 15 : 359]) rotate(a) translate([sw[6]/2 + 0.1, 0, 1]) rotate([0, -8.5, 0]) cylinder(d = 0.9, h = 9, $fn = 8);
+        translate([0, 0, -1]) cylinder(d = sw[3] - 0.1, h = druk_hals - sw_paneel - sw_kraag + 1.2, $fn = 60);
+        cylinder(d = sw_conrad ? 6.6 : 5.4, h = 14, $fn = 40);
+}
+module schakelaar_knop() if (sw_druk) translate([0, 0, -sw[5]]) {
+    d = sw_conrad ? 6 : 5.2;
+    cylinder(d1 = d - 0.6, d2 = d, h = 0.4, $fn = 40);
+    translate([0, 0, 0.4 - eps]) cylinder(d = d, h = sw[5] - druk_hals - 0.5, $fn = 40);
+}
+module schakelaar_blok() if (sw_druk) druk_blok(); else {
     translate([-sw[0]/2, -sw[1]/2, 0.8]) cube([sw[0], sw[1], sw[2] - 0.8]);
     if (!sw_groot) for (x = [-2.3, 2.3]) translate([x - 0.4, -1, sw[2] - eps]) cube([0.8, 2, 4]);
 }
-module schakelaar_metaal() {
+module schakelaar_metaal() if (sw_druk) for (k = [-1, 1])
+    translate([k * (sw[0]/2 - 1.4), 0, druk_kz]) rotate([0, k * 90, 0]) cylinder(d = 3.5, h = 0.9, $fn = 30); else {
     translate([-sw[0]/2, -sw[1]/2, 0]) cube([sw[0], sw[1], 0.8]);
     difference() {
         mirror([0, 0, 1]) draadstaaf(sw[3], sw[5], 0.45, 1, 0.75, 72);
         translate([0, 0, -sw[5] - 1]) cylinder(d1 = sw[3] - 2, d2 = sw[3] * 0.4, h = sw[5]);
     }
-    translate([0, 0, -sw_moer]) cylinder(d = sw[6] * 1.1, h = sw_moer, $fn = 6);                    // moer binnen
-    translate([0, 0, -sw_moer - 0.4 - top_dik - 2]) cylinder(d = sw[6], h = 2, $fn = 40);           // kartelmoer buiten
+    if (sw_moer > 0) translate([0, 0, -sw_moer]) cylinder(d = sw[6] * 1.1, h = sw_moer, $fn = 6);                    // moer binnen
+    translate([0, 0, -sw_moer - (sw_zij ? 0.05 : 0.4) - sw_paneel - 2]) cylinder(d = sw[6], h = 2, $fn = 40);           // kartelmoer buiten
     translate([0, 0, -sw[5] + 4]) rotate([0, 25, 0]) {                                             // hendel
         translate([0, 0, -13]) cylinder(d1 = 3.2, d2 = 2.6, h = 13, $fn = 30);
         translate([0, 0, -13]) sphere(d = sw_groot ? 6 : 4, $fn = 40);
@@ -398,13 +467,16 @@ las_x = -11.5;  las_y = 5;  las_z = 13;  las_l = 14;   // geisoleerde lasverbind
 sw_uit = sw_z + sw[2] - 3;
 module snoer_kort() draad3([[0.3, 0, gat_z], [8, 0, gat_z], [18, 0, gat_z], [kom_x - kogel_r, 0, oor_z], [kom_x, 0, oor_z], [kom_x + 55, 0, oor_z]], kabel_d);
 module kous() draad3([[0, 0, z_top - 15.5], [0, 0, z_top - 12], [0, 0, z_top], [0, 0, z_top + 8]], kabel_d);        // isolatiekous om twee aders
-module ader_blauw() draad3([[1, -0.9, gat_z], [-1.5, -0.9, gat_z], [-5, -1.5, gat_z + 3], [-4.5, -1.2, gat_z + 7], [-1.5, 0.6, z_top - 16.5], [-0.8, 0.6, z_top - 14]], 1.8);
-module ader_bruin() draad3([[1, 0.9, gat_z], [-1.5, 0.9, gat_z], [-5.5, 2, gat_z + 4], [-8, 4, las_z + las_l + 3], [las_x + 0.8, las_y, las_z + las_l + 3.4], [las_x, las_y, las_z + las_l], [las_x, las_y, las_z + las_l - 3]], 1.8);
-module lasverbinding() translate([las_x, las_y, las_z]) cylinder(d = 4.5, h = las_l, $fn = 30);
-module schakeldraad_in() draad3(sw_groot
+zx = -zij_x + druk_kz;  zy = sw[1]/2;              // klemmen bij een schakelaar in de zijkant
+module ader_blauw() draad3(sw_zij ? [[1, -0.9, gat_z], [-1.5, -0.9, gat_z], [-4.2, -1.8, gat_z + 3], [-4, -1.8, gat_z + 7], [-1.5, -0.6, z_top - 16.5], [-0.8, -0.6, z_top - 14]] : [[1, -0.9, gat_z], [-1.5, -0.9, gat_z], [-5, -1.5, gat_z + 3], [-4.5, -1.2, gat_z + 7], [-1.5, 0.6, z_top - 16.5], [-0.8, 0.6, z_top - 14]], 1.8);
+dk = sw_z + druk_kz;                                // hoogte van de klemmen van de drukknop
+module ader_bruin() if (!zij_vol) draad3(sw_zij ? [[1, 0.9, gat_z], [-1.8, 1.2, gat_z - 0.2], [-4, 4, gat_z - 3], [-6, 8.5, zij_z - druk_x + 2.5], [zx + 1.5, zy + 3.4, zij_z - druk_x + 0.4], [zx, zy + 1.6, zij_z - druk_x], [zx, zy - 3, zij_z - druk_x]] : sw_druk ? [[1, 0.9, gat_z], [-2, 0.9, gat_z - 0.3], [-6, 1.5, 18], [-8, 5, 12], [-7, 9, 5], [-druk_x, 9.2, dk + 0.8], [-druk_x, 7, dk], [-druk_x, 4, dk]] : [[1, 0.9, gat_z], [-1.5, 0.9, gat_z], [-5.5, 2, gat_z + 4], [-8, 4, las_z + las_l + 3], [las_x + 0.8, las_y, las_z + las_l + 3.4], [las_x, las_y, las_z + las_l], [las_x, las_y, las_z + las_l - 3]], 1.8);
+module lasverbinding() if (!sw_druk && !zij_vol) translate([las_x, las_y, las_z]) cylinder(d = 4.5, h = las_l, $fn = 30);
+module schakeldraad_in() if (!sw_druk && !zij_vol) draad3(sw_groot
     ? [[-sw[0]/2 + 1, 2.5, sw_uit], [-sw[0]/2 - 1, 2.6, sw_uit], [-15.2, 3.2, sw_uit + 2.2], [-14.2, 4.2, 10], [las_x, las_y, las_z], [las_x, las_y, las_z + 3]]
     : [[-2.3, 0, sw_z + sw[2] + 3], [-3, 1, sw_z + sw[2] + 5], [-7, 3, 11], [las_x + 0.6, las_y, 10.6], [las_x, las_y, las_z], [las_x, las_y, las_z + 3]], sw_groot ? 2.2 : 1.8);
-module schakeldraad_uit() draad3(concat(sw_groot
+module schakeldraad_uit() if (!zij_vol) draad3(sw_zij ? [[zx, zy - 3, zij_z + druk_x], [zx, zy + 1.6, zij_z + druk_x], [zx + 1.5, zy + 3.4, zij_z + druk_x + 0.4], [-6, 8, z_top - 17], [-3, 4, z_top - 17], [-1, 0.9, z_top - 15.5], [0, 0.6, z_top - 13.5]] : concat(sw_druk
+    ? [[druk_x, 4, dk], [druk_x, 7, dk], [druk_x - 0.3, 9.6, dk + 1.5], [1, 11, 7.5], [-5, 11, 11], [-10.5, 7, 14.5]] : sw_groot
     ? [[-sw[0]/2 + 1, -2.5, sw_uit], [-sw[0]/2 - 1, -2.6, sw_uit], [-15.2, -3.2, sw_uit + 2.2], [-15.2, -3.6, 11]]
     : [[2.3, 0, sw_z + sw[2] + 3], [1, -2, sw_z + sw[2] + 4.4], [-7, -4, 10.8], [-11, -4, 14]],
     [[-12.5, -4, 18], [-11, -4, 24], [-6, -2.5, z_top - 18.5], [-1, -0.6, z_top - 16.5], [0, -0.6, z_top - 14]]), sw_groot ? 2.2 : 1.8);
@@ -453,9 +525,10 @@ module proefset() {
 
 // ---------------- dummy's, niet printen ----------------
 // Lampenkap: z = 0 is de bovenkant van het opstaande randje
-// Schouder: [afstand tot de as, zakking], nagemeten op foto 160631. Vlak tot ca. diameter 46.
-kap_schouder = [[23, 0], [24.5, 0.4], [26, 0.85], [28, 1.5], [30, 2.15], [32, 2.9], [34, 3.75],
-    [36, 4.8], [38, 6], [40, 7.4], [42, 9], [44, 11.2], [45.5, 13.2], [46.8, 15.6], [47.8, 18.5], [48.5, 21.5]];
+// Schouder: [afstand tot de as, zakking]. Berekend uit twee foto's (13 dec 160631 en 15 dec 235205), met
+// correctie voor het perspectief. Los van elkaar geven ze hetzelfde, op ongeveer 0,2 mm na bij de ring.
+kap_schouder = [[21, 0], [23, 0.15], [25, 0.45], [27, 0.8], [29, 1.25], [31, 1.8], [33, 2.5], [35, 3.35], [37, 4.35],
+    [39, 5.55], [41, 7], [43, 8.8], [45, 11.2], [46.5, 13.5], [47.8, 16.2], [48.9, 19.5], [49.6, 22.5]];
 module kap_vorm() {                                // dichte buitenvorm, loopt onderaan door
     b = concat([[0, 0]], kap_schouder, [[kap_onder_d/2 - 2, kap_hoogte - 5],
                [kap_onder_d/2, kap_hoogte], [kap_onder_d/2, kap_hoogte + 10], [0, kap_hoogte + 10]]);
@@ -705,7 +778,7 @@ assert(kogel_gat <= kogel_arm - 1, "Gat door de kogel is te groot voor de arm");
 assert(abs(oor_z - gat_z) <= (gat_d - kabel_d) / 2, "Kogel en kabelgat zitten niet op dezelfde hoogte");
 assert(kom_x - kogel_r - lijf_d/2 >= 1, "Kogel raakt de houder");
 assert(!met_schakelaar || toon_print_klem, "Met een schakelaar is de geprinte trekontlasting nodig: die klemt de buitenmantel. Zet schakelaar op geen of toon_print_klem aan");
-assert(!met_schakelaar || sw_z + sw[2] + (sw_groot ? 0 : 4) + 2 <= gat_z - klem_dik - 0.4, "Schakelaar raakt de trekontlasting");
+assert(!sw_top || sw_z + sw[2] + (sw_groot ? 0 : 4) + 2 <= gat_z - klem_dik - 0.4, "Schakelaar raakt de trekontlasting");
 assert(kabel_d <= trek_gat, "Snoer past niet door de trekontlaster");
 assert(z_top - (trek_l - trek_draad) >= gat_z + gat_d/2, "Trekontlaster zit voor het kabelgat");
 assert(!toon_print_klem || gat_z + klem_dik + 0.4 + 2 <= z_top - (trek_l - trek_draad), "De twee trekontlastingen raken elkaar");
@@ -729,7 +802,7 @@ module p_kap()  translate([0, 0, z_kraag]) lampenkap();
 
 // Elk onderdeel zijn eigen kleur, ook op het snijvlak
 // (render() zorgt dat de kleuren ook bij F5 kloppen)
-kleur_houder = "#5a2c18";                          // donkerbruin bakeliet
+kleur_houder = houder_kleur == "wit" ? "#efe8d8" : "#5a2c18";
 kleur_kap    = "#232326";                          // zwart van buiten
 kleur_kap_in = "#e9dfc3";                          // creme van binnen
 kleur_messing = "#d9a520";                         // contacten
@@ -754,8 +827,10 @@ module alles(snede = false) {
     if (!(snede && labels == "houder")) {
         if (!met_schakelaar) deel("firebrick", false) kabel();
         else {                                     // de bruine draad gaat via de schakelaar
-            deel("#26262a", false) schakelaar_plek() schakelaar_blok();
+            deel(kleur_sw, false) schakelaar_plek() schakelaar_blok();
+            deel("#26262a", false) schakelaar_plek() schakelaar_moer();
             deel("silver", false) schakelaar_plek() schakelaar_metaal();
+            deel(kleur_knop, false) schakelaar_plek() schakelaar_knop();
             deel("firebrick", false) snoer_kort();
             deel("#8f8f96", false) kous();
             deel("#1f6fb5", false) ader_blauw();
@@ -816,11 +891,12 @@ module wijs(naam, a, t, y = -0.8) label_vlak("black", y) {       // alleen een p
 module melding(w) label_vlak("black", -0.8) translate(lp([0, 182])) text(w, size = label_grootte, halign = "center", font = "Liberation Sans:style=Bold");
 module alle_labels() {
     L = -78; R = 78;                               // kolommen links en rechts
+    if (zij_vol) melding("Tuimelschakelaar is te diep voor de zijkant: alleen om te bekijken");
     if (labels == "onderdelen") {
         wijs("Houder (printen)", [-19, 14], [L, 4]);
         if (met_schakelaar) {
-            wijs("Tuimelschakelaar (kopen)", [-3, -top_hoog - 4], [L, -22]);
-            wijs("Lasverbinding in de bruine draad", [las_x - 1, las_z + 5], [L, 44], -12);
+            if (sw_zij) wijs(sw_naam, [-zij_vlak - 4, zij_z], [L - 4, -8]); else wijs(sw_naam, [-3, -top_h - 4], [L, -22]);
+            if (!sw_druk) wijs("Lasverbinding in de bruine draad", [las_x - 1, las_z + 5], [L, 44], -12);
         }
         if (toon_print_klem) wijs("Trekontlasting (printen)", [4, 16], [L, 16], -12);
         wijs("Trekontlaster M10x1 (kopen)", [-5.5, z_top - 2], [L, 30]);
@@ -847,8 +923,8 @@ module alle_labels() {
     if (labels == "hogering") {
         maat("hoog d", hoog_d, [-hoog_d/2, z_ring + hoog_h + 2], [hoog_d/2, z_ring + hoog_h + 2], [L, 90]);
         maat("hoog h", hoog_h, [-hoog_d/2 - 2, z_ring], [-hoog_d/2 - 2, z_ring + hoog_h], [L, 66]);
-        maat("hoog vlak d", hoog_vlak_d, [-hoog_vlak_d/2, z_ring], [hoog_vlak_d/2, z_ring], [L, 34]);
-        maat("hoog schuin", hoog_schuin, [hoog_d/2, z_ring], [hoog_d/2, z_ring + hoog_schuin], [R, 42]);
+        maat("hoog voet d", hoog_voet_d, [-hoog_voet_d/2, z_ring + 3.5], [hoog_voet_d/2, z_ring + 3.5], [L, 34]);
+        maat("hoog voet dik", hoog_voet_dik, [hoog_voet_d/2, z_ring + lookup(hoog_voet_d/2, kap_schouder)], [hoog_voet_d/2, z_ring + lookup(hoog_voet_d/2, kap_schouder) + hoog_voet_dik], [R, 42]);
     }
     if (labels == "draad") {
         maat("houder h", houder_h, [-27, z_kraag], [-27, z_kraag + houder_h], [L, 42]);
@@ -866,10 +942,10 @@ module alle_labels() {
         if (doorlopend) melding("wit rand d, wit bol d en wit kraag h: zie Maten - sluitring en mof");
     }
     if (labels == "houder") {
-        if (met_schakelaar) {
-            maat("top hoog", top_hoog, [12, -top_hoog], [12, 0], [R, -24]);
-            maat("top dik", top_dik, [-8, -top_hoog], [-8, -top_hoog + top_dik], [L, -28]);
-            maat("gat voor schakelaar", sw[4], [-sw[4]/2, -top_hoog + 1.5], [sw[4]/2, -top_hoog + 1.5], [L, -18]);
+        if (sw_top) {
+            maat("top hoog", top_h, [12, -top_h], [12, 0], [R, -24]);
+            maat("top dik", top_dik, [-8, -top_h], [-8, -top_h + top_dik], [L, -28]);
+            maat("gat voor schakelaar", sw[4], [-sw[4]/2, -top_h + 1.5], [sw[4]/2, -top_h + 1.5], [L, -18]);
         } else maat("koepel d", koepel_d, [-koepel_d/2, 0], [koepel_d/2, 0], [L, -18]);
         maat("kop d", kop_d, [-kop_d/2, 3], [kop_d/2, 3], [L, -8]);
         maat("groef1 d", groef1_d, [-groef1_d/2, groef1_z], [groef1_d/2, groef1_z], [L, 2]);
@@ -878,9 +954,9 @@ module alle_labels() {
         maat("groef2 d", groef2_d, [-groef2_d/2, groef2_z], [groef2_d/2, groef2_z], [L, 32]);
         maat("hals d", hals_d, [-hals_d/2, 39.5], [hals_d/2, 39.5], [L, 42]);
         maat("kraag d", kraag_d, [-kraag_d/2, z_kraag - 0.4], [kraag_d/2, z_kraag - 0.4], [L, 52]);
-        if (!met_schakelaar) maat("z bodem", z_bodem, [4, 0], [4, z_bodem], [R, -28]);
-        if (!met_schakelaar) maat("koepel h", koepel_h, [12, -koepel_h], [12, 0], [R, -19]);
-        if (!met_schakelaar) maat("bodem bol", bodem_bol, [-4, z_bodem], [-4, z_bodem + bodem_bol], [R, -10]);
+        if (!sw_top) maat("z bodem", z_bodem, [4, 0], [4, z_bodem], [R, -28]);
+        if (!sw_top) maat("koepel h", koepel_h, [12, -koepel_h], [12, 0], [R, -19]);
+        if (!sw_top) maat("bodem bol", bodem_bol, [-4, z_bodem], [-4, z_bodem + bodem_bol], [R, -10]);
         maat("groef1 z", groef1_z, [25, 0], [25, groef1_z], [R, -1]);
         maat("groef b", groef_b, [21.5, z_kop], [21.5, z_groef1], [R, 8]);
         maat("gat d", gat_d, [19, gat_z - gat_d/2], [19, gat_z + gat_d/2], [R, 17], -2.6);
@@ -967,7 +1043,7 @@ module raster_deel(x0, y0, x1, y1, h) {            // hoekje ruitjespapier; 0 = 
 if (raster && $preview) {
     if (onderdeel == "gemonteerd" || onderdeel == "doorsnede") raster_lamp();
     if (onderdeel == "houder") raster_deel(-kraag_d/2, -kraag_d/2, kraag_d/2, kraag_d/2, z_kraag + houder_h + top_z);
-    if (onderdeel == "hogering") raster_deel(-hoog_d/2, -hoog_d/2, hoog_d/2, hoog_d/2, hoog_h);
+    if (onderdeel == "hogering") raster_deel(-hoog_voet_d/2, -hoog_voet_d/2, hoog_voet_d/2, hoog_voet_d/2, hoog_h);
     if (onderdeel == "trekontlasting") raster_deel(klem_van, -klem_b/2, 22 + klem_tot, klem_b/2, klem_dik);
     if (onderdeel == "proefset") raster_deel(-kraag_d/2, -kraag_d/2, 77.5, kraag_d/2, 12);
     if (onderdeel == "sluitring") raster_deel(-ring_d/2, -ring_d/2, ring_d/2, ring_d/2, ring_h);
@@ -984,10 +1060,13 @@ module stap(van, tot, weg) {
 module opbouw() {
     deel(kleur_houder, true) houder();
     if (met_schakelaar) stap(0.06, 0.15, [0, 0, 78]) {   // van binnenuit door het gat in de bovenkant
-        deel("#26262a", false) { schakelaar_plek() schakelaar_blok(); schakeldraad_in(); schakeldraad_uit(); }
+        deel(kleur_sw, false) schakelaar_plek() schakelaar_blok();
+        deel("#26262a", false) { schakeldraad_in(); schakeldraad_uit(); }
         deel("silver", false) schakelaar_plek() schakelaar_metaal();
+            deel(kleur_knop, false) schakelaar_plek() schakelaar_knop();
         deel("#e8c21c", false) lasverbinding();
     }
+    if (sw_druk) stap(0.15, 0.18, sw_zij ? [-30, 0, 0] : [0, 0, -30]) deel("#26262a", false) schakelaar_plek() schakelaar_moer();
     stap(0.18, 0.27, [75, 0, 0]) {
         deel("lightsteelblue", true) veerklem();
         deel("silver", true) klem_schroefjes();
@@ -1029,9 +1108,11 @@ module opbouw() {
 if (onderdeel == "opbouw") rotate([180, 0, 0]) opbouw();
 if (onderdeel == "los") rotate([180, 0, 0]) {
     color(kleur_houder) houder();
-    if (met_schakelaar) translate([0, 0, -38]) {
-        color("#26262a") schakelaar_plek() schakelaar_blok();
+    if (met_schakelaar) translate(sw_zij ? [-45, 0, 0] : [0, 0, -38]) {
+        color(kleur_sw) schakelaar_plek() schakelaar_blok();
+        color("#26262a") schakelaar_plek() schakelaar_moer();
         color("silver") schakelaar_plek() schakelaar_metaal();
+        color(kleur_knop) schakelaar_plek() schakelaar_knop();
     }
     if (toon_klem) rotate(klem_hoek) {             // schuift recht voor het kabelgat op de houder
         color("lightsteelblue") translate([55, 0, 0]) veerklem();
