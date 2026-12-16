@@ -5,11 +5,11 @@ Ontworpen in OpenSCAD, begonnen op 13 december 2026.
 
 ![De hele lamp in 3D](afbeeldingen/3d-hele-lamp.png)
 
-> **Status op 16 december 2026 (versie 11): de onderdelen moeten nog geprint worden.**
+> **Status op 16 december 2026 (versie 11): de houder en de hoge ring worden voor het eerst geprint.** Zie [Eerste print](#eerste-print-16-december-2026).
 > Eerst leek een eenvoudiger oplossing te werken: er zat nog een klein randje oud schroefdraad op de houder, en daar
 > paste de oude sluitring op. Terug op zijn plek bleek de kap toch te los te zitten. Printen is dus alsnog nodig.
 >
-> Het ontwerp klopt in het 3D-model, maar is **nog niet geprint en niet in het echt getest**.
+> Het ontwerp klopt in het 3D-model, maar is **nog niet in het echt getest**.
 >
 > **Verder waar je gebleven was?** Begin bij de [actielijst](#actielijst) en lees daarna [Veilig aansluiten](#veilig-aansluiten-230-v).
 
@@ -39,6 +39,7 @@ Ontworpen in OpenSCAD, begonnen op 13 december 2026.
 In deze volgorde, want elke stap heeft de vorige nodig. Afgevinkt is al gedaan.
 
 - [x] Ontwerp klaar in het 3D-model, met gekromde ring en drukschakelaar (versie 11)
+- [x] Eerste proefprint van de houder en de hoge ring op een Prusa Core One (16 december), zie [Eerste print](#eerste-print-16-december-2026)
 
 **1. Kopen**
 - [ ] E27-fitting met doorlopend draad, [Bailey 141122](https://www.elektramat.nl/bailey-lamphouder-e27-buitendraad-met-schroefring-141122/)
@@ -493,6 +494,16 @@ Voorbeeld van de labels in het model, hier de groep *Maten - houder*. De namen z
 7. Leg de veerklem in de groeven, met de kogel recht voor het kabelgat en tussen de kommetjes, en draai de vleugelmoeren niet harder aan dan nodig. Laat tussen kogel en houder een beetje speling in het snoer, en controleer of het niet klem zit als je de lamp kantelt.
 
 **Veiligheid:** volg bij het aansluiten het hoofdstuk [Veilig aansluiten](#veilig-aansluiten-230-v). In het model past een ledlamp tot ongeveer 85 mm lang binnen de kap.
+
+### Eerste print (16 december 2026)
+
+De houder (links) en de hoge ring (rechts) op het printbed van een Prusa Core One.
+
+| Foto | Film |
+|---|---|
+| ![Eerste print van houder en hoge ring](afbeeldingen/foto-eerste-print-houder-en-ring.jpg) | ![Printen van houder en hoge ring](film/print-houder-en-ring.gif) |
+
+Originelen: [foto](../../fotos-lampfitting/20261216_144937.jpg) en [film](../../fotos-lampfitting/20261216_144951.mp4) (mp4, 9 seconden).
 
 ---
 

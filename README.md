@@ -9,7 +9,7 @@ Een oude lamp met een afgebroken bakelieten houder weer bruikbaar maken met een 
 
 ![De lamp opgebouwd](models/lampfitting/film/opbouw.gif)
 
-> Het ontwerp klopt in het 3D-model, maar is nog niet geprint en niet in het echt getest. Dat is de volgende stap.
+> Op 16 december 2026 zijn de houder en de hoge ring voor het eerst geprint ([foto en film](models/lampfitting/README.md#eerste-print-16-december-2026)). In het echt getest is het ontwerp nog niet. Dat is de volgende stap.
 > Werk je met 230 V, laat de aansluiting en de dubbele isolatie dan beoordelen door iemand met verstand van elektra. Deze lamp heeft geen aarde.
 >
 > **Verder waar je gebleven was?** Zie de [actielijst](models/lampfitting/README.md#actielijst) en [Veilig aansluiten](models/lampfitting/README.md#veilig-aansluiten-230-v).
