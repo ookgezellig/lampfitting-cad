@@ -5,7 +5,7 @@ Ontworpen in OpenSCAD, begonnen op 13 december 2026.
 
 ![De hele lamp in 3D](afbeeldingen/3d-hele-lamp.png)
 
-> **Status op 16 december 2026 (versie 11): de houder en de hoge ring worden voor het eerst geprint.** Zie [Eerste print](#eerste-print-16-december-2026).
+> **Status op 23 december 2026 (versie 12): de hoge ring past, de houder is opnieuw ontworpen en klaar voor een tweede prototype.** Zie [Tweede prototype](#tweede-prototype-versie-12).
 > Eerst leek een eenvoudiger oplossing te werken: er zat nog een klein randje oud schroefdraad op de houder, en daar
 > paste de oude sluitring op. Terug op zijn plek bleek de kap toch te los te zitten. Printen is dus alsnog nodig.
 >
@@ -22,6 +22,7 @@ Ontworpen in OpenSCAD, begonnen op 13 december 2026.
 [Bouwtekeningen](#bouwtekeningen) ·
 [3D-beelden](#3d-beelden) ·
 [Printen en monteren](#printen-en-monteren) ·
+[Prints afwerken](NABEWERKING.md) ·
 [Nog te controleren](#nog-te-controleren) ·
 [Verbeteringen](#verbeteringen-voor-het-printen) ·
 [Schakelaar](#een-schakelaar-bovenop-concept) ·
@@ -39,6 +40,8 @@ Ontworpen in OpenSCAD, begonnen op 13 december 2026.
 In deze volgorde, want elke stap heeft de vorige nodig. Afgevinkt is al gedaan.
 
 - [x] Ontwerp klaar in het 3D-model, met gekromde ring en drukschakelaar (versie 11)
+- [x] Houder dikker, kraag breder en bovenop weer een randje met koepeltje (versie 12, 23 december)
+- [ ] **Tweede prototype van de houder printen in PLA:** [lamp-houder-qlink-boven.stl](output/met-schakelaar/lamp-houder-qlink-boven.stl), met het **schroefdraad onder**. Zie [Tweede prototype](#tweede-prototype-versie-12)
 - [x] Eerste proefprint van de houder en de hoge ring op een Prusa Core One (16 december), zie [Eerste print](#eerste-print-16-december-2026)
 
 **1. Kopen**
@@ -49,11 +52,12 @@ In deze volgorde, want elke stap heeft de vorige nodig. Afgevinkt is al gedaan.
 - [ ] Klein materiaal: adereindhulsjes en isolatiekous
 
 **2. Drukschakelaar**
-- [ ] Koop de [zwarte drukschakelaar interBär 3030-211.02 bij Conrad](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html) (250 V, 2 A, kunststof)
-- [ ] Kijk of er een keurmerk op staat, liefst **ENEC of VDE**. De winkelpagina noemt dat niet
-- [ ] Meet hem na: blokje 25 × 14, schroefdraad M10
+- [x] Drukschakelaar gekocht: Q-Link, zwart, kunststof. De nis is daarop aangepast (23 december)
+- [ ] Print het [proefstukje](output/met-schakelaar/proefstukje-schakelaar-qlink.stl) en kijk of de schakelaar erin past
+- [ ] Meet de **hoogte van het ringetje** onder het schroefdraad: er is ruimte voor 2,6 mm
+- [ ] Kijk of er een keurmerk op staat, liefst **ENEC of VDE**, en of hij geschikt is voor 250 V
 - [ ] Laat de keuze nakijken door iemand met verstand van elektra
-- [ ] Kies de kleur van de houder: [bakelietbruin of gebroken wit](#kleur-van-de-houder)
+- [x] Kleur van de houder gekozen: **oud gebroken wit**, zoals de crème binnenkant van de kap (23 december 2026)
 
 **3. Nameten** (zie [Nog te controleren](#nog-te-controleren))
 - [ ] Bolle kant van de fitting: **hoogstens 33,7 mm**
@@ -68,9 +72,14 @@ In deze volgorde, want elke stap heeft de vorige nodig. Afgevinkt is al gedaan.
 - [ ] Pas ze: kraagje in het gat van de kap, ringetje op de fitting, bolle kant van de fitting in het kraagje
 
 **5. De echte onderdelen printen**
-- [ ] Houder: [zonder schakelaar](output/lamp-houder.stl) **of** [met gat voor de Conrad-schakelaar bovenop](output/met-schakelaar/lamp-houder-conrad-boven.stl). Print die pas als je de knop hebt nagemeten
-- [ ] [Hoge ring](output/lamp-hogering.stl)
+- [ ] Houder: [zonder schakelaar](output/lamp-houder.stl) **of** [met gat voor de gekochte Q-Link-schakelaar](output/met-schakelaar/lamp-houder-qlink-boven.stl). Print die pas als het tweede prototype past
+  - Eindprint in **oud gebroken wit** (crème, niet spierwit; in het model `#e0d5b8`), met dezelfde materiaaleis als de hoge ring hieronder: hittebestendig en vlamvertragend (**UL94 V-0**), massief. Geen PLA of gewoon PETG
+- [ ] [Hoge ring](output/lamp-hogering.stl). De vorm is **definitief**: het PLA-prototype is op 23 december 2026 nagemeten en past (30 hoog, Ø 58 en Ø 49,8, schroefdraad en kromming goed)
+  - PLA is alleen voor het prototype. De eindprint wordt **crème of gebroken wit**, in een materiaal dat **op bakeliet lijkt** (hard, stijf, lichte glans)
+  - Eis: hittebestendig (vervormt pas boven 100 °C, hoe hoger hoe beter) en vlamvertragend (**UL94 V-0**). Zoek bijvoorbeeld bij vlamvertragend PC of PC-ABS, of vraag het de printservice
+  - Pas het schroefdraad opnieuw: een ander materiaal krimpt anders dan PLA
 - [ ] [Trekontlasting](output/lamp-trekontlasting.stl)
+- [ ] Glad maken en afwerken volgens [NABEWERKING.md](NABEWERKING.md). Oefen eerst op het PLA-prototype
 
 **6. Monteren en controleren**
 - [ ] Eerst droog passen, zonder snoer
@@ -261,9 +270,9 @@ Hoogtes zijn gemeten vanaf de voet van de koepel (= 0).
 |---|---|---|
 | Koepel: hoogte / diameter aan de voet | 9,0 / Ø 34,8 | F |
 | Band naast de koepel | Ø 40,3, van 0 tot 5,65 | F |
-| Groef 1 | Ø 38,8, van 5,65 tot 11,65 | Ø F, breedte S |
-| Middenstuk | Ø 40,8, van 11,65 tot 30,6 | Ø F, breedte S |
-| Groef 2 | Ø 39,4, van 30,6 tot 36,6 | Ø F, breedte S |
+| Groef 1 | **Ø 40,0** (eerst van foto geschat op 38,8), van 5,65 tot 11,65 | S |
+| Middenstuk | **Ø 42,0** (eerst van foto geschat op 40,8), van 11,65 tot 30,6 | S |
+| Groef 2 | **Ø 40,0** (eerst van foto geschat op 39,4), van 30,6 tot 36,6 | S |
 | Hals | Ø 41,3, van 36,6 tot 41,5 | F |
 | Kraag (bol uitlopend, vlakke bovenkant) | Ø 46,0, van 41,5 tot 46,2 | F |
 | Schroefdraad | Ø 39,8, spoed 2,1, rechts, 1 gang | S (richting F) |
@@ -320,12 +329,40 @@ genomen, waardoor de kap ronder leek. Met de correctie geven beide foto's dezelf
 | Dikte van het metaal | ± 1 | F |
 | Schroefgaatjes | 2 × ± Ø 4,5, hart op hart ± 24 | F |
 | Moeren | 2 kleine vleugelmoeren (in het model geschat op ± 18 breed) | opgegeven, maat ? |
-| Kommetje | ± Ø 16,5, ± 3 tot 4,5 diep | F |
-| Kogel van de armatuur | ± Ø 20 | ? |
+| Kommetje | ± Ø 16,5, ± 3 tot 4,5 diep (in het model 3) | F |
+| Kogel van de armatuur | Ø 17 | S |
 | Gat door kogel en arm, voor het snoer | ± Ø 6 | ? |
 | Stand op de houder | kogel recht voor het kabelgat | opgegeven |
 | Midden van het kommetje tot de as van de houder | ± 35 | F |
-| Ruimte tussen houder en kogel | ± 4,6 | F, hangt af van de kogel |
+| Ruimte tussen houder en kogel | ± 5,3 | F, hangt af van de kogel |
+
+### Schaararm aan de muur
+De lamp hangt aan een uittrekbare arm aan de muur. De arm bestaat al en wordt niet geprint; hij staat in het model voor het beeld.
+Kies het voorbeeld **Lamp aan de schaararm** of zet `toon_arm` aan.
+
+![De lamp aan de schaararm](afbeeldingen/3d-schaararm.png)
+
+**De arm kan op vier plekken bewegen**
+
+| Beweging | Waar | Instelling | In het model |
+|---|---|---|---|
+| In en uit | de schaar zelf | `arm_open` | 0 tot 100% |
+| Omhoog en omlaag | klemhendel aan de muur | `arm_kantel` | −15° tot 45° |
+| Links en rechts | pen in de muurbeugel, waar het snoer eruit komt | `arm_zwenk` | −60° tot 60° |
+| Lamp kantelen en draaien | kogel bij de lamp | `lamp_kantel`, `lamp_draai` | ±35° en ±90° |
+
+Hoe ver de echte arm kan, is nog niet nagemeten. Wil je hem zien bewegen, kies dan `onderdeel` = *Lamp aan de arm in beweging*, zet
+*View > Animate* aan en vul bij FPS 20 en bij Steps 240 in. Zie ook de [animatie](#film-en-animaties).
+
+| Wat | Maat | Bron |
+|---|---|---|
+| Hoogte van een ruit, uitgetrokken | 140 | opgemeten |
+| Afstand tussen twee scharnierpunten bovenaan | 115 (met de liniaal erbovenop ± 110) | opgemeten |
+| Scharnierpunt, van schroefeind tot schroefeind | 20 | opgemeten |
+| Scharnierpunt waar het snoer doorheen loopt | 21 | opgemeten |
+| Kogel bij de lamp | 17 | opgemeten |
+| Dikte van bovenaf gezien | 7 | opgemeten, nog niet gebruikt: **is dit de dikte van één strip of van een paar?** |
+| Aantal ruiten (4), breedte van de strips (14), bocht van de voorarm, muurbeugel en hendel | geschat | foto's |
 
 ### E27-fittingen
 
@@ -359,11 +396,11 @@ E14, ter vergelijking: draad 28 × 2, lengte ± 53, schroefring ± Ø 35 (levera
 
 | Onderdeel | Maten (O) |
 |---|---|
-| **Houder** | Buitenkant en groeven als de oude. Draad Ø 39,4 × 2,5, 16 hoog, diepte 0,85. Centreerrandje Ø 41,5 × 1,2. Boring Ø 34,2 (de oude was 35,2), 68,8 diep, bolle bodem van 2,4. Totaal 71,2 hoog. Eén kabelgat Ø 10, dat naar buiten toe als een trechter uitloopt tot Ø 16. |
+| **Houder** | Buitenkant en groeven als de oude: beide groeven Ø 40, middenstuk Ø 42, kraag Ø 49,2 (bewust breder). In het printbestand is dat 0,4 dikker getekend. Draad Ø 39,4 × 2,5, 16 hoog, diepte 0,85. Centreerrandje Ø 41,5 × 1,2. Boring Ø 34,2 (de oude was 35,2), 68,8 diep, bolle bodem van 2,4. Totaal 71,2 hoog, met de Q-Link-schakelaar 70,2: bovenop een randje met een koepeltje van 8 hoog en een plat rondje van Ø 16,8 voor de moer. Eén kabelgat Ø 10, dat naar buiten toe als een trechter uitloopt tot Ø 16. |
 | **Hoge ring** | Ø 50 buiten, recht en glad, 30 hoog. Aan de kant van de kap een voet van Ø 58, waarvan de bovenkant de kromming van de kap volgt. De buitenrand van de voet is 2,5 dik en loopt onder 45° terug. Doorlopend binnendraad: kleinste gat Ø 38,4, grootste Ø 40,1, spoed 2,5. Speling 0,5 ten opzichte van Ø 39,6. |
 | **Trekontlasting** | 2 helften van 23 × 14,7 × 8, voor een snoer van Ø 4. 2 × M3 × 14, hart op hart 15,6. |
 
-Kleinste wanddiktes van de houder: 1,75 achter het draad (was 1,25), 2,3 in groef 1 en 2,6 in groef 2.
+Kleinste wanddiktes van de houder: 1,75 achter het draad (was 1,25) en 3,1 in beide groeven (was 2,3). Tussen de hoeken van de nis en het koepeltje 2,0.
 
 Voor de witte fitting met gladde rand is de boring Ø 35,2 gebleven, want die fitting is dikker. Daarvoor is er een eigen
 [lamp-houder.stl](output/fitting-met-rand/lamp-houder.stl) in `fitting-met-rand`.
@@ -475,12 +512,14 @@ Voorbeeld van de labels in het model, hier de groep *Maten - houder*. De namen z
 
 ## Printen en monteren
 
-**Materiaal:** PETG of ASA, liever nog een hittebestendig en vlamvertragend materiaal. **Geen PLA**, dat wordt zacht door warmte.
+**Materiaal:** voor de houder en de hoge ring een hittebestendig en vlamvertragend materiaal (UL94 V-0), bijvoorbeeld vlamvertragend PC of PC-ABS. **Geen PLA**, dat wordt zacht door warmte; dat is alleen voor een prototype.
+
+**Glad en netjes afwerken:** zie [NABEWERKING.md](NABEWERKING.md). Kort: geen aceton, wel nat schuren, en het schroefdraad met rust laten.
 
 | Bestand | Let op |
 |---|---|
 | `lamp-proefset.stl` | Als eerste. Het kraagje hoort in het gat van de kap te vallen, het ringetje op de fitting te draaien. De bolle kant van de fitting hoort in het kraagje te passen. |
-| `lamp-houder.stl` | Ondersteuning onder de kraag. Massief (100%, minstens 4 wandlijnen): de hele lamp hangt eraan. |
+| `lamp-houder.stl` | **Schroefdraad onder**, zoals het bestand al staat. Ondersteuning onder de kraag. Massief (100%, minstens 4 wandlijnen): de hele lamp hangt eraan. |
 | `lamp-hogering.stl` | Geen ondersteuning. De gekromde voet ligt boven; die komt straks tegen de kap. |
 | `lamp-trekontlasting.stl` | Geen ondersteuning. Bevat beide helften. |
 
@@ -505,6 +544,38 @@ De houder (links) en de hoge ring (rechts) op het printbed van een Prusa Core On
 
 Originelen: [foto](../../fotos-lampfitting/20261216_144937.jpg) en [film](../../fotos-lampfitting/20261216_144951.mp4) (mp4, 9 seconden).
 
+**Uitkomst:** de hoge ring en het schroefdraad passen goed. De houder was te smal voor de veerklem, en de bovenkant werd ruw doordat die op het printbed lag.
+
+| Plek op de houder | Oud bakeliet | Eerste print | Getekend in versie 11 | Getekend in versie 12 |
+|---|---|---|---|---|
+| Bovenste groef | 40,0 | ± 38,5 | 38,8 | 40,4 |
+| Middenstuk, bij het gat | 42,0 | 40,0 | 40,8 | 42,4 |
+| Onderste groef | 40,0 | – | 39,4 | 40,4 |
+| Kraag | – | – | 46,0 | 49,6 |
+
+### Tweede prototype (versie 12)
+
+![Houder versie 12, van buiten en doorgesneden](afbeeldingen/3d-houder-versie-12.png)
+
+Print [lamp-houder-qlink-boven.stl](output/met-schakelaar/lamp-houder-qlink-boven.stl) in PLA. De ring hoeft niet opnieuw.
+
+1. **Draai het onderdeel niet om.** Het schroefdraad hoort op het printbed te staan, het koepeltje wijst omhoog.
+2. Ondersteuning **alleen vanaf het printbed**: die komt dan onder de kraag, op de kant die straks tegen de kap ligt. Binnenin is geen ondersteuning nodig.
+3. Een rand (*brim*) van ongeveer 5 mm, want de houder staat op een smalle ring.
+4. Laagdikte 0,1 mm in de bovenste 10 mm (*variabele laaghoogte*), voor een gladde ronding.
+
+**Plek voor de schakelaar**
+
+![Uitsparing voor de schakelaar, van binnenuit gezien](afbeeldingen/3d-schakelaarnis-versie-12.png)
+
+De Q-Link is op 23 december 2026 nagemeten: blokje 21 × 12,5 × 8,4 en een ring van Ø 11. De nis is bewust ruimer: 23 × 13,4, met Ø 12 voor de ring.
+Alleen de bovenste 2,5 mm van het blokje zit in de nis. Daaronder zitten aan alle vier de kanten inkepingen, zodat er plek is voor de draden.
+Sluit de draden aan **voordat** je de schakelaar in de houder zet. Nog te meten: de hoogte van de ring (hoogstens 2,6).
+
+**Krimp.** Het printbestand is aan de buitenkant 0,4 mm dikker getekend (`print_toeslag`), omdat de eerste print te dun uitkwam. Het schroefdraad is niet aangepast.
+Bij een ander materiaal: print eerst een proefstukje, meet het na en vul het verschil als percentage in bij de krimpinstelling van het filament in PrusaSlicer. Dan verandert het schroefdraad mee.
+Richtgetallen lopen uiteen: PLA 0,3 tot 0,5%, PC-ABS 0,5 tot 0,7%, PC ongeveer 0,7%. Bij een printservice: zet `print_toeslag` op 0.
+
 ---
 
 ## Nog te controleren
@@ -518,7 +589,6 @@ Meet dit na voordat je iets laat printen.
 | Dikte van het snoer | 4 | moet door de kogel passen. Met twee trekontlastingen is de bocht krap (straal ± 6): het snoer moet soepel zijn. Meet na en pas `kabel_d` aan vóór je de trekontlasting print |
 | Gat door de kogel | ± Ø 6 | alleen voor de tekening; heeft geen invloed op de printdelen |
 | Schouder van de kap, aan de binnenkant | berekend uit twee foto's | past de [mal](tekeningen/11-mal-kap-ware-grootte.pdf) niet, pas dan `kap_schouder` aan; de ring verandert vanzelf mee |
-| Kogel van de armatuur | ± Ø 20 | nameten; bepaalt de ruimte tussen kogel en houder |
 | Aarding | geen | het stopcontact heeft geen randaarde; laat de dubbele isolatie beoordelen |
 
 ---
@@ -593,8 +663,8 @@ Drie schakelaars zijn vergeleken, op twee plekken.
 
 ### Kleur van de houder
 
-De houder kan ook gebroken wit worden. De vorm en het printbestand blijven gelijk; je kiest de kleur bij het printen.
-**Favoriet tot nu toe: wit met de zwarte, lage knop van Conrad.** Het witte knopje van Lamplord steekt te hoog uit.
+De houder kan bakelietbruin of gebroken wit worden. De vorm en het printbestand blijven gelijk; je kiest de kleur bij het printen.
+**Gekozen op 23 december 2026: oud gebroken wit**, zoals de binnenkant van de kap, met de zwarte Q-Link-schakelaar. Het witte knopje van Lamplord steekt te hoog uit.
 
 ![Kleuren van de houder](afbeeldingen/houder-kleuren.png)
 
@@ -606,6 +676,12 @@ Met *Geen* is de houder precies gelijk aan versie 9.
 ---
 
 ## Film en animaties
+
+**De lamp in beweging**, aan de schaararm. [Bekijk de film](film/lamp-beweegt.mp4) (mp4, zonder geluid).
+
+![De lamp beweegt](film/lamp-beweegt.gif)
+
+**Hoe het ontwerp ontstond** (tot en met versie 11)
 
 [![Bekijk de film](film/evolutie.gif)](film/ontwerp-van-de-lamp.mp4)
 
@@ -625,7 +701,7 @@ FPS 10 en bij Steps 100 in.
 
 ## Versiegeschiedenis in het kort
 
-Het ontwerp is in elf versies ontstaan. Het volledige verhaal, met beelden en tekeningen per versie, de afwegingen en de
+Het ontwerp is in twaalf versies ontstaan. Het volledige verhaal, met beelden en tekeningen per versie, de afwegingen en de
 fouten, staat in de **[versiegeschiedenis](VERSIEGESCHIEDENIS.md)**.
 
 ![Ontwikkeling van het ontwerp](geschiedenis/ontwikkeling.png)
@@ -641,6 +717,7 @@ fouten, staat in de **[versiegeschiedenis](VERSIEGESCHIEDENIS.md)**.
 | 9 | Dikkere wand, trechtergat, tweede trekontlasting, fitting van binnen | Klaarmaken voor het printen |
 | 10 (concept) | Tuimelschakelaar boven in een vlakkere houder | De lamp bovenop aan en uit kunnen zetten |
 | **11** (concept) | Ring met gekromde voet, kap nagemeten, keuze uit schakelaars en kleuren | De kap mag niet rammelen; geen metaal om aan te raken |
+| **12** | Houder dikker, weer een koepeltje, nis voor de Q-Link; arm en kap in beeld | De eerste print was te smal voor de veerklem |
 
 ### Tijdlijn in beeld
 
@@ -754,6 +831,8 @@ Schermafbeeldingen van een aantal van deze sites staan in de map [bronnen](bronn
 models/lampfitting/
 ├── README.md               dit archief
 ├── VERSIEGESCHIEDENIS.md   alle versies, afwegingen, fouten en lessen
+├── NABEWERKING.md          prints glad maken en afwerken
+├── bestaand/               delen van de muurbeugel, alleen voor het beeld
 ├── lamp-compleet.scad      eindversie, alle maten bovenaan instelbaar
 ├── lampenkap-notities.md   losse notities over de kap
 ├── tekeningen/             bouwtekeningen met maten (PNG en SVG)
@@ -792,14 +871,21 @@ De handigste instellingen:
 | `houder_d` | Draad op de houder | 39,4 |
 | `wit_d` | Draad van de gekochte fitting | 39,6 |
 | `kap_gat`, `kap_staal` | Gat en dikte van de kap | 42,5 en 2 |
+| `kap_schuin`, `kap_draai` | Schuine onderrand van de kap in graden, en de kant waar hij het langst is (alleen voor het beeld) | 5 (geschat) en 0 |
+| `kap_lip`, `kap_oud` | Omgevouwen rand onderaan de kap, en de deuk en kale plekken (alleen voor het beeld) | 3,4 en aan |
+| `toon_arm`, `arm_...`, `lamp_kantel`, `lamp_draai` | Schaararm aan de muur en zijn standen (alleen voor het beeld) | uit |
 | `hoog_d`, `hoog_h` | Hoge ring | 50 en 30 |
 | `kabel_d` | Dikte van het snoer | 4 |
 | `kogel_gat` | Gat door de kogel en de arm | 6 |
+| `groef1_maat`, `lijf_maat`, `groef2_maat` | Buitenmaten van de houder: groeven en middenstuk | 40, 42 en 40 |
+| `kraag_maat` | Breedte van de kraag op de kap | 49,2 |
+| `top_koepel`, `top_koepel_h` | Randje met afgeplat koepeltje (alleen bij de Q-Link) en de hoogte daarvan | aan en 8 |
+| `print_toeslag` | Zoveel dikker getekend, omdat de print te dun uitkwam | 0,4 |
 | `boring_dik` | Binnenmaat van de houder; kleiner = dikkere wand | 34,2 |
 | `gat_trechter` | Wijdte van het draadgat aan de buitenkant | 16 |
-| `schakelaar` | Conrad interBär, Lamplord, metalen tuimelschakelaar of geen | Conrad interBär |
+| `schakelaar` | Q-Link (gekocht), Conrad interBär, Lamplord, metalen tuimelschakelaar of geen | Q-Link |
 | `schakelaar_waar` | Bovenop of in de zijkant | bovenop |
-| `houder_kleur` | Bakelietbruin of gebroken wit (alleen voor het beeld) | bakeliet |
+| `houder_kleur` | Bakelietbruin of oud gebroken wit (alleen voor het beeld) | wit |
 | `houder_h` | Hoogte van het draad op de houder | 16 |
 | `toon_print_klem` | Geprinte trekontlasting laten zien | aan |
 | `hoog_voet_d`, `hoog_voet_dik` | Breedte en dikte van de voet van de ring | 58 en 2,5 |

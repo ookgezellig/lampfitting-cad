@@ -46,12 +46,14 @@ De [tijdlijn in beeld](#tijdlijn-in-beeld) laat alle stadia zien, en [per onderd
 | [9](#versie-9-sterker-en-de-fitting-van-binnen) | 14 dec, ca. 11:00 | Dikkere wand, trechtergat, tweede trekontlasting, fitting van binnen | nieuwe houder en trekontlasting |
 | [10](#versie-10-tuimelschakelaar-bovenop-concept) | 14 dec, ca. 11:30 | Schakelaar boven in een vlakkere houder (concept) | houder met gat, als de schakelaar gekozen is |
 | [11](#versie-11-gekromde-ring-en-drukschakelaar) | 15 en 16 dec, rond middernacht | Ring volgt de nagemeten kap, keuze uit schakelaars en kleuren (concept) | nieuwe ring, en houder met gat van 10,3 |
+| [12](#versie-12-dikkere-houder-met-koepeltje) | 23 dec | Houder dikker na de eerste print, koepeltje terug, nis voor de Q-Link; schaararm in beeld | nieuwe houder |
 
 Over de nummers: tijdens het werk telde elk bestand zijn eigen versies. Hier is dat één doorlopende reeks geworden.
 Versie 1 tot en met 4 is `lampfitting.scad`, versie 5 is `schroefmof.scad` en vanaf versie 6 is het `lamp-compleet.scad`.
 De tussenstappen met een letter (6a, 7b) zijn niet apart bewaard, behalve als beeld.
 
-**Geen enkele versie is al geprint.** Alles hieronder is getest in het 3D-model, niet in het echt.
+**Geprint:** alleen de houder en de hoge ring van versie 11, als proef in PLA (16 december). De ring past, de houder moest dikker en werd versie 12.
+Al het andere is getest in het 3D-model, niet in het echt.
 
 ### Film
 
@@ -374,6 +376,26 @@ Meer in het [projectarchief](README.md#een-schakelaar-bovenop-concept).
 
 ---
 
+### Versie 12: dikkere houder met koepeltje
+
+![Houder versie 12](afbeeldingen/3d-houder-versie-12.png)
+
+- **Aanleiding:** de eerste PLA-print (23 december 2026 nagemeten). De oren van de veerklem raakten elkaar bij het dichtknijpen, en de bovenkant was ruw.
+- **Oorzaak:** de buitenmaten van de oude houder waren van foto's geschat en vielen tot 1,2 mm te klein uit. De print kwam daarbovenop nog 0,3 tot 0,8 mm te dun uit. De ruwe bovenkant had op het printbed gelegen.
+- **Veranderd:** groeven naar 40, middenstuk naar 42, kraag breder en met de kromming van de kap mee. Bovenop zit weer een randje met een koepeltje, zoals bij de oude houder, met een plat rondje voor de moer. De binnenkant loopt schuin naar de schakelaar toe, zodat de houder met het schroefdraad onder geprint kan worden zonder ondersteuning binnenin.
+- **Alleen bij de Q-Link:** de blokjes van de andere schakelaars zijn te groot voor het koepeltje. Daar is de bovenkant glad afgerond.
+- **Fout onderweg:** tussen koepeltje en houder zat in het model eerst een spleet van minder dan 0,5 mm. Zichtbaar in de doorsnede, en hersteld voor het printen.
+- **Gebleven:** het schroefdraad en de hoge ring; die passen.
+
+Alleen voor het beeld, de printdelen veranderen niet: de kap heeft een schuine, omgevouwen onderrand met een deuk en kale plekken in de verf, de kogel is 17 mm (gemeten) en de lamp kan aan de schaararm getekend worden (`toon_arm`).
+De langste kant van de kap zit van de arm af.
+
+**De arm in beweging:** eerst was de arm een vaste tekening met twee ruiten. Naar de foto's werden dat er vier, met een gebogen voorarm. Daarna kreeg
+hij vier bewegingen: in en uit, omhoog en omlaag, links en rechts, en de lamp om de kogel. In de uiterste standen is gekeken of er iets botst;
+daardoor gaat de schaar in het model niet helemaal dicht.
+
+![De lamp beweegt](film/lamp-beweegt.gif)
+
 ## De weg van het snoer, drie keer veranderd
 
 ![Weg van het snoer als animatie](film/weg-van-het-snoer.gif)
@@ -477,6 +499,7 @@ Opvallend: bijna elke fout kwam uit door **een echt onderdeel of een nieuwe foto
 | [oud/lamp-compleet-v8.scad](oud/lamp-compleet-v8.scad) | 8 |
 | [oud/lamp-compleet-v9.scad](oud/lamp-compleet-v9.scad) | 9 |
 | [oud/lamp-compleet-v10.scad](oud/lamp-compleet-v10.scad) | 10 |
-| [lamp-compleet.scad](lamp-compleet.scad) | **11, de huidige** |
+| [oud/lamp-compleet-v11.scad](oud/lamp-compleet-v11.scad) | 11 |
+| [lamp-compleet.scad](lamp-compleet.scad) | **12, de huidige** |
 
 De printbestanden van versie 4, het koppelstuk voor E14 en versie 5 staan in [output/oud](output/oud). Print die niet meer.

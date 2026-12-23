@@ -1,7 +1,8 @@
 // ============================================================
 // Complete lamp: houder + hoge ring + trekontlasting (printen), fitting + trekontlaster (kopen)
 // voor de bestaande lampenkap en een moderne E27-fitting
-// Versie 11 (concept): de hoge ring heeft een bredere voet, die de kromming van de kap volgt.
+// Versie 12: houder dikker (nagemeten), kraag breder, randje met koepeltje, en zonder ondersteuning binnenin te printen.
+// Versie 11: de hoge ring heeft een bredere voet, die de kromming van de kap volgt.
 //           Boven in de houder kies je een schakelaar: zie "schakelaar" hieronder.
 //           Zonder schakelaar? Zet "schakelaar" op "geen": dan is de houder gelijk aan versie 9.
 //           Alle versies: VERSIEGESCHIEDENIS.md
@@ -25,12 +26,12 @@
 // ============================================================
 
 /* [Wat wil je zien?] */
-onderdeel = "doorsnede"; // [doorsnede:Doorsnede van de hele lamp, gemonteerd:Hele lamp van buiten, los:Onderdelen uit elkaar, opbouw:Opbouw stap voor stap (animatie - View Animate), klem_detail:Geprinte trekontlasting van dichtbij, trek_detail:Fitting met gekochte trekontlaster, blok_detail:Aansluitblokje met draden, houder:PRINT - houder, hogering:PRINT - hoge ring, trekontlasting:PRINT - trekontlasting, proefset:PRINT - proefstukjes, sluitring:PRINT - sluitring (alleen fitting met rand), mof:PRINT - mof (alleen fitting met rand)]
+onderdeel = "doorsnede"; // [doorsnede:Doorsnede van de hele lamp, gemonteerd:Hele lamp van buiten, los:Onderdelen uit elkaar, opbouw:Opbouw stap voor stap (animatie - View Animate), beweging:Lamp aan de arm in beweging (animatie - View Animate), klem_detail:Geprinte trekontlasting van dichtbij, trek_detail:Fitting met gekochte trekontlaster, blok_detail:Aansluitblokje met draden, houder:PRINT - houder, hogering:PRINT - hoge ring, trekontlasting:PRINT - trekontlasting, proefset:PRINT - proefstukjes, proeftop:PRINT - proefstukje van alleen de bovenkant met schakelaargat, sluitring:PRINT - sluitring (alleen fitting met rand), mof:PRINT - mof (alleen fitting met rand)]
 // Kies hier welke namen en maten je in de doorsnede ziet. Kijk recht van voren: menu View, Front
 labels = "onderdelen"; // [geen:Geen labels, onderdelen:Namen van de onderdelen, kap:Maten - lampenkap, hogering:Maten - hoge ring, draad:Maten - E27-fitting en schroefdraad, houder:Maten - houder, veerklem:Maten - veerklem, kabel:Maten - trekontlaster en snoer, rand:Maten - sluitring en mof (fitting met gladde rand)]
 label_grootte = 4;   // hoogte van de letters
 raster = true;       // ruitjes van 10 x 10 mm met getallen in millimeters; alleen bij F5, nooit in de STL
-houder_kleur = "bakeliet"; // [bakeliet:Donkerbruin zoals het oude bakeliet, wit:Gebroken wit]
+houder_kleur = "wit"; // [wit:Oud gebroken wit zoals de binnenkant van de kap, bakeliet:Donkerbruin zoals het oude bakeliet]
 type_fitting = "doorlopend"; // [doorlopend:Draad loopt door tot boven (Bailey 141122), rand:Gladde rand naast het draad (witte fitting)]
 
 /* [Lampenkap (dummy, niet printen)] */
@@ -40,6 +41,10 @@ kap_rand_h  = 0;     // extra hoogte als het randje boven de kap uitsteekt
 kap_staal   = 2;     // [S] dikte van het metaal bij het gat
 kap_hoogte  = 120;   // [S] totale hoogte, ongeveer
 kap_onder_d = 135;   // [F] onderkant, ongeveer
+kap_schuin  = 5;     // [F] zoveel graden loopt de onderrand schuin, op het oog van foto; NAMETEN (alleen voor het beeld)
+kap_draai   = 180;   // [S] kant waar de kap het langst is; 0 = kant van de arm, 180 = van de arm af
+kap_lip     = 3.4;   // [F] dikte van de omgevouwen rand onderaan (alleen voor het beeld)
+kap_oud     = true;  // deuk, rafels en kale plekken in de verf, zoals op de foto's (alleen voor het beeld)
 
 /* [Hoge ring] */
 hoog_d = 50;         // rechte, gladde buitenkant
@@ -92,17 +97,39 @@ oor_h      = 22;     // [F] hoogte daarvan
 oor_gat_d  = 4.5;    // [F] gaatjes voor de schroefjes
 oor_gat_af = 24;     // [F] afstand tussen de gaatjes
 kom_d      = 16.5;   // [F] kommetje
-kom_diep   = 4.5;    // [F] diepte van het kommetje
-kogel_d    = 20;     // [?] kogel van de armatuur; moet tussen de schroefjes passen
+kom_diep   = 3;      // [F] diepte van het kommetje (3 tot 4.5)
+kogel_d    = 17;     // [S] kogel van de armatuur; moet tussen de schroefjes passen
 kogel_gat  = 6;      // [?] gat door de kogel en de arm, waar het snoer doorheen loopt; NAMETEN
 klem_hoek  = 0;      // stand van de klem om de houder; 0 = kogel recht voor het kabelgat
 
+/* [Schaararm aan de muur (alleen voor het beeld)] */
+toon_arm   = false;  // de uittrekbare arm meetekenen, bij de hele lamp
+arm_open   = 50;     // [0:100] hoe ver de arm is uitgetrokken, in procenten
+arm_kantel = 0;      // [-15:45] hele arm omlaag of omhoog, met de hendel aan de muur
+arm_zwenk  = 0;      // [-60:60] hele arm naar links of rechts, om de pen aan de muur
+lamp_kantel = 0;     // [-35:35] lamp kantelen om de kogel
+lamp_draai = 0;      // [-90:90] lamp draaien om de hals van de kogel
+arm_hoog   = 140;    // [S] hoogte van een ruit, arm uitgetrokken
+arm_steek  = 115;    // [S] afstand tussen twee scharnierpunten aan de bovenkant
+arm_schroef = 20;    // [S] scharnierpunt, van schroefeind tot schroefeind
+arm_oog    = 21;     // [S] holle klinknagel waar het snoer langs loopt, van eind tot eind
+arm_ruiten = 4;      // [F] aantal ruiten
+arm_strip  = 14;     // [F] breedte van de latten
+
 /* [Schakelaar (concept)] */
 // Met een schakelaar wordt de bolle bovenkant van de houder vlakker
-schakelaar = "conrad"; // [conrad:Zwarte drukschakelaar - Conrad interBar 3030-211.02, druk:Drukknop met wit knopje - Lamplord 3-0250, groot:Ouderwetse metalen tuimelschakelaar - Conrad 1587680 (alleen om te bekijken), geen:Geen schakelaar]
+schakelaar = "qlink"; // [qlink:Drukschakelaar - Q-Link 54.210.54 (gekocht), conrad:Zwarte drukschakelaar - Conrad interBar 3030-211.02, druk:Drukknop met wit knopje - Lamplord 3-0250, groot:Ouderwetse metalen tuimelschakelaar - Conrad 1587680 (alleen om te bekijken), geen:Geen schakelaar]
 schakelaar_waar = "boven"; // [boven:Bovenop de houder, zijkant:In de zijkant - tegenover het snoer (de tuimelschakelaar past daar niet en is alleen om te bekijken)]
-top_hoog = 9;        // hoogte van de vlakke bovenkant; met een tuimelschakelaar altijd minstens 11
+top_hoog = 10;       // hoogte van de vlakke bovenkant; met een tuimelschakelaar altijd minstens 11
 top_dik  = 3;        // dikte waar de schakelaar in zit
+top_koepel   = true; // randje met afgeplat koepeltje, zoals de oude houder; alleen bij de Q-Link, andere schakelaars zijn daar te groot voor
+top_koepel_h = 8;    // hoogte daarvan, van het randje tot het platte rondje
+// Uitsparing voor de gekochte Q-Link. Blokje en ringdiameter zijn gemeten (23 december 2026); alleen de hoogte van de ring is nog van de productfoto: NAMETEN
+q_blok   = [21, 12.5, 8.4]; // [S] blokje: lengte, breedte, hoogte
+q_ring   = [11, 1.9];      // [S] diameter van de ring onder het schroefdraad, (F) hoogte daarvan
+q_nis    = [23, 13.4];     // rechthoekige nis voor het blokje: 2 mm langer en 0,9 mm breder
+q_nis_diep = 2.5;          // zo diep valt het blokje in de nis, dan draait het niet mee
+q_ringgat  = [12, 2.6];    // ruimte voor de ring: diameter en diepte
 
 /* [Snoer en geprinte trekontlasting] */
 kabel_d   = 4;       // dikte van het snoer; NAMETEN, bepaalt de geprinte trekontlasting
@@ -118,19 +145,22 @@ trek_schroef = 7;    // (W) diameter van het kunststof schroefje
 trek_schroef_l = 10; // (F) lengte daarvan
 
 /* [Houder - zoals de oude] */
-kop_d     = 40.3;  // (F)
-groef1_d  = 38.8;  // (F)
-lijf_d    = 40.8;  // (F)
-groef2_d  = 39.4;  // (F)
-hals_d    = 41.3;  // (F)
-kraag_d   = 46.0;  // (F)
+// Zo dik moet de geprinte houder worden. Groeven en middenstuk zijn op 23 december 2026 aan het bakeliet
+// gemeten: tot 1,2 mm dikker dan geschat van de foto's. De andere maten zijn daarom ook dikker gemaakt.
+kop_maat    = 41.5;  // naast de bovenkant
+groef1_maat = 40.0;  // [S] bovenste groef
+lijf_maat   = 42.0;  // [S] middenstuk, ter hoogte van het kabelgat
+groef2_maat = 40.0;  // [S] onderste groef
+hals_maat   = 42.0;
+kraag_maat  = 49.2;  // de oude was ongeveer 47; bewust breder, zodat hij verder over de kap valt
+print_toeslag = 0.4; // zoveel dikker getekend: het PLA-prototype kwam 0,3 (groef) tot 0,8 mm (midden) te dun uit de printer. Printservice: 0
 groef_b   = 6;     // breedte van beide groeven: strip van 5 mm + speling
 groef1_z  = 8.65;  // [F] midden van groef 1
 groef2_z  = 33.6;  // [F] midden van groef 2
 z_hals    = 41.5;  // (F)
 z_kraag   = 46.2;  // (F)
 koepel_h  = 9.0;   // (F)
-koepel_d  = 34.8;  // (F)
+koepel_d  = 36;    // (F), 1,2 dikker zoals de rest
 boring_dik  = 34.2;  // binnenmaat; de oude was 35.2 (S), nu 1 mm nauwer voor een dikkere wand bij het draad
 boring_rand = 35.2;  // binnenmaat voor de witte fitting met gladde rand, die is dikker
 z_bodem   = -6.6;
@@ -148,27 +178,42 @@ sleuf_hoek = 180;  // [F] tegenover het ronde gat
 $fn = 144;
 eps = 0.01;
 
+kop_d    = kop_maat + print_toeslag;               // buitenmaten zoals ze getekend worden
+groef1_d = groef1_maat + print_toeslag;
+lijf_d   = lijf_maat + print_toeslag;
+groef2_d = groef2_maat + print_toeslag;
+hals_d   = hals_maat + print_toeslag;
+kraag_d  = kraag_maat + print_toeslag;
+
 doorlopend = type_fitting == "doorlopend";
 boring_d = doorlopend ? boring_dik : boring_rand;
 met_schakelaar = schakelaar != "geen";
 sw_groot = schakelaar == "groot";
 sw_conrad = schakelaar == "conrad";
-sw_druk  = schakelaar == "druk" || sw_conrad;         // kunststof drukknoppen met schroefklemmen
-top_h = sw_druk ? top_hoog : max(top_hoog, 11);
-sw_naam = sw_conrad ? "Drukschakelaar interBar (kopen)" : sw_druk ? "Drukknop van kunststof (kopen)" : "Tuimelschakelaar (kopen)";
+sw_qlink = schakelaar == "qlink";
+sw_druk  = schakelaar == "druk" || sw_conrad || sw_qlink;         // kunststof drukknoppen met schroefklemmen
+met_koepel = sw_qlink && top_koepel;
+top_h = met_koepel ? top_koepel_h : sw_druk ? top_hoog : max(top_hoog, 11);
+sw_naam = sw_qlink ? "Drukschakelaar Q-Link (gekocht)" : sw_conrad ? "Drukschakelaar interBar (kopen)" : sw_druk ? "Drukknop van kunststof (kopen)" : "Tuimelschakelaar (kopen)";
 // [lengte, breedte, hoogte van het blokje, schroefdraad, gat, lengte van de hals, moer]
-sw = sw_conrad ? [25, 14, 7.7, 10, 10.3, 17.9, 15] : sw_druk ? [21, 12, 9, 10, 10.3, 24, 14.6] : sw_groot ? [25.5, 13, 12.8, 12, 12.2, 8.8, 15] : [13, 7.9, 10, 6, 6.2, 8.5, 8];   // (W); drukknoppen: 6e maat = van blokje tot bovenkant knop, moer geschat van foto
+sw = sw_qlink ? [q_blok[0], q_blok[1], q_blok[2], 10, 10.3, 20, 14.9] : sw_conrad ? [25, 14, 7.7, 10, 10.3, 17.9, 15] : sw_druk ? [21, 12, 9, 10, 10.3, 24, 14.6] : sw_groot ? [25.5, 13, 12.8, 12, 12.2, 8.8, 15] : [13, 7.9, 10, 6, 6.2, 8.5, 8];   // (W); drukknoppen: 6e maat = van blokje tot bovenkant knop, moer geschat van foto
 sw_zij = met_schakelaar && schakelaar_waar == "zijkant";
 zij_vol = sw_zij && !sw_druk;                      // tuimelschakelaar: te diep, er blijft geen ruimte over voor de draden
 sw_moer = sw_druk || sw_zij ? 0 : 2;                         // binnenste moer, tussen blokje en houder; de drukknop heeft die niet
-sw_kraag = sw_conrad ? 1.5 : 0;                    // (W) ronde kraag van 13 mm tussen blokje en schroefdraad
-sw_nis = 1;                                        // zo diep ligt het blokje van de drukknop in een nis, dan draait het niet mee
+sw_kraag = sw_qlink ? q_ringgat[1] : sw_conrad ? 1.5 : 0;                    // (W) ronde kraag van 13 mm tussen blokje en schroefdraad
+sw_kraag_gat = sw_qlink ? q_ringgat[0] : 13.6;      // diameter van de ruimte voor die kraag
+sw_nis_lb = sw_qlink ? q_nis : [sw[0] + 0.6, sw[1] + 0.6];
+sw_nis = sw_qlink ? q_nis_diep : 1;                                        // zo diep ligt het blokje van de drukknop in een nis, dan draait het niet mee
 sw_z = -top_h + top_dik + sw_moer + sw_kraag + (sw_druk ? 0.1 : 0.2);        // bovenkant van het blokje
 sw_top = met_schakelaar && !sw_zij;
 top_z = sw_top ? top_h : koepel_h;      // hoogte boven de voet van de koepel
+assert(kraag_d <= 54, "Kraag te breed: past dan niet meer op de ronding van de kap");
 assert(!sw_top || top_dik <= 4.3, "Bovenkant is te dik voor de schakelaar");
 assert(!sw_top || top_h >= top_dik + 5, "Bovenkant is te laag");
 assert(!sw_top || norm([sw[0], sw[1]]) / 2 + 1 <= boring_d / 2, "Blokje van de schakelaar past niet in de houder");
+assert(!sw_qlink || (q_nis[0] >= q_blok[0] + 0.4 && q_nis[1] >= q_blok[1] + 0.4), "Nis is te klein voor het blokje");
+assert(!sw_qlink || (q_ringgat[0] >= q_ring[0] + 0.4 && q_ringgat[1] >= q_ring[1] + 0.3), "Ruimte voor de ring is te klein");
+assert(!sw_qlink || top_dik + q_ringgat[1] <= 6, "Bovenkant te dik: de Q-Link mag hoogstens 6 mm klemmen");
 z_kop    = groef1_z - groef_b / 2;
 z_groef1 = groef1_z + groef_b / 2;
 z_lijf   = groef2_z - groef_b / 2;
@@ -246,7 +291,35 @@ module centreerrand() {                            // past in het gat van de kap
 }
 
 // ---------------- 1. houder ----------------
-// Vlakke bovenkant met ronde schouder, voor de schakelaar
+// Bovenkant voor de schakelaar: plat rondje onder de moer, daarna vloeiend rond naar de zijkant
+top_plat = 8.4;                                    // straal van dat platte rondje
+module top_bol(ro, hoog, extra = 0.01) rotate_extrude() polygon(let (zv = -1) concat(
+    [[0, extra], [0, -hoog]], [for (a = [0 : 3 : 90]) [top_plat + (ro - top_plat) * sin(a), zv - (hoog + zv) * cos(a)]], [[ro, extra]]));
+// Randje met koepeltje: een stuk van een bol, van de rand (koepel_d) tot het platte rondje
+kb_z = (pow(koepel_d/2, 2) - pow(top_plat, 2) - pow(top_h, 2)) / (2 * top_h);      // middelpunt van de bol
+kb_r = norm([koepel_d/2, kb_z]);
+module top_rand(ro, extra = 0.01) rotate_extrude() polygon(let (a0 = asin(top_plat / kb_r), a1 = asin(koepel_d/2 / kb_r)) concat(
+    [[0, 0.5 + extra], [0, -top_h]], [for (i = [0 : 40]) let (a = a0 + (a1 - a0) * i / 40) [kb_r * sin(a), kb_z - kb_r * cos(a)]],
+    [[ro - 0.5, 0], [ro, 0.5], [ro, 0.5 + extra]]));
+// kleinste dikte tussen een hoek van de nis en de buitenkant van het koepeltje
+kb_wand = kb_r - norm([norm(sw_nis_lb) / 2, kb_z + top_h - top_dik - sw_kraag]);
+if (met_koepel) echo(str("Wand tussen nis en koepeltje: ", kb_wand, " mm"));
+assert(!met_koepel || (kb_z > 0 && kb_wand >= 2), "Koepeltje te dun bij de nis van de schakelaar");
+// Binnenkant onder een drukknop: loopt schuin (55 graden) naar de nis toe: te printen zonder ondersteuning, met ruimte voor de draden
+module top_trechter(z) {
+    h = 0.7 * (boring_d/2 - sw_nis_lb[1]/2);
+    hull() {
+        translate([-sw_nis_lb[0]/2, -sw_nis_lb[1]/2, z]) cube([sw_nis_lb[0], sw_nis_lb[1], eps]);
+        translate([0, 0, z + h]) cylinder(d = boring_d, h = eps);
+    }
+    translate([0, 0, z + h]) cylinder(d = boring_d, h = 30);
+    // inkepingen naast het blokje, zodat de draden erin kunnen en kunnen buigen
+    if (sw_qlink) {
+        for (x = [-6.5, 6.5]) translate([x - 3, -12.3, z]) cube([6, 24.6, h]);
+        translate([-15, -4, z]) cube([30, 8, h]);
+    }
+}
+// Vlakke bovenkant met ronde schouder, binnenkant bij de tuimelschakelaar
 module top_vorm(ro, hoog, extra = 0.01) rotate_extrude() polygon(let (rv = 8.2, zv = -2) concat(
     [[0, extra], [0, -hoog]], [for (a = [0 : 5 : 90]) [rv + (ro - rv) * sin(a), zv - (hoog + zv) * cos(a)]], [[ro, extra]]));
 module houder() {
@@ -254,19 +327,22 @@ module houder() {
     bol_r    = (pow(boring_d / 2, 2) + pow(bodem_bol, 2)) / (2 * bodem_bol);
     difference() {
         union() {
-            if (sw_top) top_vorm(kop_d / 2, top_h);
+            if (sw_top && met_koepel) top_rand(kop_d / 2);
+            else if (sw_top) top_bol(kop_d / 2, top_h);
             else intersection() {
                 translate([0, 0, koepel_r - koepel_h]) sphere(r = koepel_r);
                 translate([0, 0, -koepel_h - 1]) cylinder(d = kop_d, h = koepel_h + 2);
             }
             rotate_extrude() polygon([
-                [0, 0], [kop_d/2, 0], [kop_d/2, z_kop],
+                [0, met_koepel ? 0.5 : 0], [kop_d/2, met_koepel ? 0.5 : 0], [kop_d/2, z_kop],
                 [groef1_d/2, z_kop], [groef1_d/2, z_groef1],
                 [lijf_d/2, z_groef1], [lijf_d/2, z_lijf],
                 [groef2_d/2, z_lijf], [groef2_d/2, z_groef2],
                 [hals_d/2, z_groef2], [hals_d/2, z_hals],
                 for (t = [0.1 : 0.1 : 1]) [hals_d/2 + (kraag_d - hals_d)/2 * sin(90 * t),
                                            z_hals + (z_kraag - z_hals) * t],
+                // onderkant volgt de kromming van de kap
+                for (q = [kraag_d/2, 24, 23, 22, 21]) [q, z_kraag + lookup(q, kap_schouder)],
                 [0, z_kraag]]);
             if (sw_zij) translate([0, 0, zij_z]) rotate([0, -90, 0]) {     // plat rondje voor de moer
                 cylinder(d = sw[6] + 2, h = zij_vlak - 0.5);
@@ -275,15 +351,16 @@ module houder() {
             translate([0, 0, z_kraag - eps]) buitendraad(houder_d, houder_h + eps, diepte, 2);
             translate([0, 0, z_kraag - eps]) centreerrand();
         }
-        translate([0, 0, z_bodem + bodem_bol]) cylinder(d = boring_d, h = 100);
+        translate([0, 0, sw_top && sw_druk ? 15 : z_bodem + bodem_bol]) cylinder(d = boring_d, h = 100);
         if (sw_zij) translate([0, 0, zij_z]) rotate([0, -90, 0]) {
             cylinder(d = sw[4], h = zij_vlak + 5, $fn = 72);
-            if (sw_kraag > 0) cylinder(d = 13.6, h = zij_x + sw_kraag, $fn = 72);
+            if (sw_kraag > 0) cylinder(d = sw_kraag_gat, h = zij_x + sw_kraag, $fn = 72);
         }
         if (sw_top) {
-            top_vorm(boring_d / 2, top_h - top_dik - (sw_druk ? sw_kraag + sw_nis : 0), 10);
-            if (sw_druk) translate([-sw[0]/2 - 0.3, -sw[1]/2 - 0.3, -top_h + top_dik + sw_kraag]) cube([sw[0] + 0.6, sw[1] + 0.6, 6]);
-            if (sw_kraag > 0) translate([0, 0, -top_h + top_dik]) cylinder(d = 13.6, h = 5, $fn = 72);
+            if (sw_druk) top_trechter(-top_h + top_dik + sw_kraag + sw_nis);
+            else top_vorm(boring_d / 2, top_h - top_dik, 10);
+            if (sw_druk) translate([-sw_nis_lb[0]/2, -sw_nis_lb[1]/2, -top_h + top_dik + sw_kraag]) cube([sw_nis_lb[0], sw_nis_lb[1], sw_nis + eps]);
+            if (sw_kraag > 0) translate([0, 0, -top_h + top_dik]) cylinder(d = sw_kraag_gat, h = 5, $fn = 72);
             translate([0, 0, -top_h - 1]) cylinder(d = sw[4], h = top_dik + 2, $fn = 72);
         }
         else intersection() {
@@ -369,6 +446,7 @@ module mof() {
 // Het blok is groter dan het gat, dus de kabel kan er niet uit.
 // x = richting van de kabel, z = 0 is het deelvlak.
 klem_b = 23;  klem_dik = 8;  klem_van = 2;  klem_tot = boring_d / 2 - 0.4;
+rib_rond = 0.5;                                    // afronding van de ribbels, zodat ze niet in de mantel snijden
 module klemhelft(moer) {
     difference() {
         intersection() {
@@ -378,8 +456,11 @@ module klemhelft(moer) {
         // kabelgoot; ribbels daarin houden de mantel vast
         difference() {
             translate([0, 0, -0.4]) rotate([0, 90, 0]) cylinder(d = kabel_d, h = 40, $fn = 60);
-            for (x = [5, 8.5, 12]) translate([x, -6, (kabel_d - klem_kracht) / 2 - 0.4])
-                rotate([0, 45, 0]) translate([0, 0, 0]) cube([1.6, 12, 1.6]);
+            // ronde top precies op de halve knijpmaat: gemonteerd blijft er kabel_d - klem_kracht over
+            for (x = [6.1, 9.6, 13.1]) translate([x, 0, (kabel_d - klem_kracht) / 2 - 0.4]) hull() {
+                translate([0, 0, rib_rond]) rotate([90, 0, 0]) cylinder(r = rib_rond, h = 12, center = true, $fn = 32);
+                translate([-1.4, -6, 1.6]) cube([2.8, 12, 0.7]);
+            }
         }
         // afgeronde uitgangen
         for (x = [klem_van, klem_tot]) translate([x, 0, -0.4]) rotate([0, x == klem_van ? 90 : -90, 0])
@@ -418,9 +499,9 @@ module klem_detail(los = 0) {
 module schakelaar_plek() if (sw_zij) translate([-zij_x, 0, zij_z]) rotate([0, 90, 0]) children();
     else translate([0, 0, sw_z]) children();
 // Drukknop: zwart blokje met twee schroefklemmen, hals M10 en kartelmoer; alleen de klemschroefjes zijn van metaal.
-druk_x = sw_conrad ? 8.1 : 5.5;  druk_kz = sw[2] - (sw_conrad ? 3.7 : 3.6);   // plaats van de klemmen (W / F)
+druk_x = sw_conrad ? 8.1 : sw_qlink ? 6.5 : 5.5;  druk_kz = sw[2] - (sw_conrad ? 3.7 : 3.6);   // plaats van de klemmen (W / F)
 druk_hals = sw_conrad ? sw_kraag + 7.5 : 11.5;                                // bovenkant van het schroefdraad
-kleur_sw   = sw_conrad ? "#ece6d8" : "#26262a";  kleur_knop = sw_conrad ? "#1b1b1e" : "white";
+kleur_sw   = sw_conrad ? "#ece6d8" : "#26262a";  kleur_knop = sw_conrad || sw_qlink ? "#1b1b1e" : "white";
 module druk_blok() {
     difference() {
         translate([-sw[0]/2, -sw[1]/2, 0]) cube([sw[0], sw[1], sw[2]]);
@@ -430,12 +511,14 @@ module druk_blok() {
         }
     }
     mirror([0, 0, 1]) draadstaaf(sw[3] - 0.2, druk_hals, 0.6, 1, 1, 72);
-    if (sw_kraag > 0) translate([0, 0, -sw_kraag]) cylinder(d = 13, h = sw_kraag + eps, $fn = 60);
+    if (sw_qlink) translate([0, 0, -q_ring[1]]) cylinder(d = q_ring[0], h = q_ring[1] + eps, $fn = 60);
+    else if (sw_kraag > 0) translate([0, 0, -sw_kraag]) cylinder(d = 13, h = sw_kraag + eps, $fn = 60);
 }
-moer_h = sw_conrad ? 6.5 : 10.3;
+moer_h = sw_conrad ? 6.5 : sw_qlink ? 10 : 10.3;
 module schakelaar_moer() if (sw_druk) translate([0, 0, -sw_paneel - sw_kraag - (sw_zij ? 0.05 : 0.3)]) mirror([0, 0, 1]) difference() {    // kartelmoer, van buiten erop
         cylinder(d1 = sw[6], d2 = 11.5, h = moer_h, $fn = 60);
-        if (!sw_conrad) for (a = [0 : 15 : 359]) rotate(a) translate([sw[6]/2 + 0.1, 0, 1]) rotate([0, -8.5, 0]) cylinder(d = 0.9, h = 9, $fn = 8);
+        // fijne verticale richeltjes; de groefjes volgen de schuine kant
+        if (!sw_conrad) for (a = [0 : 9 : 359]) rotate(a) translate([sw[6]/2 + 0.05, 0, 0]) rotate([0, -atan((sw[6] - 11.5) / 2 / moer_h), 0]) translate([0, 0, 0.8]) cylinder(d = 0.7, h = moer_h - 1.6, $fn = 8);
         translate([0, 0, -1]) cylinder(d = sw[3] - 0.1, h = druk_hals - sw_paneel - sw_kraag + 1.2, $fn = 60);
         cylinder(d = sw_conrad ? 6.6 : 5.4, h = 14, $fn = 40);
 }
@@ -465,7 +548,8 @@ module schakelaar_metaal() if (sw_druk) for (k = [-1, 1])
 // Loop van de draden met schakelaar. Punten [x, y, z], in de maten van de houder.
 las_x = -11.5;  las_y = 5;  las_z = 13;  las_l = 14;   // geisoleerde lasverbinding
 sw_uit = sw_z + sw[2] - 3;
-module snoer_kort() draad3([[0.3, 0, gat_z], [8, 0, gat_z], [18, 0, gat_z], [kom_x - kogel_r, 0, oor_z], [kom_x, 0, oor_z], [kom_x + 55, 0, oor_z]], kabel_d);
+module snoer_kort() if (toon_arm || in_film) draad3([[0.3, 0, gat_z], [8, 0, gat_z], [18, 0, gat_z], [kom_x - 6, 0, oor_z], [kom_x, 0, oor_z]], kabel_d);
+    else draad3([[0.3, 0, gat_z], [8, 0, gat_z], [18, 0, gat_z], [kom_x - kogel_r, 0, oor_z], [kom_x, 0, oor_z], [kom_x + 55, 0, oor_z]], kabel_d);
 module kous() draad3([[0, 0, z_top - 15.5], [0, 0, z_top - 12], [0, 0, z_top], [0, 0, z_top + 8]], kabel_d);        // isolatiekous om twee aders
 zx = -zij_x + druk_kz;  zy = sw[1]/2;              // klemmen bij een schakelaar in de zijkant
 module ader_blauw() draad3(sw_zij ? [[1, -0.9, gat_z], [-1.5, -0.9, gat_z], [-4.2, -1.8, gat_z + 3], [-4, -1.8, gat_z + 7], [-1.5, -0.6, z_top - 16.5], [-0.8, -0.6, z_top - 14]] : [[1, -0.9, gat_z], [-1.5, -0.9, gat_z], [-5, -1.5, gat_z + 3], [-4.5, -1.2, gat_z + 7], [-1.5, 0.6, z_top - 16.5], [-0.8, 0.6, z_top - 14]], 1.8);
@@ -534,19 +618,69 @@ module kap_vorm() {                                // dichte buitenvorm, loopt o
                [kap_onder_d/2, kap_hoogte], [kap_onder_d/2, kap_hoogte + 10], [0, kap_hoogte + 10]]);
     translate([0, kap_rand_h]) { polygon(b); mirror([1, 0]) polygon(b); }
 }
-// laag: -1 = hele kap, 0 = zwarte buitenkant, 1 = creme binnenkant (alleen voor de kleur)
+// De onderrand loopt schuin: vanaf de schouder zakt de ene kant steeds verder dan de andere
+kap_punten = concat([[kap_gat/2, 0]], [for (q = kap_schouder) if (q[0] > kap_gat/2 + 0.5) q],
+                    [[kap_onder_d/2 - 2, kap_hoogte - 5], [kap_onder_d/2, kap_hoogte]]);
+function kap_in(i, d) = i == 0 ? [kap_gat/2, d] : i == len(kap_punten) - 1 ? kap_punten[i] - [d, 0]     // d mm naar binnen
+    : let (v = kap_punten[i+1] - kap_punten[i-1], n = norm(v)) kap_punten[i] + [-v[1], v[0]] / n * d;
+function kap_zak(r, z, a) = tan(kap_schuin) * r * cos(a) * max(0, (z - 20) / (kap_hoogte - 20));
+module kap_schil(d1, d2) {                         // laag van de kap tussen d1 en d2 mm diep
+    k = len(kap_punten);  m = 2 * k;  n = $fn;
+    ring = concat([for (i = [0 : k - 1]) kap_in(i, d1)], [for (i = [k - 1 : -1 : 0]) kap_in(i, d2)]);
+    polyhedron([for (j = [0 : n - 1], q = ring) let (a = 360 * j / n) [q[0] * cos(a), q[0] * sin(a), q[1] + kap_zak(q[0], q[1], a)]],
+        [for (j = [0 : n - 1], i = [0 : m - 1], t = [0, 1]) let (a = j*m + i, b = j*m + (i+1)%m, c = ((j+1)%n)*m + (i+1)%m, d = ((j+1)%n)*m + i)
+            t == 0 ? [a, b, c] : [a, c, d]], convexity = 10);
+}
+// Omgerolde rand onderaan: rafelig aan de binnenkant en met een deuk
+kap_deuk = 63;                                     // plek van de deuk, in graden
+kap_ruis = rands(0, 1, 288, 7);
+module kap_lip(extra = 0) {
+    n = len(kap_ruis);  m = 20;  r0 = kap_onder_d/2 - 0.7;  z0 = kap_hoogte - 1.2;
+    polyhedron([for (j = [0 : n - 1], i = [0 : m - 1])
+        let (a = 360 * j / n, b = 360 * i / m, deuk = kap_oud ? exp(-pow((a - kap_deuk) / 3.5, 2)) : 0,
+             rafel = kap_oud && cos(b) < -0.3 ? 0.6 * kap_ruis[j] : 0,
+             q = kap_lip/2 + extra + rafel, r = r0 - 1.8 * deuk + q * cos(b), z = z0 - 1.5 * deuk + 1.3 * q * sin(b))      // iets hoger dan dik
+        [r * cos(a), r * sin(a), z + kap_zak(r0, z0, a)]],
+        [for (j = [0 : n - 1], i = [0 : m - 1], t = [0, 1]) let (a = j*m + i, b = j*m + (i+1)%m, c = ((j+1)%n)*m + (i+1)%m, d = ((j+1)%n)*m + i)
+            t == 0 ? [a, c, b] : [a, d, c]], convexity = 10);
+}
+// laag: -1 = hele kap, 0 = zwarte buitenkant met rand, 1 = creme binnenkant (alleen voor de kleur)
 module lampenkap(laag = -1) {
     lak = kap_staal * 0.7;                         // zo dik is de zwarte laag getekend
-    rotate_extrude() {
-        intersection() {
-            difference() {
-                offset(delta = laag == 1 ? -lak : 0) kap_vorm();
-                offset(delta = laag == 0 ? -lak : -kap_staal) kap_vorm();
-            }
-            translate([kap_gat/2, 0]) square([200, kap_hoogte]);
+    rotate(kap_draai) translate([0, 0, kap_rand_h]) {
+        if (laag == 1) difference() { kap_schil(lak, kap_staal); kap_lip(); }
+        else union() { kap_schil(0, laag == 0 ? lak : kap_staal); kap_lip(); }
+    }
+    if (kap_rand_h > 0 && laag != 1) rotate_extrude() translate([kap_gat/2, 0])
+        square([(kap_rand_d - kap_gat)/2, kap_rand_h + kap_staal]);
+}
+// Kale plekken: dunne vlekjes op de verf. [hoek, straal, hoogte, grootte]
+function vlekjes(van, tot, aantal, z, g, zaad) = let (h = rands(van, tot, aantal, zaad), d = rands(0.35, 1, aantal, zaad + 1), v = rands(-1, 1, aantal, zaad + 2))
+    [for (i = [0 : aantal - 1]) [h[i], 0, z + v[i] * 1.2, g * d[i]]];
+module vlek(q, r, z) rotate(q[0]) translate([r, 0, z + kap_zak(r, z, q[0])]) scale([1, 1.7, 1]) rotate([q[0] * 7, q[0] * 13, 0]) sphere(d = q[3], $fn = 7);
+module kap_slijtage() if (kap_oud) rotate(kap_draai) translate([0, 0, kap_rand_h]) {
+    h = kap_hoogte;
+    intersection() {                               // op de rand
+        difference() { kap_lip(0.12); kap_lip(); kap_schil(-0.01, kap_staal); }
+        union() {
+            for (q = concat(vlekjes(0, 360, 46, h, 1.6, 21), vlekjes(20, 75, 14, h, 2, 31))) vlek(q, kap_onder_d/2 - 2.3, h + 0.2);      // binnenrand
+            for (q = vlekjes(-78, -52, 16, h, 4.5, 41)) vlek(q, kap_onder_d/2 + 0.2, q[2] + 0.6);                                         // grote kale plek
+            for (q = vlekjes(kap_deuk - 4, kap_deuk + 4, 7, h, 2.6, 51)) vlek(q, kap_onder_d/2 - 1.4, q[2]);                             // bij de deuk
+            for (q = vlekjes(80, 290, 16, h, 1.5, 61)) vlek(q, kap_onder_d/2 + 1, q[2] - 1);                                              // buitenkant
         }
-        if (kap_rand_h > 0 && laag != 1) translate([kap_gat/2, 0])
-            square([(kap_rand_d - kap_gat)/2, kap_rand_h + kap_staal]);
+    }
+    intersection() {                               // spikkels op de zwarte buitenkant
+        kap_schil(-0.12, 0);
+        for (q = [[150, 0, 70, 2.2], [163, 0, 84, 1.2], [166, 0, 90, 1], [171, 0, 88, 1.3], [140, 0, 48, 1.8], [205, 0, 66, 1.1], [-30, 0, 95, 1.4], [-41, 0, 78, 1]])
+            vlek(q, lookup(q[2], [[22.5, 49.6], [h - 5, kap_onder_d/2 - 2]]), q[2]);
+    }
+    intersection() {                               // losgelaten verf binnenin, naast de voet van de ring
+        kap_schil(kap_staal, kap_staal + 0.12);
+        difference() {
+            for (q = [[6, 31, 0, 9], [16, 32, 0, 6], [-4, 30, 0, 6], [-68, 31, 0, 10], [-82, 33, 0, 8], [-94, 31, 0, 7], [-55, 31, 0, 6], [-30, 40, 0, 2.5], [-12, 42, 0, 2]])
+                rotate(q[0]) translate([q[1], 0, 0]) rotate(q[0] * 5) cylinder(d = q[3], h = 20, $fn = 7);
+            cylinder(r = hoog_voet_d/2 + 0.6, h = 40, center = true);
+        }
     }
 }
 
@@ -565,7 +699,8 @@ module witte_huls(draai = 0) difference() {
 // Veerklem met schroefjes en kogel. Oren wijzen in de richting +x.
 kogel_r = kogel_d / 2;
 kogel_arm = 10;                                             // [?] dikte van de arm
-oor_af  = 2 * sqrt(pow(kogel_r, 2) - pow(kom_d / 2, 2));     // afstand tussen de oren
+oor_af  = kogel_d - 2 * kom_diep;                           // afstand tussen de oren; de kogel rust op de bodem van de kommetjes
+kom_r   = (pow(kom_d / 2, 2) + pow(kom_diep, 2)) / (2 * kom_diep);   // bolling van het kommetje
 oor_van = 23;                                               // [F] begin van de oren, vanaf de as
 kom_x   = oor_van + 12;
 oor_z   = (groef1_z + groef2_z) / 2;
@@ -582,11 +717,11 @@ module oor() {                                              // binnenkant op y =
             }
             // bol kommetje
             intersection() {
-                translate([kom_x, -oor_af/2, 0]) sphere(r = kogel_r + strip_dik);
+                translate([kom_x, kom_diep - kom_r, 0]) sphere(r = kom_r + strip_dik);
                 translate([kom_x, 0, 0]) rotate([-90, 0, 0]) cylinder(d = kom_d + 1, h = kom_diep + 5);
             }
         }
-        translate([kom_x, -oor_af/2, 0]) sphere(r = kogel_r + 0.02);
+        translate([kom_x, kom_diep - kom_r + 0.02, 0]) sphere(r = kom_r);
         translate([kom_x, -1, 0]) rotate([-90, 0, 0]) cylinder(d = 1.6, h = 20, $fn = 20);
     }
 }
@@ -626,6 +761,134 @@ module kogel() translate([kom_x, 0, oor_z]) difference() {
     }
     rotate([0, 90, 0]) translate([0, 0, -kogel_d]) cylinder(d = kogel_gat, h = 100, $fn = 60);   // hier loopt het snoer door
 }
+
+// Schaararm: uittrekbare arm aan de muur. Vorm van foto, maten opgemeten bij uitgetrokken arm.
+// De latten liggen in het vlak x-z; een lat is getekend langs de x-as, met de klinknagel in de oorsprong.
+arm_py  = arm_hoog/2 - arm_strip/2;                // hoogte van de schroeven boven het midden, bij het opmeten
+arm_l   = norm([arm_steek/2, arm_py]);             // van klinknagel tot schroef
+arm_h0  = atan2(arm_py, arm_steek/2);              // hoek van de latten bij het opmeten
+arm_hmin = 25;  arm_hmax = 70;                     // helemaal uit en helemaal in
+function arm_hoek(open) = arm_hmax - (arm_hmax - arm_hmin) * open / 100;
+// Bij onderdeel "beweging" komen de standen uit de tijd: elke beweging gaat heen, terug naar het midden, naar de andere kant en weer terug
+in_film = onderdeel == "beweging";
+function film_slag(k, een, twee) = let (u = min(1, max(0, $t * 6 - k))) (u < 0.5 ? een : twee) * pow(sin(360 * u), 2);
+st_open   = in_film ? 50 + film_slag(0, 48, -48) + film_slag(5, 30, -40) : arm_open;
+st_kantel = in_film ? film_slag(1, 38, -15) + film_slag(5, 25, -10) : arm_kantel;
+st_zwenk  = in_film ? film_slag(2, 55, -55) + film_slag(5, -35, 40) : arm_zwenk;
+st_lk     = in_film ? film_slag(3, 33, -33) + film_slag(5, 20, -20) : lamp_kantel;
+st_ld     = in_film ? film_slag(4, 85, -85) + film_slag(5, 40, -40) : lamp_draai;
+arm_h   = arm_hoek(st_open);
+arm_n   = [31.9, 14.3];                            // [F] van de kogel tot het scharnier van de voorarm
+arm_neus = [[-130.4, -53.4], [-122.7, -40], [-113.1, -28.3], [-103.2, -18.4], [-91.2, -10.6], [-75, -5.7], [-55, -1.4], [-42, 0]];   // [F] bocht van de voorarm
+arm_drd = [28.3, 8.5];                             // [F] van de laatste klinknagel tot het hart van de trommel
+function arm_dr(q, a) = [q[0]*cos(a) - q[1]*sin(a), q[0]*sin(a) + q[1]*cos(a)];
+module arm_kant(a) rotate([0, -a, 0]) children();                                // draait in het vlak x-z
+module arm_plat(van, tot) for (k = [0, 1]) mirror([0, k, 0]) translate([0, tot, 0]) rotate([90, 0, 0]) linear_extrude(tot - van) children();
+module arm_streep(w, d = arm_strip) for (i = [0 : len(w) - 2]) hull() for (k = [0, 1]) translate(w[i + k]) circle(d = d, $fn = 40);
+module arm_gat(w, d) for (q = w) translate([q[0], 0, q[1]]) rotate([90, 0, 0]) cylinder(d = d, h = 40, center = true, $fn = 40);
+module arm_rug(a, b, y) translate([a, -y, arm_strip/2 - 1.2]) cube([b - a, 2 * y, 1.2]);     // verbindt de twee kanten van een lat
+arm_yi = [6.2, 7.4];  arm_yo = [7.8, 9];           // binnenste en buitenste latten
+arm_rv = 32;                                       // zo ver blijft de rug van de scharnieren af
+module arm_lat(y, van = -1, tot = 1) difference() {
+    union() {
+        arm_plat(y[0], y[1]) arm_streep([[van * arm_l, 0], [tot * arm_l, 0]]);
+        for (k = [van, tot]) if (k != 0) arm_rug(k < 0 ? -arm_l + arm_rv - 4 : arm_rv, k < 0 ? -arm_rv : arm_l - arm_rv + 4, y[1]);
+    }
+    arm_gat([[0, 0]], 6.4);  arm_gat([for (k = [van, tot]) if (k != 0) [k * arm_l, 0]], 4.4);
+}
+module arm_lat_buiten() arm_lat(arm_yo);
+module arm_lat_binnen() arm_lat(arm_yi);
+module arm_lat_kort_voor() arm_lat(arm_yi, 0, 1);  // eerste halve lat, bij de voorarm
+module arm_lat_kort_muur() arm_lat(arm_yi, -1, 0); // laatste halve lat, bij de muur
+module arm_lat_muur() difference() {               // zit met een oog om de trommel
+    union() {
+        arm_plat(arm_yo[0], arm_yo[1]) arm_streep([[-arm_l, 0], [0, 0], arm_drd]);
+        arm_rug(-arm_l + arm_rv - 4, -arm_rv, arm_yo[1]);
+    }
+    arm_gat([[0, 0], arm_drd], 6.6);  arm_gat([[-arm_l, 0]], 4.4);
+}
+arm_neus_w = [for (i = [0 : len(arm_neus) - 2], t = [0 : 0.25 : 0.99])
+    bocht(arm_neus[max(i - 1, 0)], arm_neus[i], arm_neus[i + 1], arm_neus[min(i + 2, len(arm_neus) - 1)], t)];
+module arm_voor() difference() {
+    union() {
+        arm_plat(arm_yo[0], arm_yo[1]) arm_streep(concat(arm_neus_w, [[-42, 0], [0, 0], [arm_l, 0]]));
+        arm_plat(0, arm_yo[1]) intersection() {    // rug aan de bovenkant
+            difference() { arm_streep(concat(arm_neus_w, [[-42, 0], [-arm_rv, 0]])); translate([-0.4, -1.2]) arm_streep(concat(arm_neus_w, [[-42, 0], [0, 0]])); }
+            translate([-122, -45]) square([122 - arm_rv, 60]);
+        }
+        arm_rug(arm_rv, arm_l - arm_rv + 4, arm_yo[1]);
+    }
+    arm_gat([[0, 0]], 6.4);  arm_gat([[arm_l, 0], arm_neus[0]], 4.4);
+}
+module arm_klink() rotate([90, 0, 0]) difference() {                             // holle klinknagel
+    union() { cylinder(d = 6, h = arm_oog, center = true, $fn = 40);
+        for (k = [0, 1]) mirror([0, 0, k]) translate([0, 0, 9.05]) cylinder(d1 = 9.5, d2 = 8, h = arm_oog/2 - 9.05, $fn = 40); }
+    cylinder(d = 4, h = 40, center = true, $fn = 40);
+}
+module arm_bout() rotate([90, 0, 0]) difference() {                              // scharnierschroef met gleuf
+    union() { cylinder(d = 4, h = arm_schroef - 1, center = true, $fn = 30);
+        for (k = [0, 1]) mirror([0, 0, k]) translate([0, 0, 9.05]) cylinder(d = 9.5, h = arm_schroef/2 - 9.05, $fn = 40); }
+    translate([-6, -0.6, arm_schroef/2 - 0.5]) cube([12, 1.2, 2]);
+}
+arm_na = atan2(arm_n[1], arm_n[0]);  arm_nl = norm(arm_n);       // richting en lengte van de hals
+module arm_bol() difference() {                    // kogel; oorsprong in het hart
+    sphere(d = kogel_d);
+    rotate([0, -90, 0]) cylinder(d1 = kogel_gat, d2 = 10, h = kogel_r + 0.1, $fn = 60);          // kant van de houder
+    sphere(d = kogel_gat, $fn = 60);
+    arm_kant(arm_na) rotate([0, 90, 0]) cylinder(d = kogel_gat, h = 20, $fn = 60);
+}
+module arm_hals() {                                // hals met het scharnier van de voorarm
+    difference() {
+        union() {
+            arm_kant(arm_na) rotate([0, 90, 0]) cylinder(d = 9, h = arm_nl, $fn = 60);
+            translate([arm_n[0], 0, arm_n[1]]) rotate([90, 0, 0]) cylinder(d = 11, h = 14.8, center = true, $fn = 60);
+        }
+        sphere(d = kogel_d + 0.1);
+        arm_kant(arm_na) rotate([0, 90, 0]) cylinder(d = kogel_gat, h = arm_nl + 20, $fn = 60);
+    }
+    for (k = [0, 1]) mirror([0, k, 0]) translate([arm_n[0], 0, arm_n[1]]) rotate([90, 0, 0]) {
+        translate([0, 0, 6.5]) cylinder(d = 4, h = 3, $fn = 30);  translate([0, 0, 9.05]) cylinder(d = 7, h = 0.95, $fn = 40); }
+}
+module arm_snoer_hals() arm_kant(arm_na) draad3([[4.2, 0, 0], [arm_nl/2, 0, 0], [arm_nl - 1, 0, 0]], kabel_d);
+// Alles bij elkaar in de stand arm_h; het hart van de kogel is de oorsprong en z wijst omhoog
+function arm_r(k, h = arm_h) = arm_n - arm_dr(arm_neus[0], -h) + [k * 2 * arm_l * cos(h), 0];   // klinknagels
+function arm_hart(h) = arm_r(arm_ruiten, h) + arm_dr(arm_drd, -h);
+arm_d  = arm_hart(arm_h);                          // hart van de trommel
+arm_dm = arm_hart(arm_hoek(50));                   // plek van de trommel aan de muur: vast
+module arm_op(q) translate([q[0], 0, q[1]]) children();
+module arm_plek() translate([kom_x, 0, oor_z]) mirror([0, 0, 1]) children();
+// De kleur zit om elk los deel: dan hoeft OpenSCAD een deel maar een keer uit te rekenen, ook in de animatie
+kleur_arm = "#4a4a50";  kleur_snoer = "#3a3a40";
+module arm_latten() arm_schaart() {
+    arm_op(arm_r(0)) arm_kant(arm_h) deel(kleur_arm) arm_lat_kort_voor();
+    for (k = [1 : arm_ruiten - 1]) arm_op(arm_r(k)) { arm_kant(arm_h) deel(kleur_arm) arm_lat_binnen(); arm_kant(-arm_h) deel(kleur_arm) arm_lat_buiten(); }
+    arm_op(arm_r(arm_ruiten)) { arm_kant(arm_h) deel(kleur_arm) arm_lat_kort_muur(); arm_kant(-arm_h) deel(kleur_arm) arm_lat_muur(); }
+}
+module arm_voorarm() arm_schaart() arm_op(arm_r(0)) arm_kant(-arm_h) deel("#c4c4c8") arm_voor();
+module arm_klinknagels() arm_schaart() for (k = [0 : arm_ruiten]) arm_op(arm_r(k)) deel("#b09a62") arm_klink();
+module arm_bouten() arm_schaart() for (k = [0 : arm_ruiten - 1], h = [-1, 1]) arm_op(arm_r(k) + arm_l * [cos(arm_h), h * sin(arm_h)]) deel("#8d8f94") arm_bout();
+// De vier bewegingen, van de muur naar de lamp. Elke stap staat in de vorige
+module arm_muur()    arm_plek() arm_op(arm_dm) children();                       // vast aan de muur
+module arm_zwenkt()  arm_muur() rotate([0, 0, -st_zwenk]) children();            // links en rechts
+module arm_kantelt() arm_zwenkt() arm_kant(-st_kantel) children();               // omhoog en omlaag
+module arm_schaart() arm_kantelt() arm_op(-arm_d) children();                    // in en uit
+module arm_bol_draait() arm_schaart() arm_kant(arm_na) rotate([st_ld, 0, 0]) arm_kant(-arm_na) children();   // lamp om de hals
+module aan_arm() if (toon_arm || in_film)                                         // de hele lamp hangt aan de kogel
+    arm_bol_draait() arm_kant(-st_lk) mirror([0, 0, 1]) translate([-kom_x, 0, -oor_z]) children();
+    else children();
+module arm_bestaand(naam) mirror([0, 1, 0]) import(str("bestaand/arm-", naam, ".stl"));
+arm_sn = 8.2;                                      // het snoer in de latten blijft zo ver van de scharnieren af
+module arm_snoer_lat() draad3([[arm_sn, 0, 0], [arm_l/2, 0, 0], [arm_l - arm_sn, 0, 0]], kabel_d);
+module arm_snoer_voor() draad3([for (q = concat([for (i = [3 : 3 : len(arm_neus_w) - 1]) arm_neus_w[i]], [[-42, 0], [-25, 0], [-arm_sn, 0]])) [q[0], 0, q[1]]], kabel_d);
+module arm_snoeren() arm_schaart() {               // door de hals en de voorarm, dan zigzag door de latten
+    deel(kleur_snoer) arm_snoer_hals();
+    arm_op(arm_r(0)) arm_kant(-arm_h) deel(kleur_snoer) arm_snoer_voor();
+    for (k = [0 : arm_ruiten - 1]) {
+        arm_op(arm_r(k)) arm_kant(arm_h) deel(kleur_snoer) arm_snoer_lat();
+        arm_op(arm_r(k + 1)) arm_kant(180 - arm_h) deel(kleur_snoer) arm_snoer_lat();
+    }
+}
+module arm_snoer() arm_muur() deel(kleur_snoer) draad3([[0, 0, -45], [0, 0, -70], [0.5, 0, -100], [4, 0, -140], [14, 0, -200]], kabel_d);
 
 // Snoer: door de kogel en het kabelgat naar de fitting. Alleen ter illustratie; kabel_weg staat bij de plaatsing.
 function bocht(a, b, c, d, t) = 0.5 * (2*b + (c - a)*t + (2*a - 5*b + 4*c - d)*t*t + (3*b - a - 3*c + d)*t*t*t);
@@ -802,18 +1065,23 @@ module p_kap()  translate([0, 0, z_kraag]) lampenkap();
 
 // Elk onderdeel zijn eigen kleur, ook op het snijvlak
 // (render() zorgt dat de kleuren ook bij F5 kloppen)
-kleur_houder = houder_kleur == "wit" ? "#efe8d8" : "#5a2c18";
+kleur_houder = houder_kleur == "wit" ? "#e0d5b8" : "#5a2c18";
 kleur_kap    = "#232326";                          // zwart van buiten
 kleur_kap_in = "#e9dfc3";                          // creme van binnen
 kleur_messing = "#d9a520";                         // contacten
 kleur_trek   = "#3b3b40";                          // zwart kunststof
 kleur_blok   = "#45b3ab";                          // aansluitblokje; in het echt zwart, zo is het beter te zien
-module deel(kleur, snede) color(kleur) render(convexity = 10) difference() {
+module deel(kleur, snede = false) color(kleur) render(convexity = 10) difference() {
     children();
     if (snede) translate([-200, 0, -100]) cube([400, 200, 400]);
 }
 
 module alles(snede = false) {
+    aan_arm() if (in_film) lamp_buitenkant(); else lamp_delen(snede);
+    if (toon_klem && !(snede && labels == "houder")) rotate(toon_arm || in_film ? 0 : klem_hoek) arm_delen(snede);
+}
+
+module lamp_delen(snede) {
     deel(kleur_houder, snede) houder();
     if (!(snede && labels == "houder")) {          // trekontlasting, schroefje en snoer blijven heel in de doorsnede
         if (toon_print_klem) {
@@ -858,12 +1126,34 @@ module alles(snede = false) {
     deel("lemonchiffon", snede) p_lamp() { lamp_vulling(); lamp_bol(); }
     deel(kleur_kap, snede) translate([0, 0, z_kraag]) lampenkap(0);
     deel(kleur_kap_in, snede) translate([0, 0, z_kraag]) lampenkap(1);
-    if (toon_klem && !(snede && labels == "houder")) rotate(klem_hoek) {
+    deel("#cfc6ba", snede) translate([0, 0, z_kraag]) kap_slijtage();
+    if (toon_klem && !(snede && labels == "houder")) rotate(toon_arm || in_film ? 0 : klem_hoek) {
         deel("lightsteelblue", snede) veerklem();
         deel("silver", snede) klem_schroefjes();
-        deel("darkgoldenrod", snede) kogel();
     }
 }
+
+// Alleen wat je van buiten ziet; zo blijft de animatie snel
+module lamp_buitenkant() {
+    deel(kleur_houder) houder();
+    if (doorlopend) deel("orange") p_hoog(); else { deel("orange") p_ring(); deel("gold") p_mof(); }
+    if (met_schakelaar) { deel("#26262a") schakelaar_plek() schakelaar_moer(); deel(kleur_knop) schakelaar_plek() schakelaar_knop(); }
+    deel("#c3c7cc") p_lamp() lamp_voet();
+    deel("lemonchiffon") p_lamp() lamp_bol();
+    deel(kleur_kap) translate([0, 0, z_kraag]) lampenkap(0);
+    deel(kleur_kap_in) translate([0, 0, z_kraag]) lampenkap(1);
+    deel("#cfc6ba") translate([0, 0, z_kraag]) kap_slijtage();
+    if (toon_klem) { deel("lightsteelblue") veerklem(); deel("silver") klem_schroefjes(); }
+}
+
+module arm_delen(snede) if (toon_arm || in_film) {
+    arm_bol_draait() deel("#b9bcc2") arm_bol();
+    arm_schaart() deel("#b9bcc2") arm_hals();
+    arm_latten();  arm_voorarm();  arm_klinknagels();  arm_bouten();  arm_snoeren();  arm_snoer();
+    arm_muur() { deel("#45464c") arm_bestaand("muurplaat"); deel("#9a9ca1") arm_bestaand("muurschroeven"); }
+    arm_zwenkt() { deel("#45464c") arm_bestaand("trommel"); deel("#9a9ca1") arm_bestaand("draaipen"); }
+    arm_kantelt() { deel("#45464c") arm_bestaand("schijf"); deel("#6a5f4c") arm_bestaand("hendel"); }
+} else deel("darkgoldenrod", snede) kogel();
 
 // ---------------- labels in de doorsnede ----------------
 // Punten zijn [x, z] in de maten van het model; z loopt van de koepel naar de lamp.
@@ -1050,7 +1340,7 @@ if (raster && $preview) {
     if (onderdeel == "mof") raster_deel(-mof_d/2, -mof_d/2, mof_d/2, mof_d/2, mof_h);
 }
 
-if (onderdeel == "gemonteerd") rotate([180, 0, 0]) alles();
+if (onderdeel == "gemonteerd" || in_film) rotate([180, 0, 0]) alles();
 if (onderdeel == "doorsnede") { rotate([180, 0, 0]) alles(snede = true); alle_labels(); }
 // Animatie: FPS 10, Steps 100. Elk deel schuift op zijn beurt naar zijn plek.
 module stap(van, tot, weg) {
@@ -1167,3 +1457,7 @@ if (onderdeel == "trekontlasting") color("limegreen") {                // buiten
     translate([22, 0, klem_dik]) rotate([180, 0, 0]) klemhelft(true);
 }
 if (onderdeel == "proefset") proefset();
+if (onderdeel == "proeftop") translate([0, 0, 1]) rotate([180, 0, 0]) intersection() {   // zelfde stand als de houder
+    houder();
+    translate([-50, -50, -30]) cube([100, 100, 31]);
+}
