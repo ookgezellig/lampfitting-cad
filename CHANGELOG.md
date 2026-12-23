@@ -3,6 +3,15 @@
 Kort overzicht, nieuwste bovenaan. Het hele verhaal, met beelden en afwegingen, staat in de
 [versiegeschiedenis](models/lampfitting/VERSIEGESCHIEDENIS.md).
 
+## 24 december 2026: alle beelden naar versie 12
+
+- 3D-beelden, bouwtekeningen 1, 3, 4, 5, 8, 9 en 10 en twee filmpjes opnieuw gemaakt: gebroken witte houder met koepeltje en zwarte Q-Link-schakelaar.
+- Tekening 1 staat nu met het koepeltje boven, zoals de houder geprint wordt en hangt.
+- README: de Q-Link is overal de gekozen schakelaar, met de nagemeten maten.
+- Duidelijk onderscheid tussen vóór 23 december (vooral OpenSCAD, versie 1 tot en met 11) en daarna (met Claude Code, versie 12). Oude vergelijkingsplaten staan bij de versiegeschiedenis.
+- CLAUDE.md: de twee perioden, waar oude en nieuwe beelden staan, en de afspraak om beelden mee te vernieuwen.
+- De printbestanden zijn niet veranderd.
+
 ## 23 december 2026: versie 12, de lamp aan zijn arm
 
 **Geprint en nagemeten**

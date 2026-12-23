@@ -7,6 +7,10 @@ waarom, wat er misging en wat we ervan leerden. Terug naar het [projectarchief](
 
 De [tijdlijn in beeld](#tijdlijn-in-beeld) laat alle stadia zien, en [per onderdeel](#per-onderdeel) zie je hoe de houder, ring en de rest veranderden.
 
+**Twee perioden.** Vóór 23 december 2026 is er vooral met OpenSCAD gewerkt: versie 1 tot en met 11, met de proefprint van 16 december.
+Vanaf 23 december ging het verder met Claude Code: [versie 12](#vanaf-23-december-2026-met-claude-code), het nieuwe prototype.
+De beelden bij versie 1 tot en met 11 zijn van toen en laten dus oude ontwerpen zien.
+
 *In versie 1 tot en met 5 ligt de houder op zijn kop: de bolle kant zit daar onder. Vanaf versie 6 staat de lamp zoals hij hangt.*
 
 **Inhoud**
@@ -21,6 +25,7 @@ De [tijdlijn in beeld](#tijdlijn-in-beeld) laat alle stadia zien, en [per onderd
 [Fase 6](#fase-6-klaarmaken-voor-het-printen) ·
 [Fase 7](#fase-7-een-schakelaar-erbij) ·
 [Fase 8](#fase-8-veiliger-en-steviger) ·
+[**Vanaf 23 december**](#vanaf-23-december-2026-met-claude-code) ·
 [Weg van het snoer](#de-weg-van-het-snoer-drie-keer-veranderd) ·
 [Bewust weggelaten](#bewust-weggelaten) ·
 [Fouten](#fouten-en-hoe-ze-aan-het-licht-kwamen) ·
@@ -290,7 +295,7 @@ lieten zien dat het anders werkt: de huls heeft kunststof draad, en een veerlipj
 
 | 9a: metalen schroefhuls, klopte niet | 9: lipje en strip van het aansluitblokje |
 |---|---|
-| ![9a](geschiedenis/v9a.png) | ![9](afbeeldingen/3d-fitting-van-binnen.png) |
+| ![9a](geschiedenis/v9a.png) | ![9](geschiedenis/v9-fitting-van-binnen.png) |
 
 De actuele bouwtekeningen staan in het [projectarchief](README.md#bouwtekeningen).
 
@@ -328,7 +333,7 @@ De actuele bouwtekeningen staan in het [projectarchief](README.md#bouwtekeningen
 
 | Drukknop | Draden in de houder |
 |---|---|
-| ![Drukknop](afbeeldingen/3d-drukknop.png) | ![Doorsnede](afbeeldingen/3d-drukknop-doorsnede.png) |
+| ![Drukknop](geschiedenis/v11-drukschakelaar.png) | ![Doorsnede](geschiedenis/v11-drukschakelaar-doorsnede.png) |
 
 **Zo ging het, stap voor stap**
 
@@ -344,7 +349,7 @@ De actuele bouwtekeningen staan in het [projectarchief](README.md#bouwtekeningen
 
 **De ring**
 
-![Ring tegen de kap](tekeningen/10-ring-tegen-de-kap.png)
+![Ring tegen de kap](geschiedenis/v11-tekening-ring-tegen-de-kap.png)
 
 - **Aanleiding:** een ring op Thingiverse met een brede, vlakke flens. De vraag was of zo'n vlakke rand wel aansluit op de ronde kap.
 - **Veranderd:** onze hoge ring kreeg een bredere voet van Ø 58, waarvan de bovenkant de binnenkant van de kap volgt. Eerst was dat een smal, recht schuin randje.
@@ -364,17 +369,25 @@ De actuele bouwtekeningen staan in het [projectarchief](README.md#bouwtekeningen
 - **Gekozen:** de zwarte drukschakelaar interBär van Conrad, bovenop. 250 V, 2 A, en genoeg ruimte voor de draden.
 - **Meevaller:** hij heeft schroefklemmen, dus de losse lasverbinding van versie 10 vervalt. De bovenkant kon weer 2 mm lager.
 
-![Schakelaars in de zijkant](afbeeldingen/schakelaars-zijkant.png)
+![Schakelaars bovenop](geschiedenis/v11-schakelaars-boven.png)
+
+![Schakelaars in de zijkant](geschiedenis/v11-schakelaars-zijkant.png)
+
+![Hele lamp met alle schakelaars](geschiedenis/v11-schakelaars-hele-lamp.png)
 
 **De kleur**
 
 - Naast bakelietbruin is er nu een gebroken witte houder om te bekijken. Wit met de zwarte Conrad-knop is tot nu toe favoriet.
 
-![Kleuren](afbeeldingen/houder-kleuren.png)
+![Kleuren](geschiedenis/v11-houder-kleuren.png)
 
-Meer in het [projectarchief](README.md#een-schakelaar-bovenop-concept).
+Later is de schakelaar van Conrad vervangen door de Q-Link, zie versie 12.
+
+Meer in het [projectarchief](README.md#een-schakelaar-bovenop).
 
 ---
+
+## Vanaf 23 december 2026: met Claude Code
 
 ### Versie 12: dikkere houder met koepeltje
 
@@ -386,6 +399,11 @@ Meer in het [projectarchief](README.md#een-schakelaar-bovenop-concept).
 - **Alleen bij de Q-Link:** de blokjes van de andere schakelaars zijn te groot voor het koepeltje. Daar is de bovenkant glad afgerond.
 - **Fout onderweg:** tussen koepeltje en houder zat in het model eerst een spleet van minder dan 0,5 mm. Zichtbaar in de doorsnede, en hersteld voor het printen.
 - **Gebleven:** het schroefdraad en de hoge ring; die passen.
+
+![Samenstelling van versie 12](tekeningen/4-samenstelling.png)
+
+**Beelden bijgewerkt op 24 december:** in het projectarchief stonden nog platen en tekeningen met de bruine houder, de vlakke bovenkant en de
+schakelaar van Conrad. Die zijn opnieuw gemaakt uit het model van versie 12. De oude vergelijkingen staan hierboven, bij versie 11.
 
 Alleen voor het beeld, de printdelen veranderen niet: de kap heeft een schuine, omgevouwen onderrand met een deuk en kale plekken in de verf, de kogel is 17 mm (gemeten) en de lamp kan aan de schaararm getekend worden (`toon_arm`).
 De langste kant van de kap zit van de arm af.

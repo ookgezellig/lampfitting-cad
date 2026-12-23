@@ -10,6 +10,9 @@ Alles wordt getekend in OpenSCAD. De gebruiker is beginner in OpenSCAD, meet met
 - Schrijf in het **Nederlands**, in gewone taal. Alle maten zijn in **millimeters**.
 - Leg uit wat een wijziging in het echt betekent, niet alleen in code.
 
+**Twee perioden.** Vóór 23 december 2026 is er vooral met OpenSCAD gewerkt (versie 1 tot en met 11). Vanaf 23 december gaat het verder met
+Claude Code: versie 12 is het nieuwe prototype, met een gebroken witte houder, een afgeplat koepeltje en de zwarte Q-Link-schakelaar.
+
 ## Belangrijkste bestanden
 
 | Bestand | Wat |
@@ -20,6 +23,8 @@ Alles wordt getekend in OpenSCAD. De gebruiker is beginner in OpenSCAD, meet met
 | `models/lampfitting/VERSIEGESCHIEDENIS.md` | Uitgebreid verhaal per versie |
 | `CHANGELOG.md` | Korte lijst van wijzigingen |
 | `models/lampfitting/NABEWERKING.md` | Prints glad maken en afwerken |
+| `models/lampfitting/afbeeldingen/` en `tekeningen/` | Beelden en bouwtekeningen van de **huidige** versie |
+| `models/lampfitting/geschiedenis/` | Beelden van oudere versies, met het versienummer in de naam |
 | `models/lampfitting/output/` | Printbestanden (STL) |
 | `models/lampfitting/bestaand/` | Losse delen van de muurbeugel, alleen voor het beeld |
 | `models/lampfitting/oud/` | Eerdere versies. Niet aanpassen |
@@ -29,6 +34,7 @@ Alles wordt getekend in OpenSCAD. De gebruiker is beginner in OpenSCAD, meet met
 
 - **De hoge ring is definitief.** Hij is geprint, nagemeten en past. Verander `lamp-hogering.stl` niet.
 - **Het schroefdraad van de houder past.** Laat het zo.
+- De schakelaar is de gekochte Q-Link 54.210.54. De interBär van Conrad was een eerdere keuze.
 - De houder (versie 12) wacht op een tweede proefprint in PLA, met het **schroefdraad onder**.
 - Eindkleur: oud gebroken wit (`#e0d5b8`). Eindmateriaal: hittebestendig en vlamvertragend (UL94 V-0). PLA is alleen voor proefprints.
 - De kap, de veerklem, de fitting en de schaararm bestaan al. Die staan alleen in het model voor het beeld en worden **niet geprint**.
@@ -54,7 +60,8 @@ Versie 2026.11-RC1. De map `libraries` moet in `OPENSCADPATH` staan. Voorbeelden
 1. Exporteer de houder en de hoge ring en vergelijk ze met de bestanden in `output/`. Bij een wijziging die alleen het beeld raakt, moeten ze gelijk blijven.
 2. Verandert er wel een printdeel, maak dan alle STL's in `output/` opnieuw.
 3. Bekijk een doorsnede: dunne wanden en spleten zie je van buiten niet.
-4. Werk de README, de versiegeschiedenis en `CHANGELOG.md` bij.
+4. Ziet het ontwerp er anders uit, maak dan **alle** beelden, tekeningen en de filmpjes `opbouw` en `rondom` opnieuw. Zet een oud beeld dat bij het verhaal hoort in `geschiedenis/`.
+5. Werk de README, de versiegeschiedenis en `CHANGELOG.md` bij.
 
 ## Veiligheid
 

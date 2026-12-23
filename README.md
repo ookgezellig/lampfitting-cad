@@ -1,7 +1,7 @@
 # lampfitting-cad
 
 Een oude lamp met een afgebroken bakelieten houder weer bruikbaar maken met een moderne E27-fitting.
-3D-ontwerp in [OpenSCAD](https://openscad.org/) (versie 2026.11-RC1), met alle maten, bouwtekeningen, foto's en stappen.
+3D-ontwerp in [OpenSCAD](https://openscad.org/) (versie 2026.11-RC1), sinds 23 december 2026 uitgewerkt met Claude Code. Nu bij **versie 12**. Met alle maten, bouwtekeningen, foto's en stappen.
 
 ![De lamp in 3D](models/lampfitting/afbeeldingen/3d-doorsnede.png)
 

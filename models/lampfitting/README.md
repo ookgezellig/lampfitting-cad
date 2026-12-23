@@ -1,7 +1,7 @@
 # Lampfitting: projectarchief
 
 Nieuwe houder voor een oude lamp met metalen kap, zodat er een moderne E27-fitting in past.
-Ontworpen in OpenSCAD, begonnen op 13 december 2026.
+Begonnen op 13 december 2026 in OpenSCAD, sinds 23 december verder uitgewerkt met Claude Code. Alle beelden en tekeningen hieronder tonen **versie 12**, tenzij er iets anders bij staat.
 
 ![De hele lamp in 3D](afbeeldingen/3d-hele-lamp.png)
 
@@ -9,7 +9,7 @@ Ontworpen in OpenSCAD, begonnen op 13 december 2026.
 > Eerst leek een eenvoudiger oplossing te werken: er zat nog een klein randje oud schroefdraad op de houder, en daar
 > paste de oude sluitring op. Terug op zijn plek bleek de kap toch te los te zitten. Printen is dus alsnog nodig.
 >
-> Het ontwerp klopt in het 3D-model, maar is **nog niet in het echt getest**.
+> Versie 12 klopt in het 3D-model, maar is **nog niet geprint en niet in het echt getest**.
 >
 > **Verder waar je gebleven was?** Begin bij de [actielijst](#actielijst) en lees daarna [Veilig aansluiten](#veilig-aansluiten-230-v).
 
@@ -25,7 +25,7 @@ Ontworpen in OpenSCAD, begonnen op 13 december 2026.
 [Prints afwerken](NABEWERKING.md) ·
 [Nog te controleren](#nog-te-controleren) ·
 [Verbeteringen](#verbeteringen-voor-het-printen) ·
-[Schakelaar](#een-schakelaar-bovenop-concept) ·
+[Schakelaar](#een-schakelaar-bovenop) ·
 [Film](#film-en-animaties) ·
 [Versiegeschiedenis](#versiegeschiedenis-in-het-kort) ·
 [Geleerd](#wat-we-geleerd-hebben) ·
@@ -39,7 +39,7 @@ Ontworpen in OpenSCAD, begonnen op 13 december 2026.
 
 In deze volgorde, want elke stap heeft de vorige nodig. Afgevinkt is al gedaan.
 
-- [x] Ontwerp klaar in het 3D-model, met gekromde ring en drukschakelaar (versie 11)
+- [x] Ontwerp klaar in het 3D-model, met gekromde ring en drukschakelaar (versie 11, 16 december)
 - [x] Houder dikker, kraag breder en bovenop weer een randje met koepeltje (versie 12, 23 december)
 - [ ] **Tweede prototype van de houder printen in PLA:** [lamp-houder-qlink-boven.stl](output/met-schakelaar/lamp-houder-qlink-boven.stl), met het **schroefdraad onder**. Zie [Tweede prototype](#tweede-prototype-versie-12)
 - [x] Eerste proefprint van de houder en de hoge ring op een Prusa Core One (16 december), zie [Eerste print](#eerste-print-16-december-2026)
@@ -110,7 +110,7 @@ metaal zitten.
 | Snoer bij het draadgat | De geprinte trekontlasting klemt op de **buitenmantel**, niet op losse aders |
 | Fitting | Een gekochte fitting met CE-markering. Die isoleert de stroom; de geprinte delen doen dat **niet** |
 | Gekochte trekontlaster | Schroefje op de buitenmantel, of met een schakelaar op de isolatiekous. Nooit op een losse ader |
-| Schakelaar | De **kunststof drukschakelaar** van Conrad, 250 V en 2 A: aan de buitenkant zit geen metaal. Controleer het keurmerk. In de **bruine** draad, niet in de blauwe |
+| Schakelaar | De gekochte **kunststof drukschakelaar** van Q-Link: aan de buitenkant zit geen metaal. Controleer of er 250 V en een keurmerk op staat. In de **bruine** draad, niet in de blauwe |
 | Schroefklemmen van de drukknop | Adereindhulsje om elke draad, goed vast, geen losse koperdraadjes. Houd ze vrij van de wand van de houder |
 
 **Welke draad waar**
@@ -131,7 +131,7 @@ zet er "12 V" op: een gewone lamp brandt er niet op, en een 12 V-lamp mag niet i
 
 Ja, vooral tegen een **schok**. Dat is iets anders dan kortsluiting:
 
-| | Metalen tuimelschakelaar (versie 10) | Kunststof drukknop (versie 11) |
+| | Metalen tuimelschakelaar (versie 10) | Kunststof drukknop (versie 11 en 12) |
 |---|---|---|
 | **Schok**: je raakt iets aan waar spanning op staat | Hendel en moer van metaal, zonder aarde die een fout opvangt | Knop, moer en hals van kunststof: **duidelijk beter** |
 | **Kortsluiting**: bruin en blauw raken elkaar | Extra lasverbinding in de houder | Geen lasverbinding meer, dus een zwakke plek minder: **iets beter** |
@@ -220,8 +220,8 @@ Kijk in de gekochte fitting zelf welke klem naar het middelste contact gaat: daa
 
 | Onderdeel | Herkomst | Bestand |
 |---|---|---|
-| Houder | printen | [lamp-houder.stl](output/lamp-houder.stl), of [met gat voor de schakelaar](output/met-schakelaar/lamp-houder-conrad-boven.stl) |
-| Zwarte drukschakelaar interBär 3030-211.02 (mag ook weg) | kopen | [conrad.nl](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html), zie [Een schakelaar bovenop](#een-schakelaar-bovenop-concept) |
+| Houder | printen | [lamp-houder.stl](output/lamp-houder.stl), of [met gat voor de schakelaar](output/met-schakelaar/lamp-houder-qlink-boven.stl) |
+| Zwarte drukschakelaar Q-Link 54.210.54 (mag ook weg) | gekocht | zie [Een schakelaar bovenop](#een-schakelaar-bovenop) |
 | Hoge ring | printen | [lamp-hogering.stl](output/lamp-hogering.stl) |
 | Trekontlasting, 2 helften | printen | [lamp-trekontlasting.stl](output/lamp-trekontlasting.stl) |
 | 2 boutjes M3 × 14 met moer (kop max. Ø 6 × 3 mm) | kopen | – |
@@ -419,7 +419,7 @@ Voor de witte fitting met gladde rand is de boring Ø 35,2 gebleven, want die fi
 De doorsneden komen rechtstreeks uit het 3D-model. Elke tekening is er ook als SVG, om scherp te vergroten of af te drukken.
 
 ### 1. Houder
-Zonder schakelaar. De vlakke bovenkant met gat staat in [tekening 9](#een-schakelaar-bovenop-concept).
+Met koepeltje en plek voor de Q-Link-schakelaar. De schakelaar erin staat in [tekening 9](#een-schakelaar-bovenop).
 [SVG](tekeningen/1-houder.svg)
 
 ![Tekening houder](tekeningen/1-houder.png)
@@ -616,13 +616,13 @@ en de bocht wordt dan ruimer (straal ± 9 in plaats van ± 6). Zet daarvoor `too
 
 ---
 
-## Een schakelaar bovenop (concept)
+## Een schakelaar bovenop
 
-> **Nog een concept.** De gekozen schakelaar past in het model, maar is nog niet gekocht of nagemeten. Printbestanden voor de houder:
-> [zonder schakelaar](output/lamp-houder.stl) en [met gat voor de gekozen schakelaar](output/met-schakelaar/lamp-houder-conrad-boven.stl).
+**Gekozen en gekocht: een zwarte drukschakelaar van Q-Link (54.210.54), van kunststof.** Hij zit in het koepeltje boven op de houder.
+Printbestand: [lamp-houder-qlink-boven.stl](output/met-schakelaar/lamp-houder-qlink-boven.stl). Print eerst het
+[proefstukje](output/met-schakelaar/proefstukje-schakelaar-qlink.stl) om te kijken of hij past. Een houder [zonder schakelaar](output/lamp-houder.stl) kan ook.
 
-**Gekozen: de zwarte drukschakelaar [interBär 3030-211.02 van Conrad](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html), bovenop.**
-Hij steekt het minst uit, past bij de oude lamp, is van kunststof en er is boven in de houder genoeg ruimte voor de draden.
+> De nis is op de gekochte schakelaar getekend, maar nog niet geprint en dus nog niet in het echt gepast.
 
 | Van buiten | Doorsnede met de draden |
 |---|---|
@@ -630,18 +630,20 @@ Hij steekt het minst uit, past bij de oude lamp, is van kunststof en er is boven
 
 ![Tekening schakelaar](tekeningen/9-schakelaar.png)
 
-**Zo zit hij vast.** Het blokje gaat van binnenuit tegen de bovenkant en ligt in een nis, zodat het niet meedraait. De hals steekt
-door het gat. Van buiten draai je de zwarte moer erop, en die klemt de houder ertussen.
+[Tekening 9 als SVG](tekeningen/9-schakelaar.svg)
+
+**Zo zit hij vast.** Het blokje gaat van binnenuit tegen de bovenkant en ligt met zijn bovenste 2,5 mm in een nis, zodat het niet meedraait.
+De hals steekt door het gat. Van buiten draai je de zwarte kartelmoer erop, en die klemt de houder ertussen.
 
 | Maat | In het model | Bron |
 |---|---|---|
-| Blokje | 25 × 14 × 7,7 | maattekening Conrad, hoogte eruit afgeleid |
-| Kraag tussen blokje en schroefdraad | Ø 13 × 1,5 | maattekening Conrad |
-| Schroefdraad | M10×1, 7,5 lang | maattekening Conrad |
-| Hoogte met knop | 25,6 | maattekening Conrad |
-| Gat in de houder | 10,3 | schroefdraad plus speling |
-| Bovenkant van de houder | 3 dik, en net zo hoog als de oude houder | ontwerp |
-| Kegelvormige moer | onder Ø 15, 6,5 hoog | geschat van de foto |
+| Blokje | 21 × 12,5 × 8,4 | nagemeten met de schuifmaat |
+| Nis voor het blokje | 23 × 13,4, en 2,5 diep | bewust ruimer |
+| Ring onder het schroefdraad | Ø 11, 1,9 hoog | Ø nagemeten; hoogte geschat, **nog nameten** (hoogstens 2,6) |
+| Ruimte voor die ring | Ø 12 × 2,6 | bewust ruimer |
+| Gat in de houder | Ø 10,3 | schroefdraad M10 plus speling |
+| Bovenkant van de houder bij het gat | 3 dik | ontwerp |
+| Kartelmoer en knop | onder Ø 14,9, 10 hoog; knop Ø 5,2 | geschat van de foto |
 
 **Hoe de draden lopen**
 1. Het snoer zit vast in de geprinte trekontlasting. Daarachter houdt de buitenmantel op.
@@ -654,17 +656,13 @@ door het gat. Van buiten draai je de zwarte moer erop, en die klemt de houder er
 
 ### De andere mogelijkheden
 
-Drie schakelaars zijn vergeleken, op twee plekken.
-
-![Schakelaars bovenop](afbeeldingen/schakelaars-boven.png)
-
-![Schakelaars in de zijkant](afbeeldingen/schakelaars-zijkant.png)
-
-![Hele lamp met alle schakelaars](afbeeldingen/schakelaars-hele-lamp.png)
+Vóór 23 december zijn drie andere schakelaars vergeleken, op twee plekken. Die platen tonen nog de oude houder (versie 11) en staan daarom in de
+[versiegeschiedenis](VERSIEGESCHIEDENIS.md#versie-11-gekromde-ring-en-drukschakelaar).
 
 | Schakelaar | Bovenop | In de zijkant, tegenover het snoer |
 |---|---|---|
-| [Conrad interBär 3030-211.02](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html) | **gekozen** | past, maar de draden zitten erg krap |
+| **Q-Link 54.210.54** | **gekozen en gekocht**; past in het koepeltje | niet bekeken |
+| [Conrad interBär 3030-211.02](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html) | eerdere keuze; het blokje is te groot voor het koepeltje | past, maar de draden zitten erg krap |
 | [Lamplord 3-0250](https://www.lamplord.nl/en/black-and-white-plastic-built-in-switch-for.html) | past; het witte knopje steekt ver uit | past, maar de draden zitten erg krap |
 | [Conrad 1587680](https://www.conrad.nl/nl/p/tru-components-1587680-tc-r13-36a1-11-tuimelschakelaar-250-v-ac-3-a-1x-uit-aan-continu-1-stuk-s-1587680.html), metaal | past, maar je raakt metaal aan terwijl de lamp geen aarde heeft | mooi, maar te diep: er is geen ruimte voor de draden |
 
@@ -673,12 +671,12 @@ Drie schakelaars zijn vergeleken, op twee plekken.
 De houder kan bakelietbruin of gebroken wit worden. De vorm en het printbestand blijven gelijk; je kiest de kleur bij het printen.
 **Gekozen op 23 december 2026: oud gebroken wit**, zoals de binnenkant van de kap, met de zwarte Q-Link-schakelaar. Het witte knopje van Lamplord steekt te hoog uit.
 
-![Kleuren van de houder](afbeeldingen/houder-kleuren.png)
+De vergelijking van de kleuren, nog met de oude houder, staat in de [versiegeschiedenis](VERSIEGESCHIEDENIS.md#versie-11-gekromde-ring-en-drukschakelaar).
 
 Vraag bij een witte houder of het materiaal niet vergeelt door licht en warmte.
 
 Zelf bekijken: kies in de Customizer bij `schakelaar` welke je wilt zien, bij `schakelaar_waar` de plek, en bij `houder_kleur` de kleur.
-Met *Geen* is de houder precies gelijk aan versie 9.
+Met *Geen* krijgt de houder een dichte, bolle bovenkant.
 
 ---
 
@@ -688,18 +686,16 @@ Met *Geen* is de houder precies gelijk aan versie 9.
 
 ![De lamp beweegt](film/lamp-beweegt.gif)
 
-**Hoe het ontwerp ontstond** (tot en met versie 11)
+**Hoe het ontwerp ontstond** (13 tot en met 16 december, versie 1 tot en met 11)
 
 [![Bekijk de film](film/evolutie.gif)](film/ontwerp-van-de-lamp.mp4)
 
 **[Bekijk de film](film/ontwerp-van-de-lamp.mp4)** (mp4, met ondertiteling, zonder geluid): het hele ontwerp in stappen, met datum, tijd en de
 belangrijkste afwegingen.
 
-| De lamp opgebouwd | De weg van het snoer | Rondom |
+| De lamp opgebouwd (versie 12) | De weg van het snoer (versie 6 tot en met 9) | Rondom (versie 12) |
 |---|---|---|
 | ![Opbouw](film/opbouw.gif) | ![Weg van het snoer](film/weg-van-het-snoer.gif) | ![Rondom](film/rondom.gif) |
-
-De opbouw is in bakelietbruin, het ronddraaiende beeld in gebroken wit.
 
 De opbouw kun je ook zelf afspelen: kies in OpenSCAD `onderdeel` = *Opbouw stap voor stap*, zet *View > Animate* aan en vul bij
 FPS 10 en bij Steps 100 in.
@@ -708,7 +704,14 @@ FPS 10 en bij Steps 100 in.
 
 ## Versiegeschiedenis in het kort
 
-Het ontwerp is in twaalf versies ontstaan. Het volledige verhaal, met beelden en tekeningen per versie, de afwegingen en de
+Het ontwerp is in twaalf versies ontstaan, in twee perioden:
+
+| Periode | Hoe er gewerkt is | Versies |
+|---|---|---|
+| **Vóór 23 december 2026** | Vooral met OpenSCAD: maten zoeken, vormen vergelijken en een eerste proefprint | 1 tot en met 11: de oudere ontwerpen, eerst grijs en later bruin getekend |
+| **Vanaf 23 december 2026** | Met Claude Code: nameten van de proefprint, houder aanpassen, arm en kap erbij | 12: gebroken witte houder met koepeltje en Q-Link-schakelaar |
+
+Het volledige verhaal, met beelden en tekeningen per versie, de afwegingen en de
 fouten, staat in de **[versiegeschiedenis](VERSIEGESCHIEDENIS.md)**.
 
 ![Ontwikkeling van het ontwerp](geschiedenis/ontwikkeling.png)
@@ -807,8 +810,8 @@ Schermafbeeldingen van een aantal van deze sites staan in de map [bronnen](bronn
 | [amazon.nl: hoge schroefring E27 zwart](https://www.amazon.nl/Hoge-schroefring-E27-kunststof-zwart/dp/B093HCF5DD) | Inspiratie voor de hoge ring (kon Claude niet openen) |
 | [thingiverse.com: Lamp Shade Ring E27 40mm](https://www.thingiverse.com/thing:3140522), door ProtoX3D, CC BY | Lage ring met brede flens; idee voor de voet van onze ring |
 | [cults3d.com: Schraubring E27](https://cults3d.com/en/3d-model/home/schraubring-e27) | Ring met gripgroeven, als idee bewaard (pagina kon Claude niet openen) |
-| [conrad.nl: interBär 3030-211.02](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html) | **De gekozen schakelaar in dit ontwerp** |
-| [lamplord.nl: kunststof drukknop 3-0250](https://www.lamplord.nl/en/black-and-white-plastic-built-in-switch-for.html) | Tweede keus, met wit knopje |
+| [conrad.nl: interBär 3030-211.02](https://www.conrad.nl/nl/p/interbar-3030-211-02-drukschakelaar-250-v-ac-2-a-1x-uit-aan-continu-l-x-b-25-mm-x-14-mm-1-stuk-s-2357601.html) | Eerdere keuze (versie 11); vervangen door de Q-Link |
+| [lamplord.nl: kunststof drukknop 3-0250](https://www.lamplord.nl/en/black-and-white-plastic-built-in-switch-for.html) | Bekeken voor versie 11, met wit knopje |
 | [elektramat.nl: Bailey lamphouder E27 141122](https://www.elektramat.nl/bailey-lamphouder-e27-buitendraad-met-schroefring-141122/) | **De gekozen fitting in dit ontwerp**, met doorlopend draad |
 | [lamplord.nl: trekontlaster zwart M10×1](https://www.lamplord.nl/nl/trekontlaster-zwart.html) en [uitleg met foto's bij de witte](https://www.lamplord.nl/nl/trekontlaster-wit.html) | Gekochte trekontlaster in de fitting |
 | [ledkia.com: gids E27-fitting](https://www.ledkia.com/blog/nl/e27-fitting-complete-gids-functies-en-gebruik/) | Maten van de lampvoet E27 |
@@ -848,7 +851,7 @@ models/lampfitting/
 ├── film/                   film en gifjes van het ontwerp
 ├── geschiedenis/           beelden en tekeningen per versie
 ├── output/                 printbestanden (STL)
-│   ├── met-schakelaar/     houder met gat voor de schakelaar (concept)
+│   ├── met-schakelaar/     houder met gat voor de schakelaar
 │   ├── fitting-met-rand/   variant voor een fitting met gladde rand
 │   └── oud/                eerdere versies, niet meer printen
 ├── oud/                    eerdere ontwerpen
