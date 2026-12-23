@@ -394,6 +394,10 @@ De langste kant van de kap zit van de arm af.
 hij vier bewegingen: in en uit, omhoog en omlaag, links en rechts, en de lamp om de kogel. In de uiterste standen is gekeken of er iets botst;
 daardoor gaat de schaar in het model niet helemaal dicht.
 
+**Naar de echte foto's:** eerst was de arm 18 mm breed getekend. Van bovenaf was 7 mm gemeten, en even lagen de latten daarom naast elkaar. Op de
+[foto's](../../fotos-lampfitting/1000074890.jpg) bleek dat niet te kloppen: de latten schuiven in elkaar. Uit twee foto's is de breedte teruggerekend: ongeveer 14 mm. Ook nieuw:
+zwarte latten, open goten waar het snoer uit buigt, een kraagje achter de kogel en een groef in de kogel.
+
 ![De lamp beweegt](film/lamp-beweegt.gif)
 
 ## De weg van het snoer, drie keer veranderd

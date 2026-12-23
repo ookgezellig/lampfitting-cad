@@ -18,11 +18,12 @@ Kort overzicht, nieuwste bovenaan. Het hele verhaal, met beelden en afwegingen, 
 **Alleen in het 3D-beeld veranderd**
 - Lampenkap: schuine onderrand met de langste kant van de arm af, omgevouwen rand met een deuk en kale plekken.
 - Kogel van 17 mm, opgemeten.
-- De schaararm aan de muur, naar opgemeten maten, met het snoer erdoorheen.
+- De schaararm aan de muur, naar opgemeten maten en vijf foto's: zwarte latten die in elkaar schuiven, ± 14 mm breed, met het snoer erdoorheen.
 - De arm kan bewegen: in en uit, omhoog en omlaag, links en rechts, en de lamp om de kogel.
 - Animatie van de bewegende lamp.
 
 **Documenten**
+- Vijf foto's van de echte schaararm in `fotos-lampfitting`.
 - Nieuw: [NABEWERKING.md](models/lampfitting/NABEWERKING.md), dit logboek en [CLAUDE.md](CLAUDE.md).
 - Het voorbeeldblok `models/voorbeeld.scad` is weg.
 

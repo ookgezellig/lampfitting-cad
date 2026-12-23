@@ -113,6 +113,7 @@ arm_hoog   = 140;    // [S] hoogte van een ruit, arm uitgetrokken
 arm_steek  = 115;    // [S] afstand tussen twee scharnierpunten aan de bovenkant
 arm_schroef = 20;    // [S] scharnierpunt, van schroefeind tot schroefeind
 arm_oog    = 21;     // [S] holle klinknagel waar het snoer langs loopt, van eind tot eind
+arm_breed  = 14;     // [F] hele arm van buiten tot buiten, zonder schroefkoppen; teruggerekend uit twee foto's
 arm_ruiten = 4;      // [F] aantal ruiten
 arm_strip  = 14;     // [F] breedte van de latten
 
@@ -786,23 +787,31 @@ module arm_kant(a) rotate([0, -a, 0]) children();                               
 module arm_plat(van, tot) for (k = [0, 1]) mirror([0, k, 0]) translate([0, tot, 0]) rotate([90, 0, 0]) linear_extrude(tot - van) children();
 module arm_streep(w, d = arm_strip) for (i = [0 : len(w) - 2]) hull() for (k = [0, 1]) translate(w[i + k]) circle(d = d, $fn = 40);
 module arm_gat(w, d) for (q = w) translate([q[0], 0, q[1]]) rotate([90, 0, 0]) cylinder(d = d, h = 40, center = true, $fn = 40);
-module arm_rug(a, b, y) translate([a, -y, arm_strip/2 - 1.2]) cube([b - a, 2 * y, 1.2]);     // verbindt de twee kanten van een lat
-arm_yi = [6.2, 7.4];  arm_yo = [7.8, 9];           // binnenste en buitenste latten
+module arm_rug(a, b, y, onder = false) translate([a, -y, onder ? -arm_strip/2 : arm_strip/2 - 1.2]) cube([b - a, 2 * y, 1.2]);     // verbindt de twee platen van een lat
+// Een lat is een gootje van twee platen. De ene lat zit in de andere: de buitenste om de binnenste, met het snoer ertussen
+arm_yo  = [arm_breed/2 - 1, arm_breed/2];          // buitenste latten, platen van 1 mm
+arm_yi  = [arm_breed/2 - 2.3, arm_breed/2 - 1.3];  // binnenste latten
+arm_yb  = [7.8, 9];                                // [F] bij de muur buigen de platen om de trommel heen
+arm_dra = atan2(arm_drd[1], arm_drd[0]);           // richting van de laatste klinknagel naar de trommel
 arm_rv = 32;                                       // zo ver blijft de rug van de scharnieren af
-module arm_lat(y, van = -1, tot = 1) difference() {
+module arm_lat(y, van = -1, tot = 1, onder = false) difference() {
     union() {
         arm_plat(y[0], y[1]) arm_streep([[van * arm_l, 0], [tot * arm_l, 0]]);
-        for (k = [van, tot]) if (k != 0) arm_rug(k < 0 ? -arm_l + arm_rv - 4 : arm_rv, k < 0 ? -arm_rv : arm_l - arm_rv + 4, y[1]);
+        for (k = [van, tot]) if (k != 0) arm_rug(k < 0 ? -arm_l + arm_rv - 4 : arm_rv, k < 0 ? -arm_rv : arm_l - arm_rv + 4, y[1], onder);
     }
     arm_gat([[0, 0]], 6.4);  arm_gat([for (k = [van, tot]) if (k != 0) [k * arm_l, 0]], 4.4);
 }
 module arm_lat_buiten() arm_lat(arm_yo);
-module arm_lat_binnen() arm_lat(arm_yi);
-module arm_lat_kort_voor() arm_lat(arm_yi, 0, 1);  // eerste halve lat, bij de voorarm
-module arm_lat_kort_muur() arm_lat(arm_yi, -1, 0); // laatste halve lat, bij de muur
+module arm_lat_binnen() arm_lat(arm_yi, onder = true);          // goot, open aan de bovenkant
+module arm_lat_kort_voor() arm_lat(arm_yi, 0, 1, true);  // eerste halve lat, bij de voorarm
+module arm_lat_kort_muur() arm_lat(arm_yi, -1, 0, true); // laatste halve lat, bij de muur
 module arm_lat_muur() difference() {               // zit met een oog om de trommel
     union() {
-        arm_plat(arm_yo[0], arm_yo[1]) arm_streep([[-arm_l, 0], [0, 0], arm_drd]);
+        arm_plat(arm_yo[0], arm_yo[1]) arm_streep([[-arm_l, 0], [0, 0]]);
+        arm_plat(arm_yo[0], arm_yo[1]) rotate(arm_dra) translate([0, -arm_strip/2]) square([8.6, arm_strip]);
+        arm_plat(arm_yb[0], arm_yb[1]) rotate(arm_dra) { translate([11, -arm_strip/2]) square([norm(arm_drd) - 11, arm_strip]); translate([norm(arm_drd), 0]) circle(d = arm_strip, $fn = 40); }
+        for (k = [0, 1]) mirror([0, k, 0]) arm_kant(arm_dra) hull() {                  // knik in de platen
+            translate([7.8, arm_yo[0], -arm_strip/2]) cube([0.8, 1, arm_strip]);  translate([11, arm_yb[0], -arm_strip/2]) cube([0.8, 1.2, arm_strip]); }
         arm_rug(-arm_l + arm_rv - 4, -arm_rv, arm_yo[1]);
     }
     arm_gat([[0, 0], arm_drd], 6.6);  arm_gat([[-arm_l, 0]], 4.4);
@@ -812,27 +821,29 @@ arm_neus_w = [for (i = [0 : len(arm_neus) - 2], t = [0 : 0.25 : 0.99])
 module arm_voor() difference() {
     union() {
         arm_plat(arm_yo[0], arm_yo[1]) arm_streep(concat(arm_neus_w, [[-42, 0], [0, 0], [arm_l, 0]]));
-        arm_plat(0, arm_yo[1]) intersection() {    // rug aan de bovenkant
-            difference() { arm_streep(concat(arm_neus_w, [[-42, 0], [-arm_rv, 0]])); translate([-0.4, -1.2]) arm_streep(concat(arm_neus_w, [[-42, 0], [0, 0]])); }
-            translate([-122, -45]) square([122 - arm_rv, 60]);
+        arm_plat(0, arm_yo[1]) intersection() {    // dichte onderkant; van boven is hij open
+            difference() { arm_streep(concat(arm_neus_w, [[-42, 0], [-arm_rv, 0]])); translate([0.4, 1.2]) arm_streep(concat(arm_neus_w, [[-42, 0], [0, 0]])); }
+            translate([-120, -60]) square([120 - arm_rv, 75]);
         }
-        arm_rug(arm_rv, arm_l - arm_rv + 4, arm_yo[1]);
+        arm_rug(arm_rv, arm_l - arm_rv + 4, arm_yo[1], true);
     }
     arm_gat([[0, 0]], 6.4);  arm_gat([[arm_l, 0], arm_neus[0]], 4.4);
 }
+arm_kop = arm_breed/2 + 0.05;                      // hier beginnen de koppen: tegen de buitenste platen
 module arm_klink() rotate([90, 0, 0]) difference() {                             // holle klinknagel
     union() { cylinder(d = 6, h = arm_oog, center = true, $fn = 40);
-        for (k = [0, 1]) mirror([0, 0, k]) translate([0, 0, 9.05]) cylinder(d1 = 9.5, d2 = 8, h = arm_oog/2 - 9.05, $fn = 40); }
+        for (k = [0, 1]) mirror([0, 0, k]) translate([0, 0, arm_kop]) cylinder(d1 = 9.5, d2 = 8, h = arm_oog/2 - arm_kop, $fn = 40); }
     cylinder(d = 4, h = 40, center = true, $fn = 40);
 }
 module arm_bout() rotate([90, 0, 0]) difference() {                              // scharnierschroef met gleuf
     union() { cylinder(d = 4, h = arm_schroef - 1, center = true, $fn = 30);
-        for (k = [0, 1]) mirror([0, 0, k]) translate([0, 0, 9.05]) cylinder(d = 9.5, h = arm_schroef/2 - 9.05, $fn = 40); }
+        for (k = [0, 1]) mirror([0, 0, k]) translate([0, 0, arm_kop]) { cylinder(d1 = 7.5, d2 = 6.5, h = arm_schroef/2 - arm_kop, $fn = 40); } }
     translate([-6, -0.6, arm_schroef/2 - 0.5]) cube([12, 1.2, 2]);
 }
 arm_na = atan2(arm_n[1], arm_n[0]);  arm_nl = norm(arm_n);       // richting en lengte van de hals
 module arm_bol() difference() {                    // kogel; oorsprong in het hart
     sphere(d = kogel_d);
+    arm_kant(arm_na) rotate([0, 90, 0]) translate([0, 0, -3]) difference() { cylinder(d = kogel_d + 2, h = 1.2, center = true, $fn = 60); cylinder(d = kogel_d - 3, h = 3, center = true, $fn = 60); }   // [F] groef
     rotate([0, -90, 0]) cylinder(d1 = kogel_gat, d2 = 10, h = kogel_r + 0.1, $fn = 60);          // kant van de houder
     sphere(d = kogel_gat, $fn = 60);
     arm_kant(arm_na) rotate([0, 90, 0]) cylinder(d = kogel_gat, h = 20, $fn = 60);
@@ -841,13 +852,14 @@ module arm_hals() {                                // hals met het scharnier van
     difference() {
         union() {
             arm_kant(arm_na) rotate([0, 90, 0]) cylinder(d = 9, h = arm_nl, $fn = 60);
-            translate([arm_n[0], 0, arm_n[1]]) rotate([90, 0, 0]) cylinder(d = 11, h = 14.8, center = true, $fn = 60);
+            translate([arm_n[0], 0, arm_n[1]]) rotate([90, 0, 0]) cylinder(d = 11, h = 2 * arm_yo[0] - 0.4, center = true, $fn = 60);
+            arm_kant(arm_na) rotate([0, 90, 0]) translate([0, 0, arm_nl - 9.5]) cylinder(d = 14, h = 2, $fn = 60);     // [F] kraagje
         }
         sphere(d = kogel_d + 0.1);
         arm_kant(arm_na) rotate([0, 90, 0]) cylinder(d = kogel_gat, h = arm_nl + 20, $fn = 60);
     }
     for (k = [0, 1]) mirror([0, k, 0]) translate([arm_n[0], 0, arm_n[1]]) rotate([90, 0, 0]) {
-        translate([0, 0, 6.5]) cylinder(d = 4, h = 3, $fn = 30);  translate([0, 0, 9.05]) cylinder(d = 7, h = 0.95, $fn = 40); }
+        translate([0, 0, arm_yo[0] - 1]) cylinder(d = 4, h = 2.5, $fn = 30);  translate([0, 0, arm_kop]) cylinder(d = 7, h = 0.95, $fn = 40); }
 }
 module arm_snoer_hals() arm_kant(arm_na) draad3([[4.2, 0, 0], [arm_nl/2, 0, 0], [arm_nl - 1, 0, 0]], kabel_d);
 // Alles bij elkaar in de stand arm_h; het hart van de kogel is de oorsprong en z wijst omhoog
@@ -858,7 +870,7 @@ arm_dm = arm_hart(arm_hoek(50));                   // plek van de trommel aan de
 module arm_op(q) translate([q[0], 0, q[1]]) children();
 module arm_plek() translate([kom_x, 0, oor_z]) mirror([0, 0, 1]) children();
 // De kleur zit om elk los deel: dan hoeft OpenSCAD een deel maar een keer uit te rekenen, ook in de animatie
-kleur_arm = "#4a4a50";  kleur_snoer = "#3a3a40";
+kleur_arm = "#303236";  kleur_snoer = "#3a3a40";
 module arm_latten() arm_schaart() {
     arm_op(arm_r(0)) arm_kant(arm_h) deel(kleur_arm) arm_lat_kort_voor();
     for (k = [1 : arm_ruiten - 1]) arm_op(arm_r(k)) { arm_kant(arm_h) deel(kleur_arm) arm_lat_binnen(); arm_kant(-arm_h) deel(kleur_arm) arm_lat_buiten(); }
@@ -878,7 +890,7 @@ module aan_arm() if (toon_arm || in_film)                                       
     else children();
 module arm_bestaand(naam) mirror([0, 1, 0]) import(str("bestaand/arm-", naam, ".stl"));
 arm_sn = 8.2;                                      // het snoer in de latten blijft zo ver van de scharnieren af
-module arm_snoer_lat() draad3([[arm_sn, 0, 0], [arm_l/2, 0, 0], [arm_l - arm_sn, 0, 0]], kabel_d);
+module arm_snoer_lat() draad3([[arm_sn, 0, -4], [18, 0, -7.5], [30, 0, -3], [arm_l/2 + 4, 0, 1.5], [arm_l - 24, 0, 5.5], [arm_l - arm_sn, 0, 6]], kabel_d);     // buigt uit zoals op de foto
 module arm_snoer_voor() draad3([for (q = concat([for (i = [3 : 3 : len(arm_neus_w) - 1]) arm_neus_w[i]], [[-42, 0], [-25, 0], [-arm_sn, 0]])) [q[0], 0, q[1]]], kabel_d);
 module arm_snoeren() arm_schaart() {               // door de hals en de voorarm, dan zigzag door de latten
     deel(kleur_snoer) arm_snoer_hals();
@@ -1150,9 +1162,9 @@ module arm_delen(snede) if (toon_arm || in_film) {
     arm_bol_draait() deel("#b9bcc2") arm_bol();
     arm_schaart() deel("#b9bcc2") arm_hals();
     arm_latten();  arm_voorarm();  arm_klinknagels();  arm_bouten();  arm_snoeren();  arm_snoer();
-    arm_muur() { deel("#45464c") arm_bestaand("muurplaat"); deel("#9a9ca1") arm_bestaand("muurschroeven"); }
-    arm_zwenkt() { deel("#45464c") arm_bestaand("trommel"); deel("#9a9ca1") arm_bestaand("draaipen"); }
-    arm_kantelt() { deel("#45464c") arm_bestaand("schijf"); deel("#6a5f4c") arm_bestaand("hendel"); }
+    arm_muur() { deel(kleur_arm) arm_bestaand("muurplaat"); deel("#9a9ca1") arm_bestaand("muurschroeven"); }
+    arm_zwenkt() { deel(kleur_arm) arm_bestaand("trommel"); deel("#9a9ca1") arm_bestaand("draaipen"); }
+    arm_kantelt() { deel(kleur_arm) arm_bestaand("schijf"); deel("#6a5f4c") arm_bestaand("hendel"); }
 } else deel("darkgoldenrod", snede) kogel();
 
 // ---------------- labels in de doorsnede ----------------

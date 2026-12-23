@@ -361,8 +361,15 @@ Hoe ver de echte arm kan, is nog niet nagemeten. Wil je hem zien bewegen, kies d
 | Scharnierpunt, van schroefeind tot schroefeind | 20 | opgemeten |
 | Scharnierpunt waar het snoer doorheen loopt | 21 | opgemeten |
 | Kogel bij de lamp | 17 | opgemeten |
-| Dikte van bovenaf gezien | 7 | opgemeten, nog niet gebruikt: **is dit de dikte van één strip of van een paar?** |
-| Aantal ruiten (4), breedte van de strips (14), bocht van de voorarm, muurbeugel en hendel | geschat | foto's |
+| Breedte van de hele arm van bovenaf, zonder schroefkoppen | ± 14 | teruggerekend uit twee foto's; **nog nameten**, zie hieronder |
+| Aantal ruiten (4), hoogte van de strips (14 tot 16), bocht van de voorarm, muurbeugel en hendel | geschat | foto's |
+
+**7 of 14 mm?** Met de liniaal is van bovenaf 7 mm gemeten. De foto's laten wat anders zien: met de hoogte van 140 en de afstand van 115 mm als maatstaf
+komt de arm op twee foto's uit op ongeveer 14 mm. Dat past ook bij de schroeven van 20 mm. Het model gebruikt daarom 14 (`arm_breed`). Meet het nog eens na met de schuifmaat.
+
+**Zo zit de arm in elkaar:** elke lat bestaat uit twee platen. De ene lat zit in de andere, en het snoer loopt ertussen en buigt bij de scharnieren naar buiten.
+
+Foto's van de echte arm: [hele arm](../../fotos-lampfitting/1000074887.jpg), [van onderaf](../../fotos-lampfitting/1000074886.jpg), [voorarm en kogel](../../fotos-lampfitting/1000074889.jpg), [ruiten](../../fotos-lampfitting/1000074890.jpg) en [muurbeugel](../../fotos-lampfitting/1000074888.jpg).
 
 ### E27-fittingen
 
